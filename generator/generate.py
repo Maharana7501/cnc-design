@@ -22,7 +22,8 @@ from PIL import Image, ImageDraw
 from reportlab.pdfgen import canvas as pdfcanvas
 from shapely import affinity
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import unary_union, voronoi_diagram
+from shapely.geometry import MultiPoint
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "designs")
@@ -317,7 +318,120 @@ def design_corner(R, tool, web):
                 title=f"Corner Bracket Jaali · Fan · {S}×{S} mm")
 
 
-KINDS = [design_panel, design_round, design_border, design_corner]
+# ---------------------------------------------------------------- market styles (popular in Indian CNC / MDF jaali work)
+MARKET = {}
+
+
+def market(name):
+    def deco(fn):
+        MARKET[name] = fn
+        return fn
+    return deco
+
+
+@market("Moroccan Quatrefoil")
+def m_quatrefoil(b, c, R):
+    r, o = c * R.uniform(0.2, 0.24), c * R.uniform(0.17, 0.2)
+    out = []
+    for x, y in grid_points(b, c):
+        q = unary_union([Point(x + dx, y + dy).buffer(r, quad_segs=16) for dx, dy in ((o, 0), (-o, 0), (0, o), (0, -o))])
+        out.append(q.exterior)
+    return out
+
+
+@market("Honeycomb")
+def m_honey(b, c, R):
+    rr = c / math.sqrt(3)
+    return [poly_ring([(x + rr * math.cos(math.pi / 6 + k * math.pi / 3), y + rr * math.sin(math.pi / 6 + k * math.pi / 3)) for k in range(6)])
+            for x, y in grid_points(b, c, hexa=True)]
+
+
+@market("Modern Voronoi")
+def m_voronoi(b, c, R):
+    minx, miny, maxx, maxy = b
+    pts = [(x + R.uniform(-0.35, 0.35) * c, y + R.uniform(-0.35, 0.35) * c) for x, y in grid_points(b, c)]
+    cells = voronoi_diagram(MultiPoint(pts), envelope=box(minx - c, miny - c, maxx + c, maxy + c))
+    return [g.exterior for g in cells.geoms]
+
+
+@market("Parametric Waves")
+def m_waves(b, c, R):
+    minx, miny, maxx, maxy = b
+    gap, amp, per = c * R.uniform(0.28, 0.4), c * R.uniform(0.25, 0.6), (maxx - minx) / R.choice([1, 1.5, 2])
+    out, y = [], miny - amp
+    while y < maxy + amp:
+        pts = [(x, y + amp * math.sin(2 * math.pi * (x - minx) / per) * math.sin(math.pi * (x - minx) / (maxx - minx)))
+               for x in [minx - 5 + k * 3 for k in range(int((maxx - minx + 10) / 3) + 1)]]
+        out.append(LineString(pts))
+        y += gap
+    return out
+
+
+@market("Leaf Vine")
+def m_leaf(b, c, R):
+    minx, miny, maxx, maxy = b
+    out, x = [], minx + c / 2
+    L, Wd = c * R.uniform(0.38, 0.48), c * R.uniform(0.16, 0.2)
+    while x < maxx:
+        stem = [(x + c * 0.12 * math.sin(2 * math.pi * (y - miny) / c), y) for y in [miny - 5 + k * 3 for k in range(int((maxy - miny + 10) / 3) + 1)]]
+        out.append(LineString(stem))
+        y, side = miny + c / 2, 1
+        while y < maxy:
+            sx = x + c * 0.12 * math.sin(2 * math.pi * (y - miny) / c)
+            leaf = Point(0, 0).buffer(1, quad_segs=16)
+            leaf = affinity.scale(leaf, L / 2, Wd / 2)
+            leaf = affinity.rotate(leaf, 35 * side, origin=(0, 0))
+            leaf = affinity.translate(leaf, sx + side * L * 0.45, y)
+            out.append(leaf.exterior)
+            y += c * 0.45
+            side *= -1
+        x += c
+    return out
+
+
+@market("Sunburst")
+def m_sun(b, c, R):
+    minx, miny, maxx, maxy = b
+    cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
+    Rm = math.hypot(maxx - minx, maxy - miny)
+    n = R.choice([24, 32, 36, 48])
+    out = [LineString([(cx, cy), (cx + Rm * math.cos(2 * math.pi * k / n), cy + Rm * math.sin(2 * math.pi * k / n))]) for k in range(n)]
+    out += [circle(cx, cy, r, 200) for r in [c * (0.6 + 0.9 * k) for k in range(int(Rm / (c * 0.9)) + 1)]]
+    return out
+
+
+@market("Mughal Star")
+def m_mughal(b, c, R):
+    out = []
+    for x, y in grid_points(b, c):
+        out.append(star(x, y, c * 0.5, c * 0.36, 8, math.pi / 8))
+        out.append(star(x, y, c * 0.26, c * 0.16, 8, 0))
+        out.append(rot_square(x + c / 2, y + c / 2, c * 0.22, 45))
+    return out
+
+
+def design_market(R, tool, web):
+    W, H = R.choice([(450, 900), (600, 1200), (300, 900), (600, 600), (450, 450), (400, 1200), (900, 2100), (600, 1800)])
+    frame = R.choice([30, 40, 50])
+    name = R.choice(list(MARKET))
+    c = R.choice([60, 70, 80, 90, 100, 120]) * min(2.0, max(0.8, min(W, H) / 450))
+    shape = R.choice(["Rect", "Rect", "Pointed Arch", "Round Arch"]) if H > W else "Rect"
+    if shape == "Pointed Arch":
+        base = H - W * 0.85
+        arch = Point(0, base).buffer(W, quad_segs=64).intersection(Point(W, base).buffer(W, quad_segs=64)).intersection(box(0, base, W, H))
+        panel = unary_union([box(0, 0, W, base), arch])
+    elif shape == "Round Arch":
+        panel = unary_union([box(0, 0, W, H - W / 2), Point(W / 2, H - W / 2).buffer(W / 2, quad_segs=48)])
+    else:
+        panel = box(0, 0, W, H)
+    inner = panel.buffer(-frame, join_style=2 if shape == "Rect" else 1)
+    lines = MARKET[name](inner.bounds, c, R)
+    holes = make_holes(panel, inner, lines, web, tool)
+    label = {"Rect": "Partition Jaali", "Pointed Arch": "Mandir Arch Jaali", "Round Arch": "Arch Door Jaali"}[shape]
+    return dict(kind=label, style=name, w=W, h=H, outline=[panel], holes=holes, title=f"{label} · {name} · {W}×{H} mm")
+
+
+KINDS = [design_panel, design_round, design_border, design_corner, design_market]
 
 
 # ---------------------------------------------------------------- writers
@@ -403,10 +517,10 @@ def lib_one(args):
     import tempfile, zipfile
     n, out, tool, web = args
     R = random.Random(f"library-{n}")
-    fn = R.choices(KINDS, weights=[50, 25, 12, 13])[0]
-    for _ in range(6):
+    fn = design_market if n >= 5000 else R.choices(KINDS[:4], weights=[50, 25, 12, 13])[0]
+    for _ in range(8):
         d = fn(R, tool, web)
-        if len(d["holes"]) >= 6:
+        if len(d["holes"]) >= (12 if fn is design_market else 6) and sum(h.area for h in d["holes"]) > 0.25 * sum(o.area for o in d["outline"]) and max(h.area for h in d["holes"]) < 0.08 * sum(o.area for o in d["outline"]):
             break
     slug = f"{n:04d}-{slugify(d['kind'] + '-' + d['style'])}"
     sub = os.path.join(out, "library", f"{(n - 1) // 250 + 1:02d}")
