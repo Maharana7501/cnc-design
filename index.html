@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNC Jaali Designs – free DXF, SVG, AI files daily</title>
+<meta name="description" content="Free CNC jaali, mandala, border and corner designs every day. Download DXF, SVG and Adobe Illustrator (AI) files ready for wood router and laser cutting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17181a;--pan:#222427;--line:#383b40;--ink:#ecebe7;--mute:#a3a49f;--acc:#f2a33a;--wood:#c89b62}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{border-bottom:1px solid var(--line);padding:40px 0 28px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--mute);max-width:62ch;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.chip{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:#1b1406;border-color:var(--acc)}
+h2{font-size:20px;margin:36px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:1;background:#121314;display:grid;place-items:center}
+.thumb{overflow:hidden}
+.thumb img{width:92%;height:92%;object-fit:contain}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:15px;margin:0;line-height:1.3}
+.meta{color:var(--mute);font-size:13px}
+.dl{display:flex;gap:6px;margin-top:auto;padding-top:8px}
+.dl a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:13px;color:#1b1406;background:var(--wood);border-radius:7px;padding:8px 0}
+.dl a:hover{background:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--mute);font-size:14px}
+#empty{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Free CNC jaali designs, new every day</h1>
+  <p class="lead">Jaali panels, mandalas, borders and corner brackets for wood router and laser. Every file is in millimetres, with closed cut lines sized for a 6 mm end mill and at least 6 mm of wood between holes.</p>
+  <div class="bar" id="filters"></div>
+</div></header>
+<main class="wrap" id="list"><p id="empty">Loading designs…</p></main>
+<footer><div class="wrap">Layers: OUTLINE (red) = profile cut, JAALI_CUT (blue) = inside cut-outs. AI files are PDF-based and open in Illustrator and CorelDRAW. Free for personal and commercial use.</div></footer>
+<script>
+{
+const list=document.getElementById('list'),bar=document.getElementById('filters');
+let all=[],kind='All';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function nice(d){return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
+function render(){
+  const items=all.filter(m=>kind==='All'||m.kind===kind),days=[...new Set(items.map(m=>m.date))];
+  if(!items.length){list.innerHTML='<p id="empty">No designs yet.</p>';return}
+  list.innerHTML=days.map(d=>`<h2>${esc(nice(d))}</h2><div class="grid">${items.filter(m=>m.date===d).map(m=>`
+   <article class="card"><div class="thumb"><img loading="lazy" src="${esc(m.files.png)}" alt="${esc(m.title)}"></div>
+   <div class="body"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.holes)} cut-outs · ${esc(m.tool_mm)} mm tool</div>
+   <div class="dl"><a href="${esc(m.files.dxf)}" download>DXF</a><a href="${esc(m.files.svg)}" download>SVG</a><a href="${esc(m.files.ai)}" download>AI</a></div></div></article>`).join('')}</div>`).join('');
+}
+fetch('designs/manifest.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{all=m;
+  const kinds=['All',...new Set(m.map(x=>x.kind))];
+  bar.innerHTML=kinds.map(k=>`<button class="chip" aria-pressed="${k===kind}">${esc(k)}</button>`).join('');
+  bar.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.textContent;[...bar.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()};
+  render()}).catch(()=>{list.innerHTML='<p id="empty">Could not load designs.</p>'});
+}
+</script>
+</body>
+</html>

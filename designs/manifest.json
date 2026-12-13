@@ -1,0 +1,74 @@
+[
+ {
+  "id": "2026-12-13-01-corner-bracket-7-spoke-fan",
+  "date": "2026-12-13",
+  "title": "Corner Bracket Jaali · Fan · 350×350 mm",
+  "kind": "Corner bracket",
+  "style": "7-spoke fan",
+  "width_mm": 350,
+  "height_mm": 350,
+  "holes": 48,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-13/01-corner-bracket-7-spoke-fan.dxf",
+   "svg": "designs/2026-12-13/01-corner-bracket-7-spoke-fan.svg",
+   "ai": "designs/2026-12-13/01-corner-bracket-7-spoke-fan.ai",
+   "png": "designs/2026-12-13/01-corner-bracket-7-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-13-02-border-strip-lotus-repeat",
+  "date": "2026-12-13",
+  "title": "Border Jaali · Lotus repeat · 1000×150 mm",
+  "kind": "Border strip",
+  "style": "Lotus repeat",
+  "width_mm": 1000,
+  "height_mm": 150,
+  "holes": 45,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-13/02-border-strip-lotus-repeat.dxf",
+   "svg": "designs/2026-12-13/02-border-strip-lotus-repeat.svg",
+   "ai": "designs/2026-12-13/02-border-strip-lotus-repeat.ai",
+   "png": "designs/2026-12-13/02-border-strip-lotus-repeat.png"
+  }
+ },
+ {
+  "id": "2026-12-13-03-jaali-panel-overlapping-circles",
+  "date": "2026-12-13",
+  "title": "Jaali Panel · Overlapping Circles · 300×600 mm",
+  "kind": "Jaali panel",
+  "style": "Overlapping Circles",
+  "width_mm": 300,
+  "height_mm": 600,
+  "holes": 149,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-13/03-jaali-panel-overlapping-circles.dxf",
+   "svg": "designs/2026-12-13/03-jaali-panel-overlapping-circles.svg",
+   "ai": "designs/2026-12-13/03-jaali-panel-overlapping-circles.ai",
+   "png": "designs/2026-12-13/03-jaali-panel-overlapping-circles.png"
+  }
+ },
+ {
+  "id": "2026-12-13-04-round-mandala-jaali-8-fold-mandala",
+  "date": "2026-12-13",
+  "title": "Mandala Jaali · 8-fold · Ø450 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 450,
+  "height_mm": 450,
+  "holes": 168,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-13/04-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2026-12-13/04-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2026-12-13/04-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2026-12-13/04-round-mandala-jaali-8-fold-mandala.png"
+  }
+ }
+]

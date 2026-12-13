@@ -1,0 +1,28 @@
+name: Daily CNC designs
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # every day at 05:47 IST
+  workflow_dispatch:        # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r generator/requirements.txt
+      - name: Make today's designs
+        run: python generator/generate.py --date "$(TZ=Asia/Kolkata date +%F)" --count 4 --tool 6 --web 6
+      - name: Commit and push
+        run: |
+          git config user.name "cnc-design-bot"
+          git config user.email "cnc-design-bot@users.noreply.github.com"
+          git add designs
+          git diff --cached --quiet || git commit -m "Daily designs $(TZ=Asia/Kolkata date +%F)"
+          git push
