@@ -144,6 +144,52 @@ def lat_ogee(b, c, R):
     return out
 
 
+@lattice("Interlaced Rings")
+def lat_rings(b, c, R):
+    k1, k2 = R.uniform(0.42, 0.5), R.uniform(0.25, 0.32)
+    out = []
+    for x, y in grid_points(b, c, hexa=True):
+        out += [circle(x, y, c * k1), circle(x, y, c * k2)]
+    return out
+
+
+@lattice("Petal Grid")
+def lat_petal(b, c, R):
+    k = R.uniform(0.5, 0.58)
+    out = []
+    for x, y in grid_points(b, c):
+        out += [circle(x + c / 2, y, c * k), circle(x, y + c / 2, c * k)]
+    if R.random() < 0.5:
+        out += [circle(x, y, c * 0.14) for x, y in grid_points(b, c)]
+    return out
+
+
+@lattice("Star and Cross")
+def lat_starcross(b, c, R):
+    out = []
+    for x, y in grid_points(b, c):
+        out.append(star(x, y, c * 0.5, c * R.uniform(0.24, 0.3), 8, math.pi / 8))
+        if R.random() < 0.5:
+            out.append(rot_square(x + c / 2, y + c / 2, c * 0.3, 45))
+    return out
+
+
+@lattice("Moroccan Lantern")
+def lat_lantern(b, c, R):
+    k = R.uniform(0.5, 0.56)
+    out = []
+    for x, y in grid_points(b, c):
+        out += [circle(x + c / 2, y, c * k), circle(x - c / 2, y, c * k)]
+    return out
+
+
+@lattice("Square Lattice")
+def lat_square(b, c, R):
+    out = [rot_square(x, y, c * R.uniform(0.55, 0.7), R.choice([0, 45])) for x, y in grid_points(b, c)]
+    out += [circle(x + c / 2, y + c / 2, c * R.uniform(0.15, 0.22)) for x, y in grid_points(b, c)]
+    return out
+
+
 # ---------------------------------------------------------------- design kinds
 def make_holes(panel, inner, lines, web, tool):
     """Material = lattice lines buffered to web width + frame. Holes = the rest, opened with the tool radius."""
@@ -157,21 +203,35 @@ def make_holes(panel, inner, lines, web, tool):
         cut = g.buffer(-tr, quad_segs=8).buffer(tr, quad_segs=8)  # only what a tool of this size reaches
         for p in getattr(cut, "geoms", [cut]):
             if p.geom_type == "Polygon" and p.area > (tool * tool * 1.2):
-                holes.append(Polygon(p.exterior).simplify(0.05))
+                holes.append(Polygon(p.exterior).simplify(0.08))
     return holes
 
 
 def design_panel(R, tool, web):
-    W, H = R.choice([(450, 450), (600, 600), (450, 900), (600, 1200), (300, 600)])
+    W, H = R.choice([(450, 450), (600, 600), (450, 900), (600, 1200), (300, 600), (400, 800), (500, 1000), (300, 300), (600, 900)])
     frame = R.choice([30, 40, 50])
-    name = R.choice(list(LATTICES))
-    c = R.choice([60, 75, 90, 100]) * (1 if W >= 450 else 0.8)
-    panel = box(0, 0, W, H)
-    inner = box(frame, frame, W - frame, H - frame)
+    names = list(LATTICES)
+    name = R.choice(names)
+    c = R.choice([55, 60, 70, 75, 85, 90, 100, 110]) * (1 if min(W, H) >= 450 else 0.8)
+    shape = R.choice(["Rect"] * 3 + (["Arch", "Octagon"] if H >= W else []))
+    if shape == "Arch":
+        panel = unary_union([box(0, 0, W, H - W / 2), Point(W / 2, H - W / 2).buffer(W / 2, quad_segs=48)])
+    elif shape == "Octagon":
+        k = W * 0.29
+        panel = Polygon([(k, 0), (W - k, 0), (W, k), (W, H - k), (W - k, H), (k, H), (0, H - k), (0, k)])
+    else:
+        panel = box(0, 0, W, H)
+    inner = panel.buffer(-frame, join_style=2 if shape != "Arch" else 1)
     lines = LATTICES[name](inner.bounds, c, R)
+    style = name
+    if R.random() < 0.3:
+        n2 = R.choice([n for n in names if n != name])
+        lines += LATTICES[n2](inner.bounds, c * R.choice([1, 2]), R)
+        style = f"{name} + {n2}"
     holes = make_holes(panel, inner, lines, web, tool)
-    return dict(kind="Jaali panel", style=name, w=W, h=H, outline=[panel], holes=holes,
-                title=f"Jaali Panel · {name} · {W}×{H} mm")
+    label = {"Rect": "Jaali Panel", "Arch": "Arch Door Jaali", "Octagon": "Octagon Jaali"}[shape]
+    return dict(kind=label if shape != "Rect" else "Jaali panel", style=style, w=W, h=H, outline=[panel], holes=holes,
+                title=f"{label} · {style} · {W}×{H} mm")
 
 
 def design_round(R, tool, web):
@@ -262,10 +322,11 @@ KINDS = [design_panel, design_round, design_border, design_corner]
 
 # ---------------------------------------------------------------- writers
 def rings_of(d):
+    rnd = lambda pts: [(round(x, 2), round(y, 2)) for x, y in pts]
     for p in d["outline"]:
-        yield "OUTLINE", list(p.exterior.coords)
+        yield "OUTLINE", rnd(p.exterior.coords)
     for p in d["holes"]:
-        yield "JAALI_CUT", list(p.exterior.coords)
+        yield "JAALI_CUT", rnd(p.exterior.coords)
 
 
 def flipy(pts, H):
@@ -288,7 +349,7 @@ def write_svg(d, path):
     parts = []
     for layer, pts in rings_of(d):
         p = flipy(pts, H)
-        dstr = "M" + " L".join(f"{x:.3f},{y:.3f}" for x, y in p[:-1]) + " Z"
+        dstr = "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in p[:-1]) + " Z"
         col = "#d40000" if layer == "OUTLINE" else "#0050d4"
         parts.append(f'<path class="{layer}" d="{dstr}" fill="none" stroke="{col}" stroke-width="0.3"/>')
     svg = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -299,7 +360,7 @@ def write_svg(d, path):
 
 def write_ai(d, path):
     W, H = d["w"] * MM2PT, d["h"] * MM2PT
-    c = pdfcanvas.Canvas(path, pagesize=(W, H))
+    c = pdfcanvas.Canvas(path, pagesize=(W, H), pageCompression=1)
     c.setTitle(d["title"])
     c.setCreator("CNC Daily Designs")
     c.setLineWidth(0.5)
@@ -336,6 +397,58 @@ def slugify(t):
     return keep.strip("-")[:60]
 
 
+# ---------------------------------------------------------------- library (big one-time batch)
+def lib_one(args):
+    """Build one library design from its number. Files: <n>.zip (DXF+SVG+AI) and <n>.png."""
+    import tempfile, zipfile
+    n, out, tool, web = args
+    R = random.Random(f"library-{n}")
+    fn = R.choices(KINDS, weights=[50, 25, 12, 13])[0]
+    for _ in range(6):
+        d = fn(R, tool, web)
+        if len(d["holes"]) >= 6:
+            break
+    slug = f"{n:04d}-{slugify(d['kind'] + '-' + d['style'])}"
+    sub = os.path.join(out, "library", f"{(n - 1) // 250 + 1:02d}")
+    os.makedirs(sub, exist_ok=True)
+    base = os.path.join(sub, slug)
+    with tempfile.TemporaryDirectory() as td:
+        t = os.path.join(td, slug)
+        write_dxf(d, t + ".dxf"); write_svg(d, t + ".svg"); write_ai(d, t + ".ai")
+        with zipfile.ZipFile(base + ".zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for ext in ("dxf", "svg", "ai"):
+                z.write(f"{t}.{ext}", f"{slug}.{ext}")
+    write_png(d, base + ".png", size=480)
+    rel = os.path.relpath(base, os.path.dirname(out)).replace(os.sep, "/")
+    return dict(id=f"lib-{n:04d}", no=n, title=f"#{n:04d} {d['title']}", kind=d["kind"], style=d["style"],
+                width_mm=d["w"], height_mm=d["h"], holes=len(d["holes"]), tool_mm=tool, web_mm=web,
+                key=f"{d['kind']}|{d['style']}|{d['w']}|{d['h']}|{len(d['holes'])}",
+                files={"zip": rel + ".zip", "png": rel + ".png"})
+
+
+def build_library(count, start, out, tool, web):
+    from multiprocessing import Pool
+    path = os.path.join(out, "library.json")
+    lib = json.load(open(path)) if os.path.exists(path) else []
+    have = {x["no"] for x in lib}
+    todo = [(n, out, tool, web) for n in range(start, start + count) if n not in have]
+    with Pool() as pool:
+        for i, item in enumerate(pool.imap_unordered(lib_one, todo, chunksize=4), 1):
+            lib.append(item)
+            if i % 100 == 0:
+                print(f"  {i}/{len(todo)}", flush=True)
+    seen, clean = set(), []
+    for x in sorted(lib, key=lambda x: x["no"]):
+        if x["key"] in seen:  # drop exact repeats
+            for f in x["files"].values():
+                try: os.remove(os.path.join(os.path.dirname(out), f))
+                except OSError: pass
+            continue
+        seen.add(x["key"]); clean.append(x)
+    json.dump(clean, open(path, "w"), separators=(",", ":"), ensure_ascii=False)
+    print(f"library: {len(clean)} designs")
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -344,8 +457,12 @@ def main():
     ap.add_argument("--tool", type=float, default=6.0, help="end mill diameter, mm")
     ap.add_argument("--web", type=float, default=6.0, help="minimum wood bridge width, mm")
     ap.add_argument("--out", default=OUT, help="output folder (default: <repo>/designs)")
+    ap.add_argument("--library", type=int, default=0, help="build N library designs instead of the daily set")
+    ap.add_argument("--start", type=int, default=1, help="first library number")
     a = ap.parse_args()
     out = a.out
+    if a.library:
+        return build_library(a.library, a.start, out, a.tool, a.web)
 
     R = random.Random(a.date)
     day_dir = os.path.join(out, a.date)

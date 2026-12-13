@@ -32,35 +32,56 @@ h2{font-size:20px;margin:36px 0 14px}
 .dl a:hover{background:var(--acc)}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--mute);font-size:14px}
 #empty{color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 6px}
+.tools input{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-width:0;flex:1 1 220px;max-width:360px}
+.count{color:var(--mute);font-size:14px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:24px 0}
+.pager button{font:inherit;font-weight:600;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.pager button[disabled]{opacity:.35;cursor:default}
+.big{color:var(--acc)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Free CNC jaali designs, new every day</h1>
-  <p class="lead">Jaali panels, mandalas, borders and corner brackets for wood router and laser. Every file is in millimetres, with closed cut lines sized for a 6 mm end mill and at least 6 mm of wood between holes.</p>
-  <div class="bar" id="filters"></div>
+  <h1>Free CNC jaali designs, <span class="big" id="total">2000+</span></h1>
+  <p class="lead">Jaali panels, arch door jaali, mandalas, borders and corner brackets for wood router and laser. Every file is in millimetres, with closed cut lines sized for a 6 mm end mill and at least 6 mm of wood between holes. New designs are added every morning.</p>
 </div></header>
-<main class="wrap" id="list"><p id="empty">Loading designs…</p></main>
-<footer><div class="wrap">Layers: OUTLINE (red) = profile cut, JAALI_CUT (blue) = inside cut-outs. AI files are PDF-based and open in Illustrator and CorelDRAW. Free for personal and commercial use.</div></footer>
+<main class="wrap">
+  <section id="today"></section>
+  <section>
+    <h2>Design library</h2>
+    <div class="bar" id="filters"></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search: mandala, arch, 600, star…" aria-label="Search designs"><span class="count" id="count"></span></div>
+    <div class="grid" id="lib"><p id="empty">Loading designs…</p></div>
+    <div class="pager"><button id="prev">Previous</button><span class="count" id="page"></span><button id="next">Next</button></div>
+  </section>
+</main>
+<footer><div class="wrap">Layers: OUTLINE (red) = profile cut, JAALI_CUT (blue) = inside cut-outs. Library downloads are ZIP files with DXF, SVG and AI inside. AI files are PDF-based and open in Illustrator and CorelDRAW. Free for personal and commercial use.</div></footer>
 <script>
 {
-const list=document.getElementById('list'),bar=document.getElementById('filters');
-let all=[],kind='All';
+const $=id=>document.getElementById(id),PER=48;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function nice(d){return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
-function render(){
-  const items=all.filter(m=>kind==='All'||m.kind===kind),days=[...new Set(items.map(m=>m.date))];
-  if(!items.length){list.innerHTML='<p id="empty">No designs yet.</p>';return}
-  list.innerHTML=days.map(d=>`<h2>${esc(nice(d))}</h2><div class="grid">${items.filter(m=>m.date===d).map(m=>`
-   <article class="card"><div class="thumb"><img loading="lazy" src="${esc(m.files.png)}" alt="${esc(m.title)}"></div>
-   <div class="body"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.holes)} cut-outs · ${esc(m.tool_mm)} mm tool</div>
-   <div class="dl"><a href="${esc(m.files.dxf)}" download>DXF</a><a href="${esc(m.files.svg)}" download>SVG</a><a href="${esc(m.files.ai)}" download>AI</a></div></div></article>`).join('')}</div>`).join('');
-}
-fetch('designs/manifest.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{all=m;
+const nice=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+let lib=[],kind='All',q='',page=0;
+const card=(m,links)=>`<article class="card"><div class="thumb"><img loading="lazy" src="${esc(m.files.png)}" alt="${esc(m.title)}"></div>
+ <div class="body"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.holes)} cut-outs · ${esc(m.tool_mm)} mm tool</div><div class="dl">${links}</div></div></article>`;
+fetch('designs/manifest.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{
+  const d=m[0]&&m[0].date;if(!d)return;const items=m.filter(x=>x.date===d);
+  $('today').innerHTML=`<h2>New today · ${esc(nice(d))}</h2><div class="grid">${items.map(x=>card(x,['dxf','svg','ai'].map(k=>`<a href="${esc(x.files[k])}" download>${k.toUpperCase()}</a>`).join(''))).join('')}</div>`}).catch(()=>{});
+function list(){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return lib.filter(x=>(kind==='All'||x.kind===kind)&&w.every(t=>x.title.toLowerCase().includes(t)))}
+function render(){const L=list(),pages=Math.max(1,Math.ceil(L.length/PER));page=Math.min(page,pages-1);
+  $('count').textContent=`${L.length.toLocaleString('en-IN')} designs`;$('page').textContent=`Page ${page+1} of ${pages}`;
+  $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+  $('lib').innerHTML=L.length?L.slice(page*PER,page*PER+PER).map(x=>card(x,`<a href="${esc(x.files.zip)}" download>Download DXF · SVG · AI</a>`)).join(''):'<p id="empty">No designs match.</p>'}
+fetch('designs/library.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{lib=m;
+  $('total').textContent=(m.length).toLocaleString('en-IN')+'+';
   const kinds=['All',...new Set(m.map(x=>x.kind))];
-  bar.innerHTML=kinds.map(k=>`<button class="chip" aria-pressed="${k===kind}">${esc(k)}</button>`).join('');
-  bar.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.textContent;[...bar.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()};
-  render()}).catch(()=>{list.innerHTML='<p id="empty">Could not load designs.</p>'});
+  $('filters').innerHTML=kinds.map(k=>`<button class="chip" aria-pressed="${k===kind}">${esc(k)}</button>`).join('');
+  $('filters').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.textContent;page=0;[...$('filters').children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()};
+  render()}).catch(()=>{$('lib').innerHTML='<p id="empty">Could not load designs.</p>'});
+$('q').oninput=e=>{q=e.target.value;page=0;render()};
+$('prev').onclick=()=>{page--;render();$('lib').scrollIntoView({behavior:'smooth'})};
+$('next').onclick=()=>{page++;render();$('lib').scrollIntoView({behavior:'smooth'})};
 }
 </script>
 </body>
