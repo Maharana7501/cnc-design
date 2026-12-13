@@ -410,6 +410,66 @@ def m_mughal(b, c, R):
     return out
 
 
+@market("Kashmiri Lattice")
+def m_kashmiri(b, c, R):
+    out = []
+    for x, y in grid_points(b, c):
+        out.append(poly_ring([(x + c * 0.54 * math.cos(math.pi / 8 + k * math.pi / 4), y + c * 0.54 * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]))
+        if R.random() < 0.7:
+            out.append(rot_square(x, y, c * 0.34, 45))
+    return out
+
+
+@market("Triangle Geometric")
+def m_tri(b, c, R):
+    minx, miny, maxx, maxy = b
+    cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
+    L = math.hypot(maxx - minx, maxy - miny)
+    out = []
+    for ang in (0, 60, 120):
+        a = math.radians(ang)
+        n = int(L / (c * 0.866)) + 2
+        for k in range(-n, n + 1):
+            ox, oy = -math.sin(a) * k * c * 0.866, math.cos(a) * k * c * 0.866
+            out.append(LineString([(cx + ox - L * math.cos(a), cy + oy - L * math.sin(a)), (cx + ox + L * math.cos(a), cy + oy + L * math.sin(a))]))
+    if R.random() < 0.6:
+        out += [circle(x, y, c * 0.14) for x, y in grid_points(b, c, hexa=True)]
+    return out
+
+
+@market("Star Hexagon")
+def m_starhex(b, c, R):
+    out = []
+    for x, y in grid_points(b, c, hexa=True):
+        out.append(star(x, y, c * 0.5, c * 0.29, 6, math.pi / 6))
+        out.append(poly_ring([(x + c * 0.17 * math.cos(k * math.pi / 3), y + c * 0.17 * math.sin(k * math.pi / 3)) for k in range(6)]))
+    return out
+
+
+@market("Paisley Buti")
+def m_paisley(b, c, R):
+    out, m = [], R.choice([2, 3])
+    for j, (x, y) in enumerate(grid_points(b, c, hexa=True)):
+        pts = [(math.cos(t), math.sin(t) * abs(math.sin(t / 2)) ** m) for t in [k * 2 * math.pi / 80 for k in range(80)]]
+        g = affinity.scale(Polygon(pts), c * 0.42, c * 0.42)
+        g = affinity.rotate(g, (j % 4) * 90 + 45, origin=(0, 0))
+        out.append(affinity.translate(g, x, y).exterior)
+        out.append(circle(x - c * 0.08, y, c * 0.1))
+    return out
+
+
+@market("Lotus Flower Grid")
+def m_lotus(b, c, R):
+    out, n = [], R.choice([5, 6, 8])
+    for x, y in grid_points(b, c, hexa=R.random() < 0.5):
+        for k in range(n):
+            e = affinity.scale(Point(0, 0).buffer(1, quad_segs=12), c * 0.2, c * 0.08)
+            e = affinity.translate(e, c * 0.2, 0)
+            out.append(affinity.translate(affinity.rotate(e, 360 * k / n, origin=(0, 0)), x, y).exterior)
+        out.append(circle(x, y, c * 0.07))
+    return out
+
+
 def design_market(R, tool, web):
     W, H = R.choice([(450, 900), (600, 1200), (300, 900), (600, 600), (450, 450), (400, 1200), (900, 2100), (600, 1800)])
     frame = R.choice([30, 40, 50])
@@ -426,6 +486,7 @@ def design_market(R, tool, web):
         panel = box(0, 0, W, H)
     inner = panel.buffer(-frame, join_style=2 if shape == "Rect" else 1)
     lines = MARKET[name](inner.bounds, c, R)
+    web = max(web, round(min(W, H) / 60))  # big partitions need thicker bridges
     holes = make_holes(panel, inner, lines, web, tool)
     label = {"Rect": "Partition Jaali", "Pointed Arch": "Mandir Arch Jaali", "Round Arch": "Arch Door Jaali"}[shape]
     return dict(kind=label, style=name, w=W, h=H, outline=[panel], holes=holes, title=f"{label} · {name} · {W}×{H} mm")
@@ -517,7 +578,9 @@ def lib_one(args):
     import tempfile, zipfile
     n, out, tool, web = args
     R = random.Random(f"library-{n}")
-    fn = design_market if n >= 5000 else R.choices(KINDS[:4], weights=[50, 25, 12, 13])[0]
+    fn = (R.choices([design_market, design_panel], weights=[85, 15])[0] if n >= 12000
+          else R.choices([design_market, design_panel, design_round, design_border, design_corner], weights=[60, 22, 10, 4, 4])[0] if n >= 9000
+          else design_market if n >= 5000 else R.choices(KINDS[:4], weights=[50, 25, 12, 13])[0])
     for _ in range(8):
         d = fn(R, tool, web)
         if len(d["holes"]) >= (12 if fn is design_market else 6) and sum(h.area for h in d["holes"]) > 0.25 * sum(o.area for o in d["outline"]) and max(h.area for h in d["holes"]) < 0.08 * sum(o.area for o in d["outline"]):
