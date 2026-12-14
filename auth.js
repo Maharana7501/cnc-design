@@ -40,13 +40,15 @@ let gate = null;
 function showGate() {
   if (gate) return;
   gate = document.createElement('div'); gate.id = 'cnc-gate';
-  gate.innerHTML = `<div class="box"><div class="lg">CNC <b>Edist</b></div><h2>Sign in to continue</h2>
-  <p>Free designs and tools are for signed-in members. One tap with your Google account.</p>
+  gate.innerHTML = `<div class="box"><div class="lg">CNC <b>Edist</b></div><h2>${gated ? 'Sign in to continue' : 'Sign in to download'}</h2>
+  <p>${gated ? 'Free designs and tools are for signed-in members.' : 'Browsing is open to everyone. Downloads are free for signed-in members.'} One tap with your Google account.</p>
   <button id="cnc-gbtn">${G}Continue with Google</button><div class="err" id="cnc-err"></div>
-  <small>Only Google (Gmail) accounts are accepted. We keep your name and email to run your account. <a href="${ROOT}privacy.html">Privacy</a> · <a href="${ROOT}">Home</a></small></div>`;
+  ${gated ? '' : '<small><a href="#" id="cnc-later">Not now</a></small>'}<small>Only Google (Gmail) accounts are accepted. We keep your name and email to run your account. <a href="${ROOT}privacy.html">Privacy</a> · <a href="${ROOT}">Home</a></small></div>`;
   document.body.append(gate);
   gate.querySelector('#cnc-gbtn').onclick = () => signIn();
+  const later = gate.querySelector('#cnc-later'); if (later) later.onclick = e => { e.preventDefault(); hideGate() };
 }
+window.cncAskSignIn = showGate;
 function hideGate() { if (gate) { gate.remove(); gate = null } }
 
 export async function signIn() {
