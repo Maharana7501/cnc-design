@@ -584,7 +584,13 @@ function init3d() {
   ctl.enableDamping = true; ctl.dampingFactor = 0.12;
   const group = new THREE.Group(); scene.add(group);
   R = { renderer, scene, cam, ctl, group, mesh: null, base: null, need: true };
-  const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); R.need = true };
+  const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+    // keep the model in the free space beside (desktop) or above (phone) the settings panel
+    const p = document.querySelector('.rs').getBoundingClientRect(), side = w > 860;
+    R.free = side ? [w - p.width - 32, h - 230] : [w, h - p.height - 170];
+    if (side) cam.setViewOffset(w, h, (p.width + 32) / 2, 95, w, h); else cam.setViewOffset(w, h, 0, (p.height + 110) / 2, w, h);
+    cam.updateProjectionMatrix(); R.need = true };
+  R.size = size;
   addEventListener('resize', size); size(); ctl.addEventListener('change', () => R.need = true);
   const loop = () => { if (!$('#p3').hidden) { ctl.update(); if (R.need) { renderer.render(scene, cam); R.need = false } } requestAnimationFrame(loop) }; loop();
   return R;
@@ -609,12 +615,15 @@ function build() {
   $('#stat3').textContent = `Size ${Wm.toFixed(0)} × ${Hm.toFixed(0)} × ${(B + rs.D).toFixed(1)} mm  ·  base ${B} mm + relief ${rs.D} mm  ·  ${(faces / 1000).toFixed(0)}k faces preview`;
   R.need = true; if (!$('#popProf').hidden) drawProfile();
 }
-function frameView(top) { const [Wm, Hm] = mmSize(), r = Math.max(Wm, Hm), c = R.cam, rsw = Math.min(400, innerWidth * 0.3);
-  if (top) c.position.set(0, r * 1.9, 0.001); else c.position.set(-r * 0.55, r * 1.05, r * 1.35);
-  R.ctl.target.set(innerWidth > 860 ? r * 0.18 * (rsw / 400) : 0, 0, 0); c.lookAt(R.ctl.target); R.ctl.update(); R.need = true }
+function frameView(top) {
+  const [Wm, Hm] = mmSize(), f = Math.tan(THREE.MathUtils.degToRad(R.cam.fov / 2)), [fw, fh] = R.free || [innerWidth, innerHeight];
+  const sh = fh / innerHeight, a = fw / fh; // share of the screen height we can use, and its shape
+  const dist = Math.max(Hm / 2 / (f * sh), Wm / 2 / (f * sh * a)) * 1.25, c = R.cam;
+  if (top) c.position.set(0, dist, 0.001); else { const v = new THREE.Vector3(-0.32, 0.8, 0.78).normalize().multiplyScalar(dist * 1.08); c.position.copy(v) }
+  R.ctl.target.set(0, 0, 0); c.lookAt(0, 0, 0); R.ctl.update(); R.need = true }
 function open3d() {
   if (!res) { toast('Generate a depth map first'); return }
-  $('#p3').hidden = false; if (!init3d()) { $('#p3').hidden = true; return }
+  $('#p3').hidden = false; if (!init3d()) { $('#p3').hidden = true; return } R.size();
   rs.W = Math.max(20, Math.round(rs.W)); syncInputs(); build(); frameView(false);
 }
 $('#b3d').onclick = open3d; $('#side3d').onclick = open3d;
