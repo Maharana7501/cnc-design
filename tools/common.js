@@ -63,12 +63,12 @@ const CNC = (() => {
     const s = Math.min(1, maxN / Math.max(w, h)), nx = Math.max(2, Math.round(w * s)) - 1, ny = Math.max(2, Math.round(h * s)) - 1;
     const g = new Float32Array((nx + 1) * (ny + 1));
     for (let r = 0; r <= ny; r++) for (let i = 0; i <= nx; i++) { const x = Math.round(i / nx * (w - 1)), y = Math.round(r / ny * (h - 1)); g[r * (nx + 1) + i] = vals[y * w + x] }
-    const dx = Wmm / nx, dy = Hmm / ny, n = 2 * nx * ny + 2 + 4 * (nx + ny), buf = new ArrayBuffer(84 + 50 * n), dv = new DataView(buf); dv.setUint32(80, n, true); let o = 84;
+    const dx = Wmm / nx, dy = Hmm / ny, n = 2 * nx * ny + 6 * (nx + ny), buf = new ArrayBuffer(84 + 50 * n), dv = new DataView(buf); dv.setUint32(80, n, true); let o = 84;
     const P = (i, r, top) => [-Wmm / 2 + i * dx, Hmm / 2 - r * dy, top ? Bmm + g[r * (nx + 1) + i] * Dmm : 0];
     const T = (a, b, c) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; let X = uy * vz - uz * vy, Y = uz * vx - ux * vz, Z = ux * vy - uy * vx; const L = Math.hypot(X, Y, Z) || 1; for (const v of [X / L, Y / L, Z / L, ...a, ...b, ...c]) { dv.setFloat32(o, v, true); o += 4 } o += 2 };
     for (let r = 0; r < ny; r++) for (let i = 0; i < nx; i++) { const a = P(i, r, 1), b = P(i + 1, r, 1), c = P(i, r + 1, 1), d = P(i + 1, r + 1, 1); T(a, c, b); T(b, c, d) }
-    const BL = [-Wmm / 2, -Hmm / 2, 0], BR = [Wmm / 2, -Hmm / 2, 0], TR = [Wmm / 2, Hmm / 2, 0], TL = [-Wmm / 2, Hmm / 2, 0]; T(BL, TL, TR); T(BL, TR, BR);
-    const wall = (i1, r1, i2, r2) => { const p0 = P(i1, r1, 0), q0 = P(i2, r2, 0), p1 = P(i1, r1, 1), q1 = P(i2, r2, 1); T(p0, q0, q1); T(p0, q1, p1) };
+    const C0 = [0, 0, 0]; // flat back: a fan from the centre to every edge segment, so the mesh is watertight
+    const wall = (i1, r1, i2, r2) => { const p0 = P(i1, r1, 0), q0 = P(i2, r2, 0), p1 = P(i1, r1, 1), q1 = P(i2, r2, 1); T(p0, q0, q1); T(p0, q1, p1); T(C0, q0, p0) };
     for (let i = 0; i < nx; i++) wall(i, ny, i + 1, ny); for (let r = ny; r > 0; r--) wall(nx, r, nx, r - 1); for (let i = nx; i > 0; i--) wall(i, 0, i - 1, 0); for (let r = 0; r < ny; r++) wall(0, r, 0, r + 1);
     return new Blob([buf], { type: 'model/stl' });
   }

@@ -3,99 +3,643 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Image to Depth Map – free AI relief maps for CNC | CNC Edist</title>
-<meta name="description" content="Free AI tool: turn any photo into a grayscale depth map for CNC relief carving. Export 16-bit PNG or STL. Runs in your browser, nothing is uploaded.">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tools.css">
+<title>AI Depth Map Studio – photo to relief, 3D preview and STL | CNC Edist</title>
+<meta name="description" content="Free AI depth map studio for CNC: turn a photo into a detailed grayscale relief, preview it in 3D, shape it in millimetres and export STL, OBJ or 16-bit PNG. Runs in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="module" src="../auth.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
+<style>
+html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
+:root{--bg:#eef3fa;--card:#fff;--ink:#0f1733;--mute:#5b6477;--line:#e3e9f3;--blue:#2563eb;--blue2:#1d4ed8;--sky:#e8f0ff;--orange:#f97316;--gold:#f5b301;--green:#16a34a;--red:#ef4444;--dark:#1b2233;--dark2:#252d40;--dline:#323b52}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 Poppins,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 14px;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;text-decoration:none;padding:4px 8px 16px}
+.brand svg{width:26px;height:26px}.brand b{color:var(--blue)}
+.sec{font-size:11.5px;font-weight:700;letter-spacing:.09em;color:var(--mute);margin:10px 10px 8px}
+.grp{border:1px solid var(--line);border-radius:16px;padding:6px;background:#fbfcfe}
+.grp a,.grp button.lk{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:9px 10px;border-radius:11px}
+.grp a:hover,.grp button.lk:hover{background:var(--sky)}
+.grp a[aria-current=page]{background:var(--sky);color:var(--blue);font-weight:600;box-shadow:inset 3px 0 0 var(--blue)}
+.grp svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.badge{margin-left:auto;font-size:10.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:1px 7px}
+.badge.o{background:var(--orange)}
+.side .foot{margin-top:auto;padding-top:14px}
+.ucard{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px}
+.ucard img,.ucard .av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--sky);display:grid;place-items:center;font-weight:700;color:var(--blue)}
+.ucard b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ucard small{color:var(--blue);font-size:12px}
+.ubtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ubtns a,.ubtns button{border:0;border-radius:12px;padding:10px;text-align:center;font-weight:600;font-size:13.5px;text-decoration:none}
+.ubtns .p{background:var(--blue);color:#fff}.ubtns .s{background:#fff;border:1px solid var(--line);color:var(--blue)}
+/* main */
+main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgba(37,99,235,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.05) 1px,transparent 1px);background-size:34px 34px}
+.mtop{display:none}
+.head{text-align:center;margin-bottom:24px}
+.head h1{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-size:clamp(28px,3.6vw,46px);line-height:1.1;margin:6px 0 8px;font-weight:800;letter-spacing:-.025em}
+.head h1 span{color:var(--blue)}
+.guide{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;letter-spacing:0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px}
+.guide svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.head p{color:var(--mute);font-size:16.5px;margin:0 auto 14px;max-width:62ch}
+.flow{display:inline-block;background:linear-gradient(90deg,#dbeafe,#dcfce7);color:var(--blue2);font-weight:600;border-radius:999px;padding:8px 20px;font-size:14.5px}
+.work{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 28px rgba(15,23,51,.05)}
+.form{padding:22px}
+.up{border:1.5px dashed #c9d4e6;border-radius:16px;background:#f6f8fc;min-height:230px;display:grid;place-items:center;text-align:center;color:var(--mute);cursor:pointer;position:relative;overflow:hidden}
+.up:hover,.up.over{border-color:var(--blue);background:var(--sky)}
+.up .plus{font-size:44px;font-weight:300;color:#9aa6bd;line-height:1}
+.up img{max-width:100%;max-height:260px;display:block}
+.up .chg{position:absolute;right:10px;top:10px;background:rgba(15,23,51,.75);color:#fff;font-size:12px;border-radius:8px;padding:4px 9px}
+.blk{margin-top:20px}
+.bh{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:0;color:var(--ink);font-weight:700;font-size:16.5px}
+.bh svg{width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2;transition:transform .2s}
+.bh[aria-expanded=false] svg{transform:rotate(-90deg)}
+.hint{color:var(--blue);font-size:13px;font-weight:500;margin:4px 0 0}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px}
+.sw{position:relative;width:42px;height:24px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;background:#d3dbe8;border-radius:99px;transition:.2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--blue)}.sw input:checked+i::after{left:21px}
+.sw input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.model{position:relative;border:2px solid transparent;border-radius:16px;overflow:hidden;color:#fff;text-align:left;padding:0;background:#0f1733;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.model.big{grid-column:1/-1;min-height:150px}
+.model[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.model .art{position:absolute;inset:0}
+.model b{position:relative;padding:12px 14px 0;font-size:15px}
+.model .nm{position:relative;padding:0 14px;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1;background:linear-gradient(90deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.model small{position:relative;padding:0 14px 12px;font-size:12px;color:#cbd5e1}
+.model .ck{position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:none;place-items:center;background:var(--blue)}
+.model[aria-pressed=true] .ck{display:grid}
+.model .ck svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3}
+.seg2{display:grid;grid-template-columns:1fr 1fr;position:relative;border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35)}
+.seg2 span{padding:9px;text-align:center;font-size:13px;color:#cbd5e1}
+.seg2 span.on{background:rgba(37,99,235,.45);color:#fff;font-weight:600}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.dim{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;text-align:center;color:var(--mute)}
+.dim b{display:block;color:var(--ink);font-size:16px}
+.dim small{font-size:11.5px}
+.dim[aria-pressed=true]{background:var(--sky);border-color:var(--blue)}
+.dim[aria-pressed=true] b{color:var(--blue)}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px;margin-top:12px}
+.pl{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.q{width:16px;height:16px;border-radius:50%;background:#94a3b8;color:#fff;font-size:10.5px;display:inline-grid;place-items:center;font-weight:700;cursor:help}
+.opts{display:flex;flex-direction:column;gap:2px}
+.opts button{border:0;background:none;border-radius:10px;padding:8px;color:var(--mute);font-weight:500}
+.opts button[aria-pressed=true]{background:var(--sky);color:var(--ink);font-weight:600}
+.gen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;border:0;border-radius:14px;padding:15px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;box-shadow:0 12px 26px rgba(37,99,235,.3)}
+.gen:hover{background:var(--blue2)}
+.gen[disabled]{background:#93b4f5;box-shadow:none;cursor:default}
+.gen .free{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-size:12.5px}
+/* result */
+.res{min-height:560px;display:flex;flex-direction:column;position:sticky;top:20px}
+.rbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rbar h2{font-size:15px;margin:0 auto 0 4px}
+.rb{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 13px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.rb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rb.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.rb:hover{border-color:var(--blue)}
+.rb[disabled]{opacity:.45;cursor:default}
+.view{flex:1;display:grid;place-items:center;padding:16px;position:relative;min-height:480px}
+.view canvas{max-width:100%;max-height:70vh;border-radius:10px;box-shadow:0 10px 30px rgba(15,23,51,.15)}
+.cmp{position:relative;display:inline-block;line-height:0}
+.cmp .top{position:absolute;inset:0;overflow:hidden;border-right:2px solid #fff}
+.cmp .top canvas{box-shadow:none;max-width:none;max-height:none}
+.cmp input{position:absolute;left:0;right:0;bottom:-28px;width:100%;accent-color:var(--blue)}
+.empty{color:var(--mute);text-align:center}
+.empty .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:var(--sky);display:grid;place-items:center}
+.empty .ic svg{width:32px;height:32px;stroke:var(--blue);fill:none;stroke-width:1.6}
+.busy{text-align:center;color:var(--mute)}
+.dots{display:grid;grid-template-columns:repeat(3,10px);gap:4px;justify-content:center;margin-bottom:12px}
+.dots i{width:10px;height:10px;border-radius:3px;background:#60a5fa;animation:pz 1s infinite}
+.dots i:nth-child(2n){animation-delay:.2s}.dots i:nth-child(3n){animation-delay:.4s}
+@keyframes pz{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+.pbar{width:220px;height:6px;border-radius:9px;background:var(--sky);margin:10px auto 0;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.info{font-size:12.5px;color:var(--mute);padding:0 16px 14px;text-align:center}
+/* history */
+.hist{margin-top:34px}
+.hist h2{font-size:22px;margin:0 0 14px;font-weight:800}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.hi{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:pointer;border:0;padding:0}
+.hi img{width:100%;height:100%;object-fit:contain;display:block}
+.hi .ok{position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.hi .ok svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:3}
+.hi .act{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:none;gap:4px;background:rgba(255,255,255,.92);border-radius:10px;padding:4px}
+.hi:hover .act,.hi:focus-within .act{display:flex}
+.act span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.act span:hover{background:var(--sky)}
+.act svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hnone{color:var(--mute)}
+/* 3D preview */
+.p3{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 40% 40%,#ffffff,#e9eef6 70%)}
+.p3 canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.rs{position:absolute;right:16px;top:16px;bottom:16px;width:min(390px,calc(100vw - 32px));background:var(--dark);color:#e5e9f2;border-radius:18px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.rs .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--dline)}
+.rs .hd b{flex:1;font-size:15px}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--dline);background:var(--dark2);color:#e5e9f2;display:grid;place-items:center}
+.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.rs .bd{display:grid;grid-template-columns:minmax(0,1fr) 64px;flex:1;min-height:0}
+.rs .sc{overflow:auto;padding:14px 16px 20px}
+.rail{border-left:1px solid var(--dline);padding:10px 6px;display:flex;flex-direction:column;gap:6px}
+.rail button{border:0;background:none;color:#aab3c5;border-radius:10px;padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.rail button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.rail button[aria-pressed=true]{background:#2b4a8a;color:#fff}
+.f{margin-bottom:14px}
+.fl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.fl .q{background:#3b4560}
+.num{display:flex;align-items:center;gap:6px;font-weight:400;color:#aab3c5;font-size:12.5px}
+.num input{width:64px;background:var(--dark2);border:1px solid var(--dline);color:#fff;border-radius:8px;padding:5px 8px;font:inherit;font-size:13px;text-align:right}
+.rs input[type=range]{width:100%;accent-color:#60a5fa}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;color:#8f99ad}
+.ck2{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:6px 0}
+.ck2 input{width:17px;height:17px;accent-color:#60a5fa}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.sg button{border:1px solid var(--dline);background:var(--dark2);color:#e5e9f2;border-radius:10px;padding:9px;font-weight:600;font-size:13px}
+.sg button[aria-pressed=true]{background:#1e3a70;border-color:#60a5fa;color:#bfdbfe}
+.sub{background:var(--dark2);border-radius:12px;padding:12px;margin-top:10px}
+.bars{position:absolute;left:50%;bottom:44px;transform:translateX(calc(-50% - 200px));display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100vw - 440px)}
+.bar1{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{display:flex;align-items:center;gap:8px;background:var(--dark);color:#e5e9f2;border-radius:14px;padding:7px 10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.pill>span{font-size:13px;color:#aab3c5;padding:0 4px}
+.ball{width:32px;height:32px;border-radius:50%;border:2px solid transparent;padding:0;background-clip:padding-box}
+.ball[aria-pressed=true]{outline:2px solid #60a5fa;outline-offset:2px}
+.tb{display:flex;align-items:center;background:var(--dark);border-radius:14px;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.25);flex-wrap:wrap;justify-content:center}
+.tb button{display:flex;align-items:center;gap:7px;border:0;background:none;color:#e5e9f2;font-weight:600;font-size:14px;padding:9px 13px;border-radius:10px}
+.tb button:hover{background:var(--dark2)}
+.tb button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tb .sep{width:1px;height:22px;background:var(--dline);margin:0 4px}
+.tb .ex{background:var(--blue);margin-left:4px}.tb .ex:hover{background:var(--blue2)}
+.stat{background:#fff;border-radius:8px;padding:4px 12px;font-size:12.5px;color:var(--mute);box-shadow:0 4px 12px rgba(15,23,51,.08)}
+.pop{position:absolute;bottom:calc(100% + 10px);background:var(--dark);color:#e5e9f2;border-radius:14px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.35);min-width:280px}
+.pop h3{margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.pop .xs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pop .xs button{border:1px solid var(--dline);background:var(--dark2);color:#fff;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700}
+.pop .xs button small{font-weight:400;color:#8f99ad;font-size:11px}
+.pop .xs svg{width:20px;height:20px;stroke:#60a5fa;fill:none;stroke-width:1.8}
+.pop .pl2 button{display:block;width:100%;text-align:left;border:0;background:none;color:#e5e9f2;border-radius:9px;padding:9px 10px}
+.pop .pl2 button:hover{background:var(--dark2)}
+.pop .pl2 small{display:block;color:#8f99ad}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,51,.5);display:grid;place-items:center;padding:16px}
+.modal .bx{background:#fff;border-radius:22px;max-width:560px;width:100%;padding:26px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 10px;font-size:22px}
+.modal ol{padding-left:20px;color:#3a4257}.modal li{margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-weight:500;font-size:14px;z-index:99}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:860px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{display:none}
+.mtop{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.mtop .brand{padding:0}
+.mtop nav{display:flex;gap:6px;overflow-x:auto;width:100%}
+.mtop nav a{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:13px}
+.mtop nav a[aria-current=page]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rs{top:auto;height:46vh;left:8px;right:8px;width:auto;bottom:8px}
+.bars{left:8px;right:8px;transform:none;max-width:none;bottom:calc(46vh + 16px)}
+.pill>span{display:none}
+.tb button{padding:8px 9px;font-size:13px}
+}
+</style>
 </head>
 <body>
-<main class="wrap">
-  <h1>Image to depth map</h1>
-  <p class="lead">Drop a photo of a carving, statue, face or flower. An AI model works out what is near and far, then the tool adds back the fine carving detail from your photo. White is high, black is low. Your photo never leaves your computer.</p>
-  <div class="layout">
-    <div class="panel">
-      <div class="drop" id="drop">Click or drop a photo here<br><small>JPG or PNG</small></div>
-      <div id="prog" hidden><div class="status" id="msg">Loading AI model…</div><div class="bar"><i id="pbar"></i></div></div>
-      <div id="ctl" hidden>
-        <h2>Adjust</h2>
-        <label class="chk"><input type="checkbox" id="inv"> Invert (swap high and low)</label>
-        <div class="row"><label for="det">Fine detail</label><output id="detO"></output><input type="range" id="det" min="0" max="1.5" step="0.05" value="0.6"></div>
-        <div class="row"><label for="blur">Smoothing</label><output id="blurO"></output><input type="range" id="blur" min="0" max="12" step="1" value="1"></div>
-        <div class="row"><label for="gam">Depth curve</label><output id="gamO"></output><input type="range" id="gam" min="0.4" max="2.5" step="0.05" value="1"></div>
-        <div class="row"><label for="cut">Flatten background</label><output id="cutO"></output><input type="range" id="cut" min="0" max="0.8" step="0.01" value="0"></div>
-        <h2>Export</h2>
-        <div class="two">
-          <label class="fld"><span>Width (mm)</span><input type="number" id="W" value="300" min="10" max="3000"></label>
-          <label class="fld"><span>Max depth (mm)</span><input type="number" id="D" value="10" min="0.5" max="100" step="0.5"></label>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a>
+    <div class="sec">AI TOOLS</div>
+    <nav class="grp">
+      <a href="depth.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI Depth Map</a>
+      <a href="relief.html"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Relief Sculpt Editor<span class="badge">BETA</span></a>
+      <button class="lk" id="side3d" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D Preview</button>
+      <a href="upscale.html"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>HD Upscale</a>
+      <a href="vector.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="14" rx="2"/><path d="M9 20h9a2 2 0 0 0 2-2V8"/></svg>Photo to DXF / SVG<span class="badge">NEW</span></a>
+      <a href="correct.html"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>Photo Correction</a>
+    </nav>
+    <div class="sec" style="margin-top:18px">EXPLORE &amp; LEARN</div>
+    <nav class="grp">
+      <a href="../designs.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>Design Gallery</a>
+      <button class="lk" id="sideGuide" type="button" style="color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Usage Guide<span class="badge">NEW</span></button>
+      <a href="index.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>All free tools</a>
+    </nav>
+    <div class="foot">
+      <div class="ucard"><div class="av" id="uav">?</div><div style="min-width:0"><b id="uname">Guest</b><small id="uplan">Free plan · all tools free</small></div></div>
+      <div class="ubtns"><a class="p" href="../designs.html">6,000+ designs</a><button class="s" id="uout" type="button">Sign out</button></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="mtop"><a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a>
+      <nav><a href="depth.html" aria-current="page">Depth Map</a><a href="relief.html">Relief Sculpt</a><a href="vector.html">Photo to DXF</a><a href="upscale.html">HD Upscale</a><a href="correct.html">Correction</a><a href="../designs.html">Designs</a></nav></div>
+
+    <div class="head">
+      <h1>Depth Map <span>Generation</span> <button class="guide" id="guideBtn" type="button"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Guide</button></h1>
+      <p>Upload one photo and get a clean, detailed depth map for CNC relief, then shape it in 3D and export STL, OBJ or 16-bit PNG.</p>
+      <span class="flow">Photo → Depth map → 3D relief → STL</span>
+    </div>
+
+    <div class="work">
+      <section class="card form" aria-label="Settings">
+        <div class="up" id="drop" tabindex="0" role="button" aria-label="Upload a photo"><div id="upIn"><div class="plus">+</div><div>Drag image here or upload.</div><small>JPG or PNG · carvings, statues, faces, flowers</small></div></div>
+
+        <div class="blk">
+          <button class="bh" aria-expanded="false" data-col="imp" type="button">Image Improvement <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <p class="hint">Please fix low-quality images before generating.</p>
+          <div id="imp" hidden>
+            <label class="tg">Sharpen blurry photo <span class="sw"><input type="checkbox" id="optSharp"><i></i></span></label>
+            <label class="tg">Remove grain and noise <span class="sw"><input type="checkbox" id="optDenoise"><i></i></span></label>
+            <label class="tg">Auto contrast <span class="sw"><input type="checkbox" id="optLevels" checked><i></i></span></label>
+          </div>
         </div>
-        <button class="btn pri" id="png">Save 16-bit PNG</button>
-        <button class="btn" id="stl">Save STL</button>
-        <button class="btn" id="relief">Open in Relief Sculpt</button>
-        <p class="note">In ArtCAM, import the PNG as a grayscale relief and set Z to your max depth.</p>
+
+        <div class="blk">
+          <button class="bh" aria-expanded="true" data-col="mdl" type="button">Select Model <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="models" id="mdl">
+            <button class="model big" data-m="pro" aria-pressed="true" type="button"><span class="art" style="background:radial-gradient(circle at 80% 30%,#3b82f6 0,transparent 40%),radial-gradient(circle at 15% 90%,#f97316 0,transparent 35%),linear-gradient(135deg,#0f1733,#1e3a8a 60%,#312e81)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Edist Detail Pro</b><span class="nm">DETAIL PRO</span><small>Smoothing</small><span class="seg2" id="smo"><span data-s="0">Off</span><span data-s="1" class="on">• On</span></span></button>
+            <button class="model" data-m="fast" aria-pressed="false" type="button"><span class="art" style="background:radial-gradient(circle at 75% 70%,#22d3ee 0,transparent 45%),linear-gradient(135deg,#0c4a6e,#0f1733)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Fast</b><span class="nm" style="font-size:20px">FAST</span><small>One pass, quick preview</small></button>
+            <button class="model" data-m="soft" aria-pressed="false" type="button"><span class="art" style="background:radial-gradient(circle at 70% 30%,#f5b301 0,transparent 45%),linear-gradient(135deg,#3f2a06,#0f1733)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Soft Relief</b><span class="nm" style="font-size:20px">SOFT</span><small>Smooth, rounded shapes</small></button>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="bh" style="cursor:default">Image Dimensions</div>
+          <div class="dims" id="dims">
+            <button class="dim" data-px="1024" aria-pressed="false" type="button"><b>BASIC</b><small>1K · fastest</small></button>
+            <button class="dim" data-px="2048" aria-pressed="true" type="button"><b>HD</b><small>2K · best value</small></button>
+            <button class="dim" data-px="3072" aria-pressed="false" type="button"><b>ULTRA</b><small>3K · slow</small></button>
+          </div>
+        </div>
+
+        <div class="blk">
+          <button class="bh" aria-expanded="true" data-col="prm" type="button">Detailed Parameters <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="params" id="prm">
+            <div><div class="pl">Optimal Size <span class="q" title="Cut away empty borders around the subject so the relief fills the sheet.">?</span></div><div class="opts" data-p="trim"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
+            <div><div class="pl">Background Cleanup <span class="q" title="Flatten the background to the lowest level, so only the subject is carved.">?</span></div><div class="opts" data-p="bg"><button aria-pressed="false" data-v="1" type="button">On</button><button aria-pressed="true" data-v="0" type="button">Off</button></div></div>
+            <div><div class="pl">Detail Boost <span class="q" title="Adds the fine carving texture from your photo (petals, hair, wood grain).">?</span></div><div class="opts" data-p="boost"><button aria-pressed="false" data-v="0" type="button">Off</button><button aria-pressed="true" data-v="0.35" type="button">Medium</button><button aria-pressed="false" data-v="0.7" type="button">High</button></div></div>
+            <div><div class="pl">Bit Depth <span class="q" title="16-bit gives 65,536 height levels: smooth steps in ArtCAM and Aspire. 8-bit has 256.">?</span></div><div class="opts" data-p="bits"><button aria-pressed="false" data-v="8" type="button">8 bit</button><button aria-pressed="true" data-v="16" type="button">16 bit</button></div></div>
+          </div>
+        </div>
+
+        <button class="gen" id="gen" disabled type="button">Generate depth map <span class="free">Free</span></button>
+      </section>
+
+      <section class="card res" aria-label="Result">
+        <div class="rbar"><h2 id="rtitle">Result</h2>
+          <button class="rb" id="bCmp" disabled type="button"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l-3 5 3 5M19 7l3 5-3 5"/></svg>Compare</button>
+          <button class="rb" id="bPng" disabled type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG</button>
+          <button class="rb" id="bRel" disabled type="button"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button>
+          <button class="rb p" id="b3d" disabled type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D Preview</button>
+        </div>
+        <div class="view" id="view"><div class="empty"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></div>Your depth map will show here.<br><small>White is high, black is low.</small></div></div>
+        <div class="info" id="info">Runs in your browser with the free Depth Anything V2 model (Apache 2.0). Your photo is never uploaded.</div>
+      </section>
+    </div>
+
+    <section class="hist"><h2>History</h2><div class="hgrid" id="hist"><p class="hnone">Depth maps you make are kept here on this device.</p></div></section>
+  </main>
+</div>
+
+<!-- 3D preview -->
+<div class="p3" id="p3" hidden>
+  <canvas class="gl" id="gl"></canvas>
+  <aside class="rs" aria-label="Relief settings">
+    <div class="hd"><button class="ib" id="x3d" aria-label="Close 3D preview" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Relief Settings</b><button class="ib" id="light" aria-label="Change light" title="Change light" type="button" style="color:#f5b301"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button></div>
+    <div class="bd">
+      <div class="sc">
+        <div id="tabRelief">
+          <div class="f"><div class="fl">Width <span class="num"><input type="number" id="sW" value="300" min="10" max="3000"> mm</span></div><input type="range" id="rW" min="20" max="1200" step="1" value="300"></div>
+          <div class="two">
+            <div class="f"><div class="fl">Base <span class="q" title="Solid backing under the relief.">?</span></div><div class="num"><input type="number" id="sB" value="3" min="0" max="50" step="0.1"> mm</div><input type="range" id="rB" min="0" max="20" step="0.1" value="3"></div>
+            <div class="f"><div class="fl">Relief Depth <span class="q" title="Height of the carving above the base.">?</span></div><div class="num"><input type="number" id="sD" value="10" min="0.2" max="100" step="0.1"> mm</div><input type="range" id="rD" min="0.5" max="40" step="0.1" value="10"></div>
+          </div>
+          <div class="f"><div class="fl">Contrast <span class="num"><input type="number" id="sC" value="1" min="0.3" max="3" step="0.05"></span></div><input type="range" id="rC" min="0.3" max="3" step="0.05" value="1"></div>
+          <div class="two">
+            <div class="f"><div class="fl">Highlights</div><div class="num"><input type="number" id="sH" value="0" min="-100" max="100"></div><input type="range" id="rH" min="-100" max="100" value="0"></div>
+            <div class="f"><div class="fl">Shadows</div><div class="num"><input type="number" id="sS" value="0" min="-100" max="100"></div><input type="range" id="rS" min="-100" max="100" value="0"></div>
+          </div>
+          <div class="f"><div class="fl">Relief Intensity <span class="q" title="Low keeps the relief shallow and even, high makes the tallest parts stand out.">?</span><span class="num"><input type="number" id="sI" value="0" min="0" max="100"> %</span></div><input type="range" id="rI" min="0" max="100" value="0"><div class="ends"><span>Shallow relief</span><span>Deep relief</span></div></div>
+          <div class="f"><div class="fl">Smooth surface <span class="num"><input type="number" id="sM" value="0" min="0" max="8"></span></div><input type="range" id="rM" min="0" max="8" value="0"></div>
+          <div class="f"><div class="fl">Model Options</div>
+            <label class="ck2"><input type="checkbox" id="inv"> Invert image</label>
+            <label class="ck2"><input type="checkbox" id="flat" checked> Optimize flat back</label>
+            <div class="sg" id="bm"><button aria-pressed="true" data-b="solid" type="button">Solid</button><button aria-pressed="false" data-b="cut" type="button">Base Removal</button></div>
+            <div class="sub" id="cutBox" hidden><div class="fl">Background level <span class="num"><input type="number" id="sX" value="15" min="0" max="80"> %</span></div><input type="range" id="rX" min="0" max="80" value="15"><div class="ends"><span>Keep more</span><span>Remove more</span></div></div>
+          </div>
+        </div>
+        <div id="tabFrame" hidden>
+          <div class="f"><div class="fl">Frame border <span class="num"><input type="number" id="sF" value="0" min="0" max="100"> mm</span></div><input type="range" id="rF" min="0" max="60" value="0"></div>
+          <div class="f"><div class="fl">Frame height <span class="num"><input type="number" id="sFH" value="100" min="0" max="100"> %</span></div><input type="range" id="rFH" min="0" max="100" value="100"><div class="ends"><span>Level with base</span><span>Top of relief</span></div></div>
+          <p style="color:#8f99ad;font-size:12.5px">A raised flat border around the relief, like a panel frame. Set the width to 0 for none.</p>
+        </div>
+      </div>
+      <div class="rail">
+        <button aria-pressed="true" data-t="tabRelief" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>Relief</button>
+        <button aria-pressed="false" data-t="tabFrame" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Frame</button>
       </div>
     </div>
-    <div class="stage" id="stage"><div class="status">Your depth map will show here.</div></div>
+  </aside>
+  <div class="bars">
+    <div class="bar1">
+      <div class="pill"><span>Display</span>
+        <button class="ball" data-d="mat" aria-pressed="true" title="Material" aria-label="Material view" type="button" style="background:radial-gradient(circle at 35% 30%,#fff,#9aa3b5 55%,#3b4252)"></button>
+        <button class="ball" data-d="clay" aria-pressed="false" title="Clay" aria-label="Clay view" type="button" style="background:radial-gradient(circle at 35% 30%,#fff,#d9dde5 60%,#8c94a6)"></button>
+        <button class="ball" data-d="heat" aria-pressed="false" title="Height colours" aria-label="Height colours" type="button" style="background:radial-gradient(circle at 35% 30%,#fde68a,#f97316 45%,#2563eb)"></button>
+        <button class="ball" data-d="normal" aria-pressed="false" title="Normals" aria-label="Normal map view" type="button" style="background:conic-gradient(#a78bfa,#60a5fa,#34d399,#f472b6,#a78bfa)"></button>
+      </div>
+      <div class="pill"><span>Materials</span>
+        <button class="ball" data-mt="silver" aria-pressed="true" title="Silver" aria-label="Silver" type="button" style="background:radial-gradient(circle at 35% 30%,#fff,#8f97a6 45%,#20242c)"></button>
+        <button class="ball" data-mt="white" aria-pressed="false" title="White stone" aria-label="White stone" type="button" style="background:radial-gradient(circle at 35% 30%,#fff,#e8edf3 55%,#a7b0bf)"></button>
+        <button class="ball" data-mt="wood" aria-pressed="false" title="Wood" aria-label="Wood" type="button" style="background:radial-gradient(circle at 35% 30%,#f6d7a7,#c08a4e 50%,#5c3a17)"></button>
+        <button class="ball" data-mt="copper" aria-pressed="false" title="Copper" aria-label="Copper" type="button" style="background:radial-gradient(circle at 35% 30%,#ffd3b0,#b8642e 50%,#3d1a06)"></button>
+        <button class="ball" data-mt="steel" aria-pressed="false" title="Steel" aria-label="Steel" type="button" style="background:radial-gradient(circle at 35% 30%,#eef4ff,#6b7a90 50%,#1c2330)"></button>
+        <button class="ball" data-mt="gold" aria-pressed="false" title="Gold" aria-label="Gold" type="button" style="background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a400 50%,#5c3d00)"></button>
+      </div>
+    </div>
+    <div class="tb">
+      <button id="tView" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>View</button><span class="sep"></span>
+      <button id="tTop" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/></svg>Top</button><span class="sep"></span>
+      <button id="tProf" type="button"><svg viewBox="0 0 24 24"><path d="M3 20l5-8 4 4 4-9 5 13"/></svg>Profile</button><span class="sep"></span>
+      <button id="tPre" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Presets</button>
+      <button id="tExp" class="ex" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+    </div>
+    <div class="stat" id="stat3">Size –</div>
+    <div class="pop" id="popExp" hidden><h3>Export <button class="ib" data-close="popExp" aria-label="Close" type="button" style="width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+      <div class="xs"><button id="xStl" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>STL<small>3D mesh</small></button><button id="xObj" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9"/></svg>OBJ<small>3D mesh</small></button><button id="xPng" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>PNG<small id="xBits">16 bit</small></button></div></div>
+    <div class="pop pl2" id="popPre" hidden><h3>Presets <button class="ib" data-close="popPre" aria-label="Close" type="button" style="width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+      <button data-pre="door" type="button">Door / wall panel<small>300 mm wide, 6 mm deep, 18 mm board</small></button>
+      <button data-pre="deep" type="button">Deep carving<small>Tall subject, strong highlights</small></button>
+      <button data-pre="shallow" type="button">Shallow sign / plaque<small>Low and even, 3 mm deep</small></button>
+      <button data-pre="medal" type="button">Medal / coin<small>80 mm, base removal on</small></button>
+    </div>
+    <div class="pop" id="popProf" hidden style="min-width:340px"><h3>Profile (middle row) <button class="ib" data-close="popProf" aria-label="Close" type="button" style="width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3><canvas id="prof" width="320" height="120" style="width:100%;background:#151b29;border-radius:10px"></canvas><input type="range" id="profY" min="0" max="100" value="50" style="width:100%;accent-color:#60a5fa"></div>
   </div>
-  <p class="note">AI model: Depth Anything V2 Small (Apache 2.0). It downloads once (about 25 MB), then works offline from your browser cache.</p>
-</main>
-<footer><div class="wrap">CNC Edist · free tools for CNC router and laser makers</div></footer>
-<script src="common.js"></script>
-<script type="module">
-CNC.nav('depth.html');
-const $ = CNC.$;
-let base = null, gimg = null, hp = null, W = 0, H = 0, cur = null, pipe = null, name = 'depth';
-const outs = () => { $('#detO').textContent = Math.round($('#det').value * 100) + '%'; $('#blurO').textContent = $('#blur').value; $('#gamO').textContent = (+$('#gam').value).toFixed(2); $('#cutO').textContent = Math.round($('#cut').value * 100) + '%' };
+</div>
 
+<div class="modal" id="guide" hidden><div class="bx" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <h3 id="gt">How to make a CNC relief</h3>
+  <ol>
+    <li><b>Upload a photo</b> of a carving, statue, face or flower. A straight, well-lit photo gives the best result. Use Photo Correction first if it was taken at an angle.</li>
+    <li><b>Pick a model.</b> Detail Pro works the photo in overlapping tiles for the sharpest carving detail. Fast is a quick single pass. Soft Relief gives smooth, rounded shapes.</li>
+    <li><b>Choose the size.</b> HD (2K) is the best value. Ultra (3K) takes longer.</li>
+    <li><b>Generate</b>, then check it with Compare. White is high, black is low.</li>
+    <li><b>Open 3D Preview</b> to set the width, base and relief depth in millimetres, and the contrast and intensity.</li>
+    <li><b>Export</b> STL or OBJ for Aspire, Fusion or a 3D printer, or a 16-bit PNG for ArtCAM (import as a grayscale relief and set Z to your depth).</li>
+  </ol>
+  <button class="gen" id="gClose" type="button">Got it</button>
+</div></div>
+
+<script src="common.js"></script>
+<script src="depthcore.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script type="module">
+const D = window.DepthCore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const toast = CNC.toast;
+const st = { model: 'pro', smooth: 1, px: 2048, trim: 1, bg: 0, boost: 0.35, bits: 16 };
+let file = null, srcURL = null, pipe = null, res = null; // res: {d, w, h, name, photo(canvas)}
+
+// ---------- user card ----------
+document.addEventListener('cnc-auth', e => { const u = e.detail; $('#uname').textContent = u ? (u.displayName || u.email) : 'Guest';
+  const av = $('#uav'); av.replaceChildren(); if (u && u.photoURL) { const im = new Image(); im.src = u.photoURL; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.cssText = 'width:40px;height:40px;border-radius:50%'; av.append(im) } else av.textContent = u ? (u.displayName || u.email || '?')[0].toUpperCase() : '?' });
+$('#uout').onclick = () => window.cncSignOut && window.cncSignOut();
+
+// ---------- form controls ----------
+$$('.bh[data-col]').forEach(b => { const t = $('#' + b.dataset.col); t.hidden = b.getAttribute('aria-expanded') !== 'true'; b.onclick = () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); t.hidden = !o } });
+$$('.model').forEach(b => b.onclick = e => {
+  const s = e.target.closest('[data-s]');
+  if (s) { st.smooth = +s.dataset.s; $$('#smo span').forEach(x => { const on = x === s; x.classList.toggle('on', on); x.textContent = (on ? '• ' : '') + (x.dataset.s === '1' ? 'On' : 'Off') }) }
+  st.model = b.dataset.m; $$('.model').forEach(x => x.setAttribute('aria-pressed', x === b)) });
+$$('.dim').forEach(b => b.onclick = () => { st.px = +b.dataset.px; $$('.dim').forEach(x => x.setAttribute('aria-pressed', x === b)) });
+$$('.opts').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { st[g.dataset.p] = +b.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (g.dataset.p === 'bits') $('#xBits').textContent = st.bits + ' bit' }));
+const guide = () => $('#guide').hidden = false; $('#guideBtn').onclick = guide; $('#sideGuide').onclick = guide; $('#gClose').onclick = () => $('#guide').hidden = true;
+$('#guide').onclick = e => { if (e.target.id === 'guide') $('#guide').hidden = true };
+
+CNC.picker($('#drop'), f => { file = f; if (srcURL) URL.revokeObjectURL(srcURL); srcURL = URL.createObjectURL(f);
+  const im = new Image(); im.src = srcURL; im.alt = 'Your photo'; const c = document.createElement('span'); c.className = 'chg'; c.textContent = 'Change';
+  $('#drop').replaceChildren(im, c); $('#gen').disabled = false });
+$('#drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#drop').click() } };
+
+// ---------- busy view ----------
+function busy(msg, p) { let b = $('#view .busy'); if (!b) { b = document.createElement('div'); b.className = 'busy'; b.innerHTML = '<div class="dots">' + '<i></i>'.repeat(9) + '</div><div class="m"></div><div class="pbar"><i></i></div>'; $('#view').replaceChildren(b) } b.querySelector('.m').textContent = msg; b.querySelector('.pbar i').style.width = (p == null ? 0 : p * 100) + '%' }
+
+// ---------- AI model ----------
 async function model() {
   if (pipe) return pipe;
-  const { pipeline, env } = await import(CNC.TRANSFORMERS);
-  env.allowLocalModels = false;
-  const files = {};
-  const opts = { progress_callback: p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total]; const v = Object.values(files), l = v.reduce((a, b) => a + b[0], 0), t = v.reduce((a, b) => a + b[1], 0); $('#pbar').style.width = (100 * l / t) + '%'; $('#msg').textContent = `Downloading AI model… ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB` } } };
+  const { pipeline, env } = await import(CNC.TRANSFORMERS); env.allowLocalModels = false;
+  const files = {}; const opts = { progress_callback: p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total]; const v = Object.values(files), l = v.reduce((a, b) => a + b[0], 0), t = v.reduce((a, b) => a + b[1], 0); busy(`Downloading the AI model, first time only… ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB`, l / t) } } };
   try { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...opts, device: navigator.gpu ? 'webgpu' : 'wasm' }) }
   catch (e) { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', opts) }
   return pipe;
 }
-
-CNC.picker($('#drop'), async file => {
-  name = file.name.replace(/\.[^.]+$/, '');
-  $('#prog').hidden = false; $('#ctl').hidden = true; $('#msg').textContent = 'Loading AI model…'; $('#pbar').style.width = '5%';
-  try {
-    const img = await CNC.loadImage(file), src = CNC.toCanvas(img, 2048);
-    const p = await model();
-    $('#msg').textContent = 'Working out the depth…'; $('#pbar').style.width = '100%';
-    const out = await p(src.toDataURL('image/png'));
-    const t = out.predicted_depth, d = t.dims, th = d[d.length - 2], tw = d[d.length - 1], data = t.data;
-    let mn = Infinity, mx = -Infinity; for (const v of data) { if (v < mn) mn = v; if (v > mx) mx = v }
-    W = src.width; H = src.height; base = new Float32Array(W * H);
-    for (let y = 0; y < H; y++) { const v = y / (H - 1) * (th - 1), r = Math.min(th - 2, Math.floor(v)), fv = v - r;
-      for (let x = 0; x < W; x++) { const u = x / (W - 1) * (tw - 1), i = Math.min(tw - 2, Math.floor(u)), fu = u - i, k = r * tw + i;
-        const val = (data[k] * (1 - fu) + data[k + 1] * fu) * (1 - fv) + (data[k + tw] * (1 - fu) + data[k + tw + 1] * fu) * fv;
-        base[y * W + x] = (val - mn) / (mx - mn || 1) } }
-    gimg = CNC.gray(src); { const r = Math.max(2, Math.round(Math.max(W, H) / 250)), bl = CNC.boxBlur(gimg, W, H, r); hp = new Float32Array(W * H); for (let i = 0; i < hp.length; i++) hp[i] = gimg[i] - bl[i] }
-    $('#prog').hidden = true; $('#ctl').hidden = false; outs(); render();
-  } catch (e) { $('#msg').textContent = 'Something went wrong: ' + e.message + '. Try a smaller photo or another browser (Chrome works best).' }
-});
-
-function render() {
-  if (!base) return;
-  let a = CNC.boxBlur(base, W, H, +$('#blur').value);
-  const g = +$('#gam').value, cut = +$('#cut').value, inv = $('#inv').checked, out = new Float32Array(a.length);
-  const det = +$('#det').value;
-  for (let i = 0; i < a.length; i++) { let v = inv ? 1 - a[i] : a[i]; v = cut ? Math.max(0, (v - cut) / (1 - cut)) : v; v = Math.pow(v, g);
-    if (det && hp && v > 0) v += det * (inv ? -hp[i] : hp[i]) * 0.9 * Math.min(1, v * 4); out[i] = v < 0 ? 0 : v > 1 ? 1 : v }
-  cur = out;
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), im = x.createImageData(W, H);
-  for (let i = 0; i < out.length; i++) { const v = out[i] * 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255 }
-  x.putImageData(im, 0, 0); $('#stage').replaceChildren(c);
+async function infer(canvas, w, h) { // depth for a canvas, resized to w x h, normalised 0..1
+  const out = await pipe(canvas.toDataURL('image/png')); const t = out.predicted_depth, d = t.dims, th = d[d.length - 2], tw = d[d.length - 1];
+  return D.normalize(D.resize(t.data, tw, th, w, h));
 }
-['inv', 'det', 'blur', 'gam', 'cut'].forEach(id => $('#' + id).addEventListener('input', () => { outs(); render() }));
-const mm = () => { const w = +$('#W').value || 300; return [w, w * H / W, +$('#D').value || 10] };
-$('#png').onclick = async () => CNC.save(`${name}_depth_${W}x${H}_16bit.png`, await CNC.png16(cur, W, H));
-$('#stl').onclick = () => { const [w, h, d] = mm(); CNC.save(`${name}_relief_${Math.round(w)}x${Math.round(h)}x${d}mm.stl`, CNC.stl(cur, W, H, w, h, d, 3)) };
-$('#relief').onclick = async () => { const [w, h, d] = mm(); await CNC.put('handoff', { vals: cur, w: W, h: H, Wmm: w, Hmm: h, Dmm: d }); location.href = 'relief.html#from-depth' };
+
+// ---------- image improvement ----------
+function improve(c) {
+  const x = c.getContext('2d'), W = c.width, H = c.height, id = x.getImageData(0, 0, W, H), p = id.data;
+  if ($('#optDenoise').checked) { const t = document.createElement('canvas'); t.width = W; t.height = H; const tx = t.getContext('2d'); tx.filter = `blur(${Math.max(1, Math.round(Math.max(W, H) / 1400))}px)`; tx.drawImage(c, 0, 0); const b = tx.getImageData(0, 0, W, H).data; for (let i = 0; i < p.length; i++) p[i] = p[i] * 0.45 + b[i] * 0.55 }
+  if ($('#optSharp').checked) { const t = document.createElement('canvas'); t.width = W; t.height = H; const tx = t.getContext('2d'); tx.putImageData(id, 0, 0); const t2 = document.createElement('canvas'); t2.width = W; t2.height = H; const x2 = t2.getContext('2d'); x2.filter = `blur(${Math.max(1, Math.round(Math.max(W, H) / 900))}px)`; x2.drawImage(t, 0, 0); const b = x2.getImageData(0, 0, W, H).data; for (let i = 0; i < p.length; i++) if (i % 4 !== 3) p[i] = Math.max(0, Math.min(255, p[i] + 0.9 * (p[i] - b[i]))) }
+  if ($('#optLevels').checked) { const h = new Uint32Array(256); for (let i = 0; i < p.length; i += 4) h[(p[i] * 77 + p[i + 1] * 150 + p[i + 2] * 29) >> 8]++; const n = W * H; let a = 0, lo = 0, hi = 255; for (let i = 0; i < 256; i++) { a += h[i]; if (a > n * 0.01) { lo = i; break } } a = 0; for (let i = 255; i >= 0; i--) { a += h[i]; if (a > n * 0.01) { hi = i; break } } const s = 255 / Math.max(1, hi - lo); if (hi - lo < 235) for (let i = 0; i < p.length; i++) if (i % 4 !== 3) p[i] = Math.max(0, Math.min(255, (p[i] - lo) * s)) }
+  x.putImageData(id, 0, 0); return c;
+}
+function sub(c, r) { const t = document.createElement('canvas'); t.width = r.w; t.height = r.h; t.getContext('2d').drawImage(c, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h); return t }
+
+// ---------- generate ----------
+$('#gen').onclick = async () => {
+  if (!file) return; $('#gen').disabled = true; const t0 = performance.now();
+  try {
+    busy('Preparing your photo…', 0.02);
+    const img = await CNC.loadImage(file), c = improve(CNC.toCanvas(img, st.px)), W = c.width, H = c.height;
+    await model();
+    busy('Working out the overall shape…', 0.1);
+    let d = await infer(c, W, H);
+    if (st.model === 'pro') {
+      const size = Math.max(384, Math.round(Math.max(W, H) / (st.px >= 3000 ? 3.2 : st.px >= 2000 ? 2.6 : 1.8)));
+      const tl = D.tiles(W, H, size, 0.3), parts = [];
+      for (let i = 0; i < tl.length; i++) { busy(`Drawing fine detail… part ${i + 1} of ${tl.length}`, 0.12 + 0.78 * i / tl.length); parts.push({ ...tl[i], d: await infer(sub(c, tl[i]), tl[i].w, tl[i].h) }) }
+      busy('Joining the parts…', 0.92); await new Promise(r => setTimeout(r, 30));
+      d = D.normalize(D.merge(d, W, H, parts, Math.round(size / 5)));
+      if (st.smooth) d = D.blur(d, W, H, 1);
+    } else if (st.model === 'soft') d = D.normalize(D.blur(d, W, H, Math.max(2, Math.round(Math.max(W, H) / 400))));
+    busy('Finishing…', 0.96);
+    if (st.bg) d = D.cleanBackground(d);
+    if (st.boost) d = D.addDetail(d, CNC.gray(c), W, H, st.boost);
+    let w = W, h = H, photo = c;
+    if (st.trim) { const b = D.trimBox(d, W, H, st.bg ? 0.02 : 0.03); if (b.w * b.h < W * H * 0.97) { d = D.crop(d, W, b); w = b.w; h = b.h; photo = sub(c, b) } }
+    res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo };
+    show(); $$('.rb').forEach(b => b.disabled = false);
+    $('#info').textContent = `${w} × ${h} px · ${st.model === 'pro' ? 'Detail Pro' : st.model === 'fast' ? 'Fast' : 'Soft Relief'} · made in ${((performance.now() - t0) / 1000).toFixed(1)} s on your device`;
+    addHistory();
+  } catch (e) { console.error(e); $('#view').innerHTML = ''; const p = document.createElement('div'); p.className = 'empty'; p.textContent = 'Something went wrong: ' + e.message + '. Try Basic size or the Fast model. Chrome works best.'; $('#view').append(p) }
+  $('#gen').disabled = false;
+};
+
+function depthCanvas(d, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), im = x.createImageData(w, h); for (let i = 0; i < d.length; i++) { const v = d[i] * 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255 } x.putImageData(im, 0, 0); return c }
+let cmp = false;
+function show() {
+  if (!res) return; const dc = depthCanvas(res.d, res.w, res.h);
+  $('#rtitle').textContent = res.name;
+  if (!cmp) { $('#view').replaceChildren(dc); return }
+  const box = document.createElement('div'); box.className = 'cmp'; box.append(dc);
+  const top = document.createElement('div'); top.className = 'top'; const pc = document.createElement('canvas'); pc.width = res.w; pc.height = res.h; pc.getContext('2d').drawImage(res.photo, 0, 0); top.append(pc);
+  const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 100; r.value = 50; r.setAttribute('aria-label', 'Compare photo and depth');
+  box.append(top, r); $('#view').replaceChildren(box);
+  const fit = () => { const W = dc.getBoundingClientRect().width, H = dc.getBoundingClientRect().height; pc.style.width = W + 'px'; pc.style.height = H + 'px'; top.style.width = (W * r.value / 100) + 'px' };
+  r.oninput = fit; requestAnimationFrame(fit);
+}
+$('#bCmp').onclick = () => { cmp = !cmp; $('#bCmp').classList.toggle('p', cmp); show() };
+async function savePng(vals, w, h, name) {
+  if (st.bits === 16) return CNC.save(`${name}_${w}x${h}_16bit.png`, await CNC.png16(vals, w, h));
+  depthCanvas(vals, w, h).toBlob(b => CNC.save(`${name}_${w}x${h}_8bit.png`, b), 'image/png');
+}
+$('#bPng').onclick = () => res && savePng(res.d, res.w, res.h, res.name + '_depth');
+$('#bRel').onclick = async () => { if (!res) return; await CNC.put('handoff', { vals: res.d, w: res.w, h: res.h, Wmm: 300, Hmm: 300 * res.h / res.w, Dmm: 10 }); location.href = 'relief.html#from-depth' };
+
+// ---------- history (IndexedDB, this device only) ----------
+const HMAX = 6;
+function db() { return new Promise((ok, no) => { const r = indexedDB.open('cncedist-studio', 1); r.onupgradeneeded = () => r.result.createObjectStore('h', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) }) }
+async function hAll() { const x = await db(); return new Promise(ok => { const q = x.transaction('h').objectStore('h').getAll(); q.onsuccess = () => ok(q.result.sort((a, b) => b.id - a.id)); q.onerror = () => ok([]) }) }
+async function hPut(v) { const x = await db(); return new Promise(ok => { const t = x.transaction('h', 'readwrite'); t.objectStore('h').put(v); t.oncomplete = ok; t.onerror = ok }) }
+async function hDel(id) { const x = await db(); return new Promise(ok => { const t = x.transaction('h', 'readwrite'); t.objectStore('h').delete(id); t.oncomplete = ok; t.onerror = ok }) }
+async function addHistory() {
+  try {
+    const q = new Uint16Array(res.d.length); for (let i = 0; i < q.length; i++) q[i] = Math.round(res.d[i] * 65535);
+    const s = Math.min(1, 320 / Math.max(res.w, res.h)), tc = document.createElement('canvas'); tc.width = Math.round(res.w * s); tc.height = Math.round(res.h * s); tc.getContext('2d').drawImage(depthCanvas(res.d, res.w, res.h), 0, 0, tc.width, tc.height);
+    await hPut({ id: Date.now(), name: res.name, w: res.w, h: res.h, data: q, thumb: tc.toDataURL('image/jpeg', 0.85) });
+    const all = await hAll(); for (const o of all.slice(HMAX)) await hDel(o.id);
+  } catch (e) { console.warn('history', e) }
+  drawHistory();
+}
+const IC = { open: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>', dl: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>', del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>' };
+async function drawHistory() {
+  let all = []; try { all = await hAll() } catch (e) { }
+  const g = $('#hist'); if (!all.length) { g.innerHTML = '<p class="hnone">Depth maps you make are kept here on this device.</p>'; return }
+  g.replaceChildren(...all.map(o => { const b = document.createElement('div'); b.className = 'hi'; b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'Open ' + o.name);
+    const im = new Image(); im.src = o.thumb; im.alt = o.name; b.append(im);
+    const ok = document.createElement('span'); ok.className = 'ok'; ok.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; b.append(ok);
+    const act = document.createElement('div'); act.className = 'act'; act.innerHTML = `<span data-a="3d" title="3D preview">${IC.open}</span><span data-a="dl" title="Download PNG">${IC.dl}</span><span data-a="del" title="Delete">${IC.del}</span>`; b.append(act);
+    const load = () => { const d = new Float32Array(o.data.length); for (let i = 0; i < d.length; i++) d[i] = o.data[i] / 65535; res = { d, w: o.w, h: o.h, name: o.name, photo: depthCanvas(d, o.w, o.h) }; cmp = false; $('#bCmp').classList.remove('p'); show(); $$('.rb').forEach(x => x.disabled = false); $('#info').textContent = `${o.w} × ${o.h} px · from history` };
+    b.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'del') { await hDel(o.id); drawHistory(); return } load(); if (a === 'dl') savePng(res.d, res.w, res.h, res.name + '_depth'); else if (a === '3d') open3d(); else window.scrollTo({ top: 0, behavior: 'smooth' }) };
+    b.onkeydown = e => { if (e.key === 'Enter') b.click() };
+    return b }));
+}
+drawHistory();
+
+// ---------- 3D preview ----------
+let R = null; // three.js state
+const rs = { W: 300, B: 3, D: 10, contrast: 1, highlights: 0, shadows: 0, intensity: 0, smooth: 0, invert: false, flat: true, mode: 'solid', cut: 0.15, frame: 0, frameH: 1, disp: 'mat', mat: 'silver', light: 0 };
+const pairs = [['W', 'W'], ['B', 'B'], ['D', 'D'], ['C', 'contrast'], ['H', 'highlights'], ['S', 'shadows'], ['I', 'intensity'], ['M', 'smooth'], ['X', 'cut', 100], ['F', 'frame'], ['FH', 'frameH', 100]];
+function syncInputs() { for (const [k, p, sc] of pairs) { const v = sc ? Math.round(rs[p] * sc) : rs[p]; $('#s' + k).value = v; $('#r' + k).value = v } $('#inv').checked = rs.invert; $('#flat').checked = rs.flat; $$('#bm button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === rs.mode)); $('#cutBox').hidden = rs.mode !== 'cut' }
+for (const [k, p, sc] of pairs) for (const pre of ['s', 'r']) $('#' + pre + k).addEventListener('input', e => { const v = +e.target.value; if (isNaN(v)) return; rs[p] = sc ? v / sc : v; $('#' + (pre === 's' ? 'r' : 's') + k).value = e.target.value; rebuild() });
+$('#inv').onchange = () => { rs.invert = $('#inv').checked; rebuild() };
+$('#flat').onchange = () => { rs.flat = $('#flat').checked; rebuild() };
+$$('#bm button').forEach(b => b.onclick = () => { rs.mode = b.dataset.b; syncInputs(); rebuild() });
+$$('.rail button').forEach(b => b.onclick = () => { $$('.rail button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#tabRelief').hidden = b.dataset.t !== 'tabRelief'; $('#tabFrame').hidden = b.dataset.t !== 'tabFrame' });
+
+// relief heights (0..1 of relief depth) at a given grid size, with all settings applied
+function heights(w, h, src = res) {
+  let d = src.d, sw = src.w, sh = src.h;
+  if (w !== sw || h !== sh) d = D.resize(d, sw, sh, w, h);
+  if (rs.smooth) d = D.blur(d, w, h, Math.max(1, Math.round(rs.smooth * Math.max(w, h) / 600)));
+  d = D.shape(d, { invert: rs.invert, contrast: rs.contrast, highlights: rs.highlights, shadows: rs.shadows, intensity: rs.intensity, cut: rs.mode === 'cut' ? rs.cut : 0 });
+  if (rs.frame > 0) { const fx = Math.round(rs.frame / rs.W * w); if (fx > 0) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < fx || y < fx || x >= w - fx || y >= h - fx) d[y * w + x] = rs.frameH }
+  return d;
+}
+function mmSize() { const W = rs.W, H = W * res.h / res.w; return [W, H] }
+
+function matcap(kind) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const C = { silver: ['#ffffff', '#b9c0cc', '#59606e', '#1a1d24'], white: ['#ffffff', '#f2f4f7', '#c3c9d3', '#7d8594'], wood: ['#ffe9c7', '#d9a46a', '#9a6131', '#3b230d'], copper: ['#ffe2cc', '#e08a52', '#8f4318', '#2e1205'], steel: ['#f4f8ff', '#a6b3c6', '#4f5b6e', '#141a24'], gold: ['#fff7d6', '#f2c94c', '#b07d00', '#3d2a00'], clay: ['#ffffff', '#e4e7ec', '#aab1bd', '#6b7280'] }[kind];
+  const g = x.createRadialGradient(95, 80, 6, 128, 128, 135); g.addColorStop(0, C[0]); g.addColorStop(0.35, C[1]); g.addColorStop(0.75, C[2]); g.addColorStop(1, C[3]);
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  if (kind !== 'clay' && kind !== 'white') { const s = x.createRadialGradient(90, 72, 0, 90, 72, 40); s.addColorStop(0, 'rgba(255,255,255,.85)'); s.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = s; x.fillRect(0, 0, 256, 256) }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+function material() {
+  if (rs.disp === 'normal') return new THREE.MeshNormalMaterial();
+  if (rs.disp === 'heat') return new THREE.MeshMatcapMaterial({ matcap: matcap('white'), vertexColors: true });
+  return new THREE.MeshMatcapMaterial({ matcap: matcap(rs.disp === 'clay' ? 'clay' : rs.mat) });
+}
+function init3d() {
+  if (R) return R;
+  if (!window.THREE) { toast('3D viewer could not load. Check your internet and refresh.'); return null }
+  const canvas = $('#gl'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 1, 20000), ctl = new THREE.OrbitControls(cam, canvas);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.12;
+  const group = new THREE.Group(); scene.add(group);
+  R = { renderer, scene, cam, ctl, group, mesh: null, base: null, need: true };
+  const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); R.need = true };
+  addEventListener('resize', size); size(); ctl.addEventListener('change', () => R.need = true);
+  const loop = () => { if (!$('#p3').hidden) { ctl.update(); if (R.need) { renderer.render(scene, cam); R.need = false } } requestAnimationFrame(loop) }; loop();
+  return R;
+}
+let rbT = null;
+function rebuild() { clearTimeout(rbT); rbT = setTimeout(build, 60) }
+function build() {
+  if (!R || !res) return;
+  const n = Math.min(420, Math.max(res.w, res.h)), gw = Math.max(2, Math.round(res.w / Math.max(res.w, res.h) * n)), gh = Math.max(2, Math.round(res.h / Math.max(res.w, res.h) * n));
+  const hv = heights(gw, gh), [Wm, Hm] = mmSize(), B = rs.flat ? rs.B : rs.B;
+  const geo = new THREE.PlaneGeometry(Wm, Hm, gw - 1, gh - 1), pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setZ(i, B + hv[i] * rs.D);
+  if (rs.disp === 'heat') { const col = new Float32Array(pos.count * 3); for (let i = 0; i < pos.count; i++) { const v = hv[i]; const r = Math.min(1, Math.max(0, 1.6 * v - 0.2)), g = Math.max(0, 1 - Math.abs(v - 0.55) * 2.2), b = Math.max(0, 1 - 1.8 * v); col[i * 3] = r; col[i * 3 + 1] = g; col[i * 3 + 2] = b } geo.setAttribute('color', new THREE.BufferAttribute(col, 3)) }
+  geo.computeVertexNormals();
+  const mat = material();
+  if (R.mesh) { R.group.remove(R.mesh); R.mesh.geometry.dispose(); R.mesh.material.dispose() }
+  if (R.base) { R.group.remove(R.base); R.base.geometry.dispose(); R.base.material.dispose(); R.base = null }
+  R.mesh = new THREE.Mesh(geo, mat); R.group.add(R.mesh);
+  if (B > 0.01) { const bg = new THREE.BoxGeometry(Wm, Hm, B); bg.translate(0, 0, B / 2); R.base = new THREE.Mesh(bg, rs.disp === 'normal' ? new THREE.MeshNormalMaterial() : new THREE.MeshMatcapMaterial({ matcap: matcap(rs.disp === 'clay' || rs.disp === 'heat' ? 'clay' : rs.mat) })); R.group.add(R.base) }
+  R.group.rotation.set(-Math.PI / 2 + (rs.light ? 0 : 0), 0, 0);
+  const faces = (gw - 1) * (gh - 1) * 2;
+  $('#stat3').textContent = `Size ${Wm.toFixed(0)} × ${Hm.toFixed(0)} × ${(B + rs.D).toFixed(1)} mm  ·  base ${B} mm + relief ${rs.D} mm  ·  ${(faces / 1000).toFixed(0)}k faces preview`;
+  R.need = true; if (!$('#popProf').hidden) drawProfile();
+}
+function frameView(top) { const [Wm, Hm] = mmSize(), r = Math.max(Wm, Hm), c = R.cam, rsw = Math.min(400, innerWidth * 0.3);
+  if (top) c.position.set(0, r * 1.9, 0.001); else c.position.set(-r * 0.55, r * 1.05, r * 1.35);
+  R.ctl.target.set(innerWidth > 860 ? r * 0.18 * (rsw / 400) : 0, 0, 0); c.lookAt(R.ctl.target); R.ctl.update(); R.need = true }
+function open3d() {
+  if (!res) { toast('Generate a depth map first'); return }
+  $('#p3').hidden = false; if (!init3d()) { $('#p3').hidden = true; return }
+  rs.W = Math.max(20, Math.round(rs.W)); syncInputs(); build(); frameView(false);
+}
+$('#b3d').onclick = open3d; $('#side3d').onclick = open3d;
+$('#x3d').onclick = () => { $('#p3').hidden = true; $$('.pop').forEach(p => p.hidden = true) };
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#guide').hidden) $('#guide').hidden = true; else if (!$('#p3').hidden) $('#x3d').click() } });
+$$('[data-d]').forEach(b => b.onclick = () => { rs.disp = b.dataset.d; $$('[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b)); build() });
+$$('[data-mt]').forEach(b => b.onclick = () => { rs.mat = b.dataset.mt; rs.disp = rs.disp === 'normal' || rs.disp === 'heat' || rs.disp === 'clay' ? 'mat' : rs.disp; $$('[data-mt]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('[data-d]').forEach(x => x.setAttribute('aria-pressed', x.dataset.d === rs.disp)); build() });
+$('#light').onclick = () => { const order = ['silver', 'white', 'wood', 'copper', 'steel', 'gold']; const i = (order.indexOf(rs.mat) + 1) % order.length; $(`[data-mt="${order[i]}"]`).click() };
+$('#tView').onclick = () => frameView(false); $('#tTop').onclick = () => frameView(true);
+const pop = id => { $$('.pop').forEach(p => p.hidden = p.id !== id ? true : !p.hidden) };
+$('#tExp').onclick = () => pop('popExp'); $('#tPre').onclick = () => pop('popPre'); $('#tProf').onclick = () => { pop('popProf'); drawProfile() };
+$$('[data-close]').forEach(b => b.onclick = () => $('#' + b.dataset.close).hidden = true);
+function drawProfile() {
+  if (!res) return; const c = $('#prof'), x = c.getContext('2d'), w = 320, h = Math.max(2, Math.round(320 * res.h / res.w)), hv = heights(w, h), row = Math.min(h - 1, Math.round(+$('#profY').value / 100 * (h - 1)));
+  x.clearRect(0, 0, c.width, c.height); x.fillStyle = '#2b4a8a'; x.strokeStyle = '#60a5fa'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 120);
+  const tot = rs.B + rs.D || 1; for (let i = 0; i < w; i++) x.lineTo(i, 120 - (rs.B + hv[row * w + i] * rs.D) / tot * 110); x.lineTo(320, 120); x.closePath(); x.fill(); x.stroke();
+}
+$('#profY').oninput = drawProfile;
+const PRE = { door: { W: 300, B: 12, D: 6, contrast: 1.1, highlights: 10, shadows: 0, intensity: 15, smooth: 1, mode: 'solid' }, deep: { D: 18, contrast: 1.3, highlights: 30, shadows: -10, intensity: 45, smooth: 0, mode: 'solid' }, shallow: { D: 3, B: 6, contrast: 0.9, highlights: 0, shadows: 10, intensity: 0, smooth: 2, mode: 'solid' }, medal: { W: 80, B: 2, D: 2.5, contrast: 1.2, highlights: 15, shadows: 0, intensity: 10, smooth: 1, mode: 'cut', cut: 0.2 } };
+$$('[data-pre]').forEach(b => b.onclick = () => { Object.assign(rs, PRE[b.dataset.pre]); syncInputs(); build(); frameView(false); toast('Preset applied: ' + b.firstChild.textContent.trim()) });
+
+// exports at full quality
+function fullGrid() { const n = Math.min(1400, Math.max(res.w, res.h)), s = n / Math.max(res.w, res.h), w = Math.max(2, Math.round(res.w * s)), h = Math.max(2, Math.round(res.h * s)); return [heights(w, h), w, h] }
+const fname = () => { const [Wm, Hm] = mmSize(); return `${res.name}_relief_${Math.round(Wm)}x${Math.round(Hm)}x${+(rs.B + rs.D).toFixed(1)}mm` };
+$('#xStl').onclick = () => { if (!res) return; toast('Building STL…'); setTimeout(() => { const [hv, w, h] = fullGrid(), [Wm, Hm] = mmSize(); CNC.save(fname() + '.stl', CNC.stl(hv, w, h, Wm, Hm, rs.D, rs.B, 900)) }, 30) };
+$('#xObj').onclick = () => { if (!res) return; toast('Building OBJ…'); setTimeout(() => { const [hv, w, h] = fullGrid(), [Wm, Hm] = mmSize(); CNC.save(fname() + '.obj', new Blob([D.obj(hv, w, h, Wm, Hm, rs.D, rs.B, 700)], { type: 'text/plain' })) }, 30) };
+$('#xPng').onclick = () => { if (!res) return; const hv = heights(res.w, res.h); savePng(hv, res.w, res.h, res.name + '_relief') };
+
+// handoff from other tools (e.g. a depth map opened from the gallery later)
+if (location.hash === '#guide') guide();
 </script>
 </body>
 </html>
