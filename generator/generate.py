@@ -555,13 +555,13 @@ def write_png(d, path, size=900):
     W, H = d["w"], d["h"]
     s = (size - 40) / max(W, H)
     iw, ih = int(W * s) + 40, int(H * s) + 40
-    im = Image.new("RGB", (iw, ih), (24, 25, 27))
+    im = Image.new("L", (iw, ih), 255)
     dr = ImageDraw.Draw(im)
     tf = lambda pts: [(20 + x * s, 20 + (H - y) * s) for x, y in pts]
     for p in d["outline"]:
-        dr.polygon(tf(p.exterior.coords), fill=(200, 155, 98))
+        dr.polygon(tf(p.exterior.coords), fill=0)
     for p in d["holes"]:
-        dr.polygon(tf(p.exterior.coords), fill=(24, 25, 27))
+        dr.polygon(tf(p.exterior.coords), fill=255)
     im.save(path, optimize=True)
 
 
