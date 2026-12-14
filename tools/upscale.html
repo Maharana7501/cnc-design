@@ -3,62 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HD Image Upscale – free AI photo enhancer | CNC Edits</title>
-<meta name="description" content="Free AI upscaler: make a small or blurry design photo twice as sharp before tracing it to DXF or a relief. Runs in your browser, nothing is uploaded.">
+<title>HD Upscale and Sharpen – enlarge design photos | CNC Edits</title>
+<meta name="description" content="Free tool: enlarge a small design photo 2× or 4×, remove grain and sharpen the edges before tracing it to DXF or turning it into a relief. Runs in your browser in seconds.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tools.css">
-<style>.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;width:100%}.pair figure{margin:0}.pair figcaption{color:var(--mute);font-size:13px;margin-top:4px}.pair canvas,.pair img{width:100%;height:auto;image-rendering:auto}</style>
+<style>.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;width:100%}.pair figure{margin:0}.pair figcaption{color:var(--mute);font-size:13px;margin-top:4px}.pair canvas{width:100%;height:auto}</style>
 </head>
 <body>
 <main class="wrap">
-  <h1>HD image upscale</h1>
-  <p class="lead">Give a small or soft photo of a design and get it back twice as large and sharper, so lines trace cleaner and depth maps come out smoother. An AI model does the work inside your browser.</p>
+  <h1>HD upscale and sharpen</h1>
+  <p class="lead">Make a small or soft design photo bigger and crisper so it traces cleaner and makes smoother reliefs. Enlarge it, take out the grain, and bring back sharp edges. Works in seconds on any laptop or phone.</p>
   <div class="layout">
     <div class="panel">
-      <div class="drop" id="drop">Click or drop a photo here<br><small>Up to 512 px on the long side is upscaled as is; larger photos are first reduced</small></div>
-      <div id="prog" hidden><div class="status" id="msg">Loading AI model…</div><div class="bar"><i id="pbar"></i></div></div>
+      <div class="drop" id="drop">Click or drop a photo here</div>
       <div id="ctl" hidden>
-        <h2>Scale</h2>
-        <label class="fld"><span>Enlarge</span><select id="sc"><option value="1">2× (fast)</option><option value="2">4× (runs twice, slower)</option></select></label>
-        <button class="btn pri" id="go">Upscale again</button>
-        <button class="btn" id="save" disabled>Save PNG</button>
+        <h2>Enlarge</h2>
+        <label class="fld"><span>Scale</span><select id="sc"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+        <div class="row"><label for="dn">Remove grain</label><output id="dnO"></output><input type="range" id="dn" min="0" max="3" step="1" value="1"></div>
+        <div class="row"><label for="sh">Sharpen edges</label><output id="shO"></output><input type="range" id="sh" min="0" max="2.5" step="0.05" value="1"></div>
+        <label class="chk"><input type="checkbox" id="bw"> Grayscale</label>
+        <button class="btn pri" id="save" disabled>Save PNG</button>
         <p class="note" id="stat"></p>
       </div>
     </div>
     <div class="stage" id="stage"><div class="status">Before and after will show here.</div></div>
   </div>
-  <p class="note">AI model: Swin2SR x2 (Apache 2.0). It downloads once (about 4 MB), then is cached by your browser. A big photo can take a minute on an older laptop.</p>
 </main>
 <footer><div class="wrap">CNC Edits · free tools for CNC router and laser makers</div></footer>
 <script src="common.js"></script>
-<script type="module">
+<script>
+{
 CNC.nav('upscale.html');
 const $ = CNC.$;
-let pipe = null, src = null, result = null, name = 'photo';
-async function model() {
-  if (pipe) return pipe;
-  const { pipeline, env } = await import(CNC.TRANSFORMERS); env.allowLocalModels = false;
-  const files = {}, progress_callback = p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total]; const v = Object.values(files), l = v.reduce((a, b) => a + b[0], 0), t = v.reduce((a, b) => a + b[1], 0); $('#pbar').style.width = (100 * l / t) + '%'; $('#msg').textContent = `Downloading AI model… ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB` } };
-  try { pipe = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64', { progress_callback, device: navigator.gpu ? 'webgpu' : 'wasm' }) }
-  catch (e) { pipe = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64', { progress_callback }) }
-  return pipe;
+let src = null, result = null, name = 'photo';
+CNC.picker($('#drop'), async file => { name = file.name.replace(/\.[^.]+$/, ''); try { src = CNC.toCanvas(await CNC.loadImage(file), 1600); $('#ctl').hidden = false; run() } catch (e) { CNC.toast(e.message) } });
+function enlarge(c, k) { let cur = c; let s = 1; while (s < k) { const f = Math.min(2, k / s), n = document.createElement('canvas'); n.width = Math.round(cur.width * f); n.height = Math.round(cur.height * f); const x = n.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, n.width, n.height); cur = n; s *= f } return cur }
+function run() {
+  outs(); const t0 = performance.now(), k = +$('#sc').value, big = enlarge(src, k), W = big.width, H = big.height;
+  if (W * H > 40e6) { CNC.toast('Too large, try a smaller scale'); return }
+  const x = big.getContext('2d'), im = x.getImageData(0, 0, W, H), d = im.data, n = W * H, ch = [new Float32Array(n), new Float32Array(n), new Float32Array(n)], bw = $('#bw').checked;
+  for (let i = 0; i < n; i++) { if (bw) { const g = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255; ch[0][i] = ch[1][i] = ch[2][i] = g } else for (let c = 0; c < 3; c++) ch[c][i] = d[i * 4 + c] / 255 }
+  const dn = +$('#dn').value, amt = +$('#sh').value, r = Math.max(1, Math.round(k * 0.8));
+  for (let c = 0; c < (bw ? 1 : 3); c++) {
+    let a = dn ? CNC.boxBlur(ch[c], W, H, dn) : ch[c];
+    if (dn) { const o = ch[c]; const m = new Float32Array(n); for (let i = 0; i < n; i++) { const diff = Math.abs(o[i] - a[i]); const w = Math.min(1, diff * 6); m[i] = a[i] * (1 - w) + o[i] * w } a = m } // keep strong edges
+    const bl = CNC.boxBlur(a, W, H, r);
+    for (let i = 0; i < n; i++) { const v = a[i] + amt * (a[i] - bl[i]); ch[c][i] = v < 0 ? 0 : v > 1 ? 1 : v }
+    if (bw) { ch[1] = ch[0]; ch[2] = ch[0] }
+  }
+  for (let i = 0; i < n; i++) { d[i * 4] = ch[0][i] * 255; d[i * 4 + 1] = ch[1][i] * 255; d[i * 4 + 2] = ch[2][i] * 255; d[i * 4 + 3] = 255 }
+  x.putImageData(im, 0, 0); result = big; $('#save').disabled = false;
+  $('#stat').textContent = `${src.width}×${src.height} → ${W}×${H} px in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+  const a = document.createElement('figure'), b = document.createElement('figure'), before = enlarge(src, 1);
+  a.append(before); a.insertAdjacentHTML('beforeend', '<figcaption>Before</figcaption>'); b.append(big); b.insertAdjacentHTML('beforeend', '<figcaption>After</figcaption>');
+  const pair = document.createElement('div'); pair.className = 'pair'; pair.append(a, b); $('#stage').replaceChildren(pair);
 }
-async function run() {
-  $('#prog').hidden = false; $('#save').disabled = true; $('#msg').textContent = 'Loading AI model…'; $('#pbar').style.width = '5%';
-  try {
-    const p = await model(); let cur = src.toDataURL('image/png'); const t0 = performance.now();
-    for (let k = 0; k < +$('#sc').value; k++) { $('#msg').textContent = `Sharpening… step ${k + 1} of ${$('#sc').value}`; $('#pbar').style.width = '100%';
-      const out = await p(cur); const c = out.toCanvas(); result = c; cur = c.toDataURL('image/png') }
-    $('#prog').hidden = true; $('#save').disabled = false;
-    $('#stat').textContent = `${src.width}×${src.height} → ${result.width}×${result.height} px in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
-    const a = document.createElement('figure'), b = document.createElement('figure');
-    a.append(src); a.insertAdjacentHTML('beforeend', '<figcaption>Before</figcaption>'); b.append(result); b.insertAdjacentHTML('beforeend', '<figcaption>After</figcaption>');
-    const pair = document.createElement('div'); pair.className = 'pair'; pair.append(a, b); $('#stage').replaceChildren(pair);
-  } catch (e) { $('#msg').textContent = 'Something went wrong: ' + e.message + '. Try a smaller photo or Chrome.' }
-}
-CNC.picker($('#drop'), async file => { name = file.name.replace(/\.[^.]+$/, ''); try { src = CNC.toCanvas(await CNC.loadImage(file), 512); $('#ctl').hidden = false; run() } catch (e) { CNC.toast(e.message) } });
-$('#go').onclick = () => src && run();
+const outs = () => { $('#dnO').textContent = ['Off', 'Light', 'Medium', 'Strong'][+$('#dn').value]; $('#shO').textContent = (+$('#sh').value).toFixed(2) };
+let tm; ['sc', 'dn', 'sh', 'bw'].forEach(id => $('#' + id).addEventListener('input', () => { outs(); clearTimeout(tm); if (src) tm = setTimeout(run, 150) }));
 $('#save').onclick = () => result && result.toBlob(b => CNC.save(`${name}_hd_${result.width}x${result.height}.png`, b), 'image/png');
+}
 </script>
 </body>
 </html>
