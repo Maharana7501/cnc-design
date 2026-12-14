@@ -1,25 +1,25 @@
-:root{--bg:#17181a;--pan:#222427;--pan2:#2b2e32;--line:#383b40;--ink:#ecebe7;--mute:#a3a49f;--acc:#f2a33a;--accInk:#1b1406;--wood:#c89b62}
+:root{--bg:#f4f1ed;--pan:#fff;--pan2:#fff1e6;--line:#ece5dd;--ink:#1e1b18;--mute:#8a8078;--acc:#e8431f;--accInk:#fff;--wood:#ff8a1f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.5 Poppins,system-ui,sans-serif}
 a{color:var(--acc)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.top{border-bottom:1px solid var(--line);background:var(--pan)}
+.top{background:linear-gradient(110deg,#ff8a1f,#e8431f)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.brand b{color:var(--acc)}
+.brand{font-weight:700;font-size:19px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.brand b{color:#ffd29a}
 .nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:8px}
-.nav a:hover{color:var(--ink);background:var(--pan2)}
-.nav a[aria-current=page]{color:var(--accInk);background:var(--acc)}
+.nav a{color:#ffe3d6;text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:8px}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.14)}
+.nav a[aria-current=page]{color:#fff;background:rgba(0,0,0,.2)}
 h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:28px 0 8px}
 .lead{color:var(--mute);max-width:66ch;margin:0 0 20px}
 .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:40px}
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px}
 .panel h2{font-size:14px;margin:14px 0 8px}
 .panel h2:first-child{margin-top:0}
-.stage{background:#111214;border:1px solid var(--line);border-radius:12px;min-height:420px;display:grid;place-items:center;overflow:hidden;position:relative}
+.stage{background:#221d1a;border:1px solid var(--line);border-radius:18px;min-height:420px;display:grid;place-items:center;overflow:hidden;position:relative}
 .stage canvas,.stage img,.stage svg{max-width:100%;max-height:72vh;display:block}
 .drop{border:2px dashed var(--line);border-radius:12px;padding:26px 14px;text-align:center;color:var(--mute);cursor:pointer}
 .drop:hover,.drop.over{border-color:var(--acc);color:var(--ink)}
@@ -42,7 +42,7 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:
 .bar{height:6px;background:var(--pan2);border-radius:9px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding-bottom:40px}
-.tool{display:block;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+.tool{display:block;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)}
 .tool:hover{border-color:var(--acc)}
 .tool h3{margin:10px 0 4px;font-size:18px}
 .tool p{margin:0;color:var(--mute);font-size:14.5px}
@@ -52,3 +52,8 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 36px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px;max-width:90vw;z-index:9}
 [hidden]{display:none!important}
+.stage .status{color:#cbbfb5}
+.fld input,.fld select{background:#fff}
+.btn{background:#fff}
+.btn.pri{background:linear-gradient(110deg,#ff8a1f,#e8431f);border:0}
+#toast{background:#1e1b18;color:#fff}

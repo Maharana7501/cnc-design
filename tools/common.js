@@ -7,7 +7,7 @@ const CNC = (() => {
   function nav(active) {
     const links = [['../index.html', 'Designs'], ['index.html', 'Free tools'], ['depth.html', 'Depth map'], ['relief.html', 'Relief / STL'], ['vector.html', 'Photo to DXF'], ['upscale.html', 'HD upscale'], ['correct.html', 'Photo correction']];
     const el = document.createElement('header'); el.className = 'top';
-    el.innerHTML = `<div class="wrap"><a class="brand" href="../index.html">CNC <b>Edits</b></a><nav class="nav">${links.map(([h, t]) => `<a href="${h}"${h === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
+    el.innerHTML = `<div class="wrap"><a class="brand" href="../index.html">CNC <b>Edist</b></a><nav class="nav">${links.map(([h, t]) => `<a href="${h}"${h === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
     document.body.prepend(el);
   }
 
