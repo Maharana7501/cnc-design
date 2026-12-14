@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-gate>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
+
 :root{--bg:#f4f1ed;--card:#fff;--ink:#1e1b18;--mute:#8a8078;--line:#ece5dd;--o1:#ff8a1f;--o2:#e8431f;--o3:#fff1e6;--wood:#c89b62}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -109,6 +111,7 @@ footer{color:var(--mute);font-size:12.5px;margin:26px 0 6px}
 .hero{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}
 }
 </style>
+<script type="module" src="auth.js"></script>
 </head>
 <body>
 <div class="app">
@@ -232,7 +235,10 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[data-id]'); if (a) { const id = a.dataset.id; recent = [id, ...recent.filter(r => r !== id)].slice(0, 12); store.set('recent', recent);
     const today = new Date().toDateString(), c = store.get('dlc', { d: '', n: 0 }); store.set('dlc', c.d === today ? { d: today, n: c.n + 1 } : { d: today, n: 1 }); renderSide() }
 });
-$('gsign').onclick = () => toast('Google sign-in is coming soon. Favourites are saved on this device for now.');
+$('gsign').onclick = () => window.cncUser ? window.cncSignOut() : window.cncSignIn && window.cncSignIn();
+document.addEventListener('cnc-auth', e => { const u = e.detail, av = document.querySelector('.profile .avatar'), nm = document.querySelector('.profile b'), sm = document.querySelector('.profile small');
+  if (!u) return; av.replaceChildren(); if (u.photoURL) { const im = document.createElement('img'); im.src = u.photoURL; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.cssText = 'width:100%;height:100%;border-radius:50%'; av.append(im) } else av.textContent = (u.displayName || u.email || '?')[0].toUpperCase();
+  nm.textContent = u.displayName || 'Member'; sm.textContent = u.email || ''; $('gsign').lastChild.textContent = 'Sign out'; $('mini').textContent = (u.displayName || u.email || '?')[0].toUpperCase() });
 }
 </script>
 </body>

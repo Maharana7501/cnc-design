@@ -1,3 +1,4 @@
+html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
 :root{--bg:#f4f1ed;--pan:#fff;--pan2:#fff1e6;--line:#ece5dd;--ink:#1e1b18;--mute:#8a8078;--acc:#e8431f;--accInk:#fff;--wood:#ff8a1f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
