@@ -272,9 +272,9 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
         <div class="blk">
           <div class="bh" style="cursor:default">Image Dimensions</div>
           <div class="dims" id="dims">
-            <button class="dim" data-px="1024" aria-pressed="false" type="button"><b>BASIC</b><small>1K · fastest</small></button>
-            <button class="dim" data-px="2048" aria-pressed="true" type="button"><b>HD</b><small>2K · best value</small></button>
-            <button class="dim" data-px="3072" aria-pressed="false" type="button"><b>ULTRA</b><small>3K · slow</small></button>
+            <button class="dim" data-px="1024" aria-pressed="false" type="button"><b>BASIC</b><small>fastest</small></button>
+            <button class="dim" data-px="2048" aria-pressed="true" type="button"><b>HD</b><small>best value</small></button>
+            <button class="dim" data-px="3072" aria-pressed="false" type="button"><b>ULTRA</b><small>finest · slow</small></button>
           </div>
         </div>
 
@@ -282,8 +282,9 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
           <button class="bh" aria-expanded="true" data-col="prm" type="button">Detailed Parameters <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="params" id="prm">
             <div><div class="pl">Optimal Size <span class="q" title="Cut away empty borders around the subject so the relief fills the sheet.">?</span></div><div class="opts" data-p="trim"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
-            <div><div class="pl">Background Cleanup <span class="q" title="Flatten the background to the lowest level, so only the subject is carved.">?</span></div><div class="opts" data-p="bg"><button aria-pressed="false" data-v="1" type="button">On</button><button aria-pressed="true" data-v="0" type="button">Off</button></div></div>
-            <div><div class="pl">Detail Boost <span class="q" title="Adds the fine carving texture from your photo (petals, hair, wood grain).">?</span></div><div class="opts" data-p="boost"><button aria-pressed="false" data-v="0" type="button">Off</button><button aria-pressed="true" data-v="0.35" type="button">Medium</button><button aria-pressed="false" data-v="0.7" type="button">High</button></div></div>
+            <div><div class="pl">Background Cleanup <span class="q" title="Flatten the background to the lowest level, so only the subject is carved.">?</span></div><div class="opts" data-p="bg"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
+            <div><div class="pl">Detail Boost <span class="q" title="Adds the fine carving texture from your photo (petals, hair, wood grain).">?</span></div><div class="opts" data-p="boost"><button aria-pressed="true" data-v="0" type="button">Off</button><button aria-pressed="false" data-v="0.12" type="button">Medium</button><button aria-pressed="false" data-v="0.25" type="button">High</button></div></div>
+            <div><div class="pl">Relief Style <span class="q" title="Natural keeps the real depth. Carved squeezes the deep parts and rounds every form, like a hand carving.">?</span></div><div class="opts" data-p="style"><button aria-pressed="true" data-v="0" type="button">Natural</button><button aria-pressed="false" data-v="0.5" type="button">Carved</button></div></div>
             <div><div class="pl">Bit Depth <span class="q" title="16-bit gives 65,536 height levels: smooth steps in ArtCAM and Aspire. 8-bit has 256.">?</span></div><div class="opts" data-p="bits"><button aria-pressed="false" data-v="8" type="button">8 bit</button><button aria-pressed="true" data-v="16" type="button">16 bit</button></div></div>
           </div>
         </div>
@@ -387,8 +388,8 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
   <h3 id="gt">How to make a CNC relief</h3>
   <ol>
     <li><b>Upload a photo</b> of a carving, statue, face or flower. A straight, well-lit photo gives the best result. Use Photo Correction first if it was taken at an angle.</li>
-    <li><b>Pick a model.</b> Detail Pro works the photo in overlapping tiles for the sharpest carving detail. Fast is a quick single pass. Soft Relief gives smooth, rounded shapes.</li>
-    <li><b>Choose the size.</b> HD (2K) is the best value. Ultra (3K) takes longer.</li>
+    <li><b>Pick a model.</b> Detail Pro runs the AI at high resolution for the sharpest carving detail, then removes grain. Fast is a quick single pass. Soft Relief gives smooth, rounded shapes.</li>
+    <li><b>Choose the quality.</b> HD is the best value. Ultra shows the finest detail but takes longer. Keep Background Cleanup on for a flat, clean base.</li>
     <li><b>Generate</b>, then check it with Compare. White is high, black is low.</li>
     <li><b>Open 3D Preview</b> to set the width, base and relief depth in millimetres, and the contrast and intensity.</li>
     <li><b>Export</b> STL or OBJ for Aspire, Fusion or a 3D printer, or a 16-bit PNG for ArtCAM (import as a grayscale relief and set Z to your depth).</li>
@@ -403,7 +404,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
 <script type="module">
 const D = window.DepthCore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = CNC.toast;
-const st = { model: 'pro', smooth: 1, px: 2048, trim: 1, bg: 0, boost: 0.35, bits: 16 };
+const st = { model: 'pro', smooth: 1, px: 2048, trim: 1, bg: 1, boost: 0, bits: 16, style: 0 };
 let file = null, srcURL = null, pipe = null, res = null; // res: {d, w, h, name, photo(canvas)}
 
 // ---------- user card ----------
@@ -439,8 +440,9 @@ async function model() {
   catch (e) { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', opts) }
   return pipe;
 }
-async function infer(canvas, w, h) { // depth for a canvas, resized to w x h, normalised 0..1
-  const out = await pipe(canvas.toDataURL('image/png')); const t = out.predicted_depth, d = t.dims, th = d[d.length - 2], tw = d[d.length - 1];
+async function infer(canvas, w, h, res = 518) { // depth for a canvas at AI resolution `res`, resized to w x h, normalised 0..1
+  const fe = pipe.processor && pipe.processor.feature_extractor; if (fe) fe.size = { height: res, width: res };
+  let out; try { out = await pipe(canvas.toDataURL('image/png')) } finally { if (fe) fe.size = { height: 518, width: 518 } } const t = out.predicted_depth, d = t.dims, th = d[d.length - 2], tw = d[d.length - 1];
   return D.normalize(D.resize(t.data, tw, th, w, h));
 }
 
@@ -459,26 +461,29 @@ $('#gen').onclick = async () => {
   if (!file) return; $('#gen').disabled = true; const t0 = performance.now();
   try {
     busy('Preparing your photo…', 0.02);
-    const img = await CNC.loadImage(file), c = improve(CNC.toCanvas(img, st.px)), W = c.width, H = c.height;
+    const img = await CNC.loadImage(file), c0 = improve(CNC.toCanvas(img, st.px));
+    const AI = { 1024: 728, 2048: 1036, 3072: 1414 }[st.px] || 1036, res0 = st.model === 'fast' ? 518 : st.model === 'soft' ? 728 : AI;
+    // small photos are enlarged so the depth map has room for the detail the AI finds
+    let c = c0; if (Math.max(c0.width, c0.height) < Math.min(st.px, res0 * 1.4)) { const k = Math.min(st.px, Math.round(res0 * 1.4)) / Math.max(c0.width, c0.height); c = document.createElement('canvas'); c.width = Math.round(c0.width * k); c.height = Math.round(c0.height * k); const cx = c.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(c0, 0, 0, c.width, c.height) }
+    const W = c.width, H = c.height;
     await model();
-    busy('Working out the overall shape…', 0.1);
-    let d = await infer(c, W, H);
-    if (st.model === 'pro') {
-      const size = Math.max(384, Math.round(Math.max(W, H) / (st.px >= 3000 ? 3.2 : st.px >= 2000 ? 2.6 : 1.8)));
-      const tl = D.tiles(W, H, size, 0.3), parts = [];
-      for (let i = 0; i < tl.length; i++) { busy(`Drawing fine detail… part ${i + 1} of ${tl.length}`, 0.12 + 0.78 * i / tl.length); parts.push({ ...tl[i], d: await infer(sub(c, tl[i]), tl[i].w, tl[i].h) }) }
-      busy('Joining the parts…', 0.92); await new Promise(r => setTimeout(r, 30));
-      d = D.normalize(D.merge(d, W, H, parts, Math.round(size / 5)));
-      if (st.smooth) d = D.blur(d, W, H, 1);
-    } else if (st.model === 'soft') d = D.normalize(D.blur(d, W, H, Math.max(2, Math.round(Math.max(W, H) / 400))));
+    busy(st.model === 'fast' ? 'Working out the depth…' : 'Drawing the fine detail… this takes a little longer', 0.3);
+    let d;
+    try { d = await infer(c, W, H, res0) }
+    catch (e) { if (res0 <= 728) throw e; busy('Your device ran short of memory, trying a lighter setting…', 0.5); d = await infer(c, W, H, 728) }
+    busy('Cleaning the surface…', 0.85); await new Promise(r => setTimeout(r, 30));
+    const gr = Math.max(1, Math.round(Math.max(W, H) / 700));
+    if (st.model === 'soft') d = D.normalize(D.blur(d, W, H, Math.max(2, Math.round(Math.max(W, H) / 300))));
+    else if (st.model === 'pro' && st.smooth) d = D.guided(d, W, H, 2 * gr, 0.00015);
     busy('Finishing…', 0.96);
     if (st.bg) d = D.cleanBackground(d);
-    if (st.boost) d = D.addDetail(d, CNC.gray(c), W, H, st.boost);
+    if (st.style) d = D.basRelief(d, W, H, st.style, st.bg ? D.subjectMask(d, W, H) : null);
+    if (st.boost) d = D.addDetail(d, D.guided(CNC.gray(c), W, H, gr, 0.002), W, H, st.boost);
     let w = W, h = H, photo = c;
     if (st.trim) { const b = D.trimBox(d, W, H, st.bg ? 0.02 : 0.03); if (b.w * b.h < W * H * 0.97) { d = D.crop(d, W, b); w = b.w; h = b.h; photo = sub(c, b) } }
     res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo };
     show(); $$('.rb').forEach(b => b.disabled = false);
-    $('#info').textContent = `${w} × ${h} px · ${st.model === 'pro' ? 'Detail Pro' : st.model === 'fast' ? 'Fast' : 'Soft Relief'} · made in ${((performance.now() - t0) / 1000).toFixed(1)} s on your device`;
+    $('#info').textContent = `${w} × ${h} px · ${st.model === 'pro' ? 'Detail Pro' : st.model === 'fast' ? 'Fast' : 'Soft Relief'} · AI at ${res0} px · made in ${((performance.now() - t0) / 1000).toFixed(1)} s on your device`;
     addHistory();
   } catch (e) { console.error(e); $('#view').innerHTML = ''; const p = document.createElement('div'); p.className = 'empty'; p.textContent = 'Something went wrong: ' + e.message + '. Try Basic size or the Fast model. Chrome works best.'; $('#view').append(p) }
   $('#gen').disabled = false;

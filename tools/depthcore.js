@@ -133,5 +133,42 @@
     return L.join('\n') + '\n';
   }
 
-  root.DepthCore = { clamp01, resize, normalize, blur, tiles, fit, merge, otsu, cleanBackground, trimBox, crop, addDetail, shape, obj };
+
+  // edge-preserving smoothing (self-guided filter): removes grain, keeps the edges of forms
+  function guided(a, w, h, r, eps) {
+    const aa = new Float32Array(a.length); for (let i = 0; i < a.length; i++) aa[i] = a[i] * a[i];
+    const m = box(a, w, h, r), m2 = box(aa, w, h, r), A = new Float32Array(a.length), B = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i++) { const v = m2[i] - m[i] * m[i], k = v / (v + eps); A[i] = k; B[i] = m[i] - k * m[i] }
+    const mA = box(A, w, h, r), mB = box(B, w, h, r), o = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i++) o[i] = mA[i] * a[i] + mB[i];
+    return o;
+  }
+
+  // bas-relief: keep each form rounded but squeeze the big front-to-back distances,
+  // like a carver does. mask (optional) = 1 on the subject, 0 on the background.
+  function basRelief(d, w, h, amt = 0.6, mask = null) {
+    const R = Math.max(4, Math.round(Math.max(w, h) / 7)), low = blur(d, w, h, R), o = new Float32Array(d.length);
+    for (let i = 0; i < d.length; i++) o[i] = d[i] - amt * low[i];
+    let mn = Infinity, mx = -Infinity; for (let i = 0; i < o.length; i++) { if (mask && !mask[i]) continue; if (o[i] < mn) mn = o[i]; if (o[i] > mx) mx = o[i] }
+    const s = mx - mn || 1; for (let i = 0; i < o.length; i++) o[i] = mask && !mask[i] ? 0 : clamp01((o[i] - mn) / s * 0.92 + 0.08);
+    return o;
+  }
+
+  // soft subject mask from a depth map: 1 = subject, 0 = background, smooth edge
+  function subjectMask(d, w, h) {
+    const t = otsu(d), m = new Float32Array(d.length); for (let i = 0; i < d.length; i++) m[i] = d[i] > t ? 1 : 0;
+    const s = blur(m, w, h, Math.max(1, Math.round(Math.max(w, h) / 500))); for (let i = 0; i < s.length; i++) s[i] = s[i] > 0.5 ? 1 : 0; return s;
+  }
+
+  // lambert shading of a height map for quick previews; z = height scale in pixels
+  function hillshade(d, w, h, z = 60) {
+    const o = new Uint8ClampedArray(w * h), L = [-0.5, 0.6, 0.62], n = Math.hypot(...L);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, dx = (d[y * w + Math.min(w - 1, x + 1)] - d[y * w + Math.max(0, x - 1)]) * z / 2, dy = (d[Math.max(0, y - 1) * w + x] - d[Math.min(h - 1, y + 1) * w + x]) * z / 2;
+      const nl = Math.hypot(dx, dy, 1), v = (-dx * L[0] - dy * L[1] + L[2]) / (nl * n); o[i] = 40 + 215 * Math.max(0, v);
+    }
+    return o;
+  }
+
+  root.DepthCore = { clamp01, resize, normalize, blur, tiles, fit, merge, otsu, cleanBackground, trimBox, crop, addDetail, shape, obj, guided, basRelief, subjectMask, hillshade };
 })(typeof window !== 'undefined' ? window : globalThis);
