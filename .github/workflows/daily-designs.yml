@@ -3,6 +3,7 @@ name: Daily CNC designs
 on:
   schedule:
     - cron: "17 0 * * *"   # every day at 05:47 IST
+    - cron: "41 3 * * *"   # backup at 09:11 IST, in case GitHub skipped the early run
   workflow_dispatch:        # "Run workflow" button for a manual run
 
 permissions:
@@ -18,7 +19,10 @@ jobs:
           python-version: "3.11"
       - run: pip install -r generator/requirements.txt
       - name: Make today's designs
-        run: python generator/generate.py --date "$(TZ=Asia/Kolkata date +%F)" --count 4 --tool 6 --web 6
+        run: |
+          D=$(TZ=Asia/Kolkata date +%F)
+          if [ -d "designs/$D" ]; then echo "Already made for $D"; exit 0; fi
+          python generator/generate.py --date "$(TZ=Asia/Kolkata date +%F)" --count 4 --tool 6 --web 6
       - name: Commit and push
         run: |
           git config user.name "cnc-design-bot"
