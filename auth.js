@@ -22,7 +22,7 @@ const css = `
 #cnc-gate .box{background:#fff;color:#1e1b18;border-radius:24px;padding:34px 28px 26px;width:min(420px,100%);text-align:center;box-shadow:0 30px 60px rgba(60,15,0,.35)}
 #cnc-gate .lg{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:22px;margin-bottom:14px}
 #cnc-gate .lg b{color:#e8431f}
-#cnc-gate h2{font-size:22px;margin:0 0 6px;line-height:1.2}
+#cnc-gate h2{display:block;text-align:center;font-size:22px;margin:0 0 6px;line-height:1.2}
 #cnc-gate p{color:#8a8078;font-size:14.5px;margin:0 0 22px}
 #cnc-gate button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:600;font-size:15.5px;color:#222;background:#fff;border:1.5px solid #e2d8cf;border-radius:12px;padding:12px;cursor:pointer}
 #cnc-gate button:hover{border-color:#e8431f}
