@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNC Edist – 6,000+ free CNC jaali designs (DXF, SVG, AI) and free tools</title>
+<meta name="description" content="CNC Edist: free CNC jaali, mandir arch, partition, mandala, border and corner designs in DXF, SVG and AI, new every day. Plus free tools: photo to depth map, photo to DXF, relief STL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ed;--card:#fff;--ink:#1e1b18;--mute:#8a8078;--line:#ece5dd;--o1:#ff8a1f;--o2:#e8431f;--o3:#fff1e6;--wood:#c89b62}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+a{color:inherit}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:20px;max-width:1500px;margin:0 auto;padding:20px max(2vw,16px)}
+/* sidebar */
+.side{background:linear-gradient(170deg,var(--o2),#d6331a 60%,#c42c16);color:#fff;border-radius:24px;padding:22px 14px;position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;padding:0 8px 18px;text-decoration:none;color:#fff}
+.logo svg{width:30px;height:30px}
+.logo b{color:#ffd29a;font-weight:700}
+.menu{display:flex;flex-direction:column;gap:4px}
+.menu a{display:flex;align-items:center;gap:12px;color:#ffe3d6;text-decoration:none;font-weight:500;font-size:14.5px;padding:11px 12px;border-radius:12px}
+.menu a:hover{background:rgba(255,255,255,.12);color:#fff}
+.menu a[aria-current=page]{background:rgba(0,0,0,.18);color:#fff}
+.menu svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.new{font-size:10.5px;font-weight:700;background:#ffd29a;color:#7a2a0a;border-radius:999px;padding:1px 7px;margin-left:auto}
+.profile{margin-top:auto;background:linear-gradient(160deg,#ffb04a,#ff8a1f);border-radius:18px;padding:40px 14px 14px;text-align:center;position:relative}
+.avatar{width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid #fff;position:absolute;top:-29px;left:50%;transform:translateX(-50%);display:grid;place-items:center;color:var(--o2);font-weight:700;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.profile b{display:block;font-size:14.5px}
+.profile small{display:block;color:#fff3e8;font-size:12px;margin-bottom:10px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-weight:600;font-size:13.5px;color:#333;background:#fff;border:0;border-radius:10px;padding:9px;cursor:pointer}
+.gbtn svg{width:17px;height:17px}
+/* main */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:0 8px 0 16px;height:52px;box-shadow:0 1px 0 var(--line)}
+.search svg{width:19px;height:19px;stroke:var(--mute);fill:none;stroke-width:2;flex:none}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:15.5px;background:transparent;color:var(--ink)}
+.search button{width:36px;height:36px;border:0;border-radius:50%;background:var(--o2);display:grid;place-items:center;cursor:pointer;flex:none}
+.search button svg{stroke:#fff}
+.hero{margin-top:18px;background:linear-gradient(110deg,var(--o1),var(--o2));border-radius:22px;color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;overflow:hidden;position:relative;min-height:210px}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:40%;background:rgba(255,255,255,.12);transform:rotate(25deg)}
+.hero .txt{padding:26px 30px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,2.6vw,34px);line-height:1.12;margin:0 0 6px;letter-spacing:-.01em}
+.hero p{margin:0 0 16px;color:#fff1e6;font-size:14.5px;max-width:42ch}
+.hero .cta{display:inline-block;background:#fff;color:var(--o2);font-weight:600;font-size:14px;text-decoration:none;border-radius:10px;padding:9px 16px;margin-right:6px}
+.hero .cta.ghost{background:rgba(255,255,255,.18);color:#fff}
+.hero .art{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;padding:14px}
+.hero .art img{width:min(230px,100%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));transform:rotate(-8deg)}
+h2{font-size:18px;margin:26px 0 12px;display:flex;align-items:baseline;justify-content:space-between}
+h2 small{font-size:12.5px;color:var(--mute);font-weight:500}
+.cats{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.cat{flex:none;width:104px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.cat img{width:54px;height:54px;object-fit:contain;display:block;margin:0 auto 6px}
+.cat span{font-size:12.5px;font-weight:500;line-height:1.25;display:block}
+.cat[aria-pressed=true]{background:var(--o3);border-color:var(--o1)}
+.cat .all{width:54px;height:54px;margin:0 auto 6px;border-radius:12px;background:var(--o3);display:grid;place-items:center;font-weight:700;color:var(--o2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.item{background:var(--card);border-radius:16px;padding:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;position:relative}
+.item .th{width:92px;height:92px;border-radius:12px;background:#2a2522;display:grid;place-items:center;overflow:hidden}
+.item .th img{width:100%;height:100%;object-fit:contain}
+.item h3{font-size:13.5px;margin:0 0 3px;line-height:1.3;font-weight:600;padding-right:22px}
+.item p{margin:0;color:var(--mute);font-size:12px}
+.item .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px}
+.item .row b{font-size:12px;color:var(--o2)}
+.dl{display:flex;gap:5px;flex-wrap:wrap}
+.dl a{white-space:nowrap;font-size:11.5px;font-weight:600;text-decoration:none;color:#fff;background:var(--o2);border-radius:8px;padding:5px 9px}
+.dl a:hover{background:var(--o1)}
+.fav{position:absolute;top:10px;right:10px;width:26px;height:26px;border:0;background:none;cursor:pointer;padding:0}
+.fav svg{width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2}
+.fav[aria-pressed=true] svg{stroke:var(--o2);fill:var(--o2)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:20px 0 6px}
+.pager button{font:inherit;font-weight:600;font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.pager button[disabled]{opacity:.4;cursor:default}
+.count{color:var(--mute);font-size:13px}
+/* right panel */
+.right{background:var(--card);border-radius:24px;padding:20px;position:sticky;top:20px;height:calc(100vh - 40px);overflow:auto}
+.right .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.right .head h2{margin:0;font-size:18px}
+.mini{width:38px;height:38px;border-radius:50%;background:var(--o3);color:var(--o2);display:grid;place-items:center;font-weight:700}
+.bal{background:linear-gradient(120deg,var(--o1),var(--o2));color:#fff;border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.bal::after{content:"";position:absolute;right:-40px;bottom:-50px;width:150px;height:150px;border-radius:40%;background:rgba(255,255,255,.14)}
+.bal small{color:#ffe7d6;font-size:12.5px}
+.bal .big{font-size:30px;font-weight:700;margin:2px 0 10px}
+.bal .btns{display:flex;gap:8px;position:relative;z-index:1}
+.bal .btns a{flex:1;text-align:center;background:#fff;color:var(--o2);font-weight:600;font-size:12.5px;text-decoration:none;border-radius:9px;padding:7px 4px}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center}
+.li .th{width:48px;height:48px;border-radius:10px;background:#2a2522;overflow:hidden;display:grid;place-items:center}
+.li .th img{width:100%;height:100%;object-fit:contain}
+.li b{font-size:12.5px;font-weight:600;display:block;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li small{color:var(--mute);font-size:11.5px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools a{background:var(--o3);border-radius:12px;padding:10px;text-decoration:none;font-size:12.5px;font-weight:600;color:#7a2a0a}
+.tools a span{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+.empty{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;margin:26px 0 6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-weight:500;font-size:14px;z-index:9}
+[hidden]{display:none!important}
+@media(max-width:1180px){.app{grid-template-columns:220px minmax(0,1fr)}.right{grid-column:2;position:static;height:auto}}
+@media(max-width:760px){
+.app{grid-template-columns:minmax(0,1fr);padding:12px}
+.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;border-radius:18px;gap:6px}
+.logo{padding:0 6px}
+.menu{flex-direction:row;overflow-x:auto;width:100%;gap:2px}
+.menu a{padding:8px 10px;font-size:13px;white-space:nowrap;flex:none}
+.menu a .new{display:none}
+.profile{display:none}
+.right{grid-column:1}
+.hero{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="./"><svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8" fill="#fff"/><path d="M9 9h14v14H9z" fill="none" stroke="#e8431f" stroke-width="2.4"/><circle cx="16" cy="16" r="3.6" fill="#ff8a1f"/></svg><span>CNC <b>Edist</b></span></a>
+    <nav class="menu">
+      <a href="designs.html" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Designs</a>
+      <a href="tools/"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M17 4v8"/><path d="M4 20l9-9"/><path d="M4 14l6 6"/></svg>Free tools <span class="new">New</span></a>
+      <a href="tools/depth.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>Photo to relief</a>
+      <a href="tools/vector.html"><svg viewBox="0 0 24 24"><path d="M4 18c4-10 12-10 16 0"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></svg>Photo to DXF</a>
+      <a href="tools/relief.html"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20c2-9 12-9 14 0"/></svg>Relief / STL</a>
+      <a href="#fav" id="favLink"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Favourites</a>
+    </nav>
+    <div class="profile">
+      <div class="avatar">?</div>
+      <b>Guest</b><small>Sign in to save favourites on every device</small>
+      <button class="gbtn" id="gsign"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button>
+    </div>
+  </aside>
+
+  <main>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search designs: mandir arch, mandala, 600, honeycomb…" aria-label="Search designs"><button aria-label="Search" id="qbtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></label>
+
+    <section class="hero">
+      <div class="txt">
+        <h1>Namaste! <span id="total">6,000+</span> free CNC designs</h1>
+        <p>Jaali, mandir arch, partition, mandala and border files in DXF, SVG and AI. Cut-ready for a 6 mm bit, in millimetres. New designs every morning.</p>
+        <a class="cta" href="#library">Browse designs</a><a class="cta ghost" href="tools/">Free tools →</a>
+      </div>
+      <div class="art"><img id="heroImg" alt="" src="designs/2026-12-13/04-round-mandala-jaali-8-fold-mandala.png"></div>
+    </section>
+
+    <h2>Category <small id="catCount"></small></h2>
+    <div class="cats" id="cats"></div>
+
+    <h2 id="todayH">New today <small id="todayDate"></small></h2>
+    <div class="grid" id="today"></div>
+
+    <h2 id="library">Recommended designs <small class="count" id="count"></small></h2>
+    <div class="grid" id="lib"><p class="empty">Loading designs…</p></div>
+    <div class="pager"><button id="prev">Previous</button><span class="count" id="page"></span><button id="next">Next</button></div>
+    <footer>CNC Edist · Layers: OUTLINE = profile cut, JAALI_CUT = inside cut-outs · AI files are PDF-based and open in Illustrator and CorelDRAW · Free for personal and commercial use.</footer>
+  </main>
+
+  <aside class="right">
+    <div class="head"><h2>Your space</h2><div class="mini" id="mini">?</div></div>
+    <div class="bal">
+      <small>Free downloads today</small>
+      <div class="big" id="dlToday">0</div>
+      <div class="btns"><a href="tools/depth.html">Photo → Relief</a><a href="tools/vector.html">Photo → DXF</a></div>
+    </div>
+    <h2>Recent downloads</h2>
+    <div class="list" id="recent"><p class="empty">Files you download show here.</p></div>
+    <h2>Favourites <small id="favCount"></small></h2>
+    <div class="list" id="favs"><p class="empty">Tap the heart on any design to keep it here.</p></div>
+    <h2>Free tools</h2>
+    <div class="tools">
+      <a href="tools/depth.html">Depth map<span>AI, photo to relief</span></a>
+      <a href="tools/relief.html">Relief sculpt<span>3D brushes, STL</span></a>
+      <a href="tools/vector.html">Photo to DXF<span>closed vectors</span></a>
+      <a href="tools/upscale.html">HD upscale<span>enlarge, sharpen</span></a>
+      <a href="tools/correct.html">Correction<span>straighten photo</span></a>
+      <a href="tools/">All tools<span>see everything</span></a>
+    </div>
+  </aside>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id), PER = 24;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nice = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' });
+let tt; const toast = m => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.append(t) } t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600) };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('cnc_' + k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('cnc_' + k, JSON.stringify(v)) } catch (e) {} } };
+let lib = [], byId = {}, kind = 'All', q = '', page = 0, favOnly = false;
+let favs = new Set(store.get('favs', [])), recent = store.get('recent', []);
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>';
+function card(m) {
+  const links = m.files.zip ? `<a href="${esc(m.files.zip)}" download data-id="${esc(m.id)}">Download</a>` : ['dxf', 'svg', 'ai'].map(k => `<a href="${esc(m.files[k])}" download data-id="${esc(m.id)}">${k.toUpperCase()}</a>`).join('');
+  const title = m.title.replace(/^#\d+\s*/, '').split(' · ');
+  return `<article class="item"><div class="th"><img loading="lazy" src="${esc(m.files.png)}" alt="${esc(m.title)}"></div>
+  <div><h3>${esc(title.slice(0, 2).join(' · '))}</h3><p>${esc(m.width_mm)}×${esc(m.height_mm)} mm · ${esc(m.holes)} cut-outs</p>
+  <div class="row"><b>Free</b><div class="dl">${links}</div></div></div>
+  <button class="fav" data-fav="${esc(m.id)}" aria-pressed="${favs.has(m.id)}" aria-label="Favourite">${heart}</button></article>`;
+}
+function side(list, el, emptyText) {
+  el.innerHTML = list.length ? list.slice(0, 6).map(m => `<div class="li"><div class="th"><img loading="lazy" src="${esc(m.files.png)}" alt=""></div><div><b>${esc(m.title.replace(/^#\d+\s*/, ''))}</b><small>${esc(m.width_mm)}×${esc(m.height_mm)} mm</small></div></div>`).join('') : `<p class="empty">${emptyText}</p>`;
+}
+function renderSide() {
+  side(recent.map(r => byId[r]).filter(Boolean), $('recent'), 'Files you download show here.');
+  side([...favs].map(f => byId[f]).filter(Boolean), $('favs'), 'Tap the heart on any design to keep it here.');
+  $('favCount').textContent = favs.size ? favs.size + ' saved' : '';
+  const today = new Date().toDateString(), c = store.get('dlc', { d: '', n: 0 }); $('dlToday').textContent = c.d === today ? c.n : 0;
+}
+function list() { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return lib.filter(x => (!favOnly || favs.has(x.id)) && (kind === 'All' || x.kind === kind) && w.every(t => x.title.toLowerCase().includes(t))) }
+function render() {
+  const L = list(), pages = Math.max(1, Math.ceil(L.length / PER)); page = Math.min(page, pages - 1);
+  $('count').textContent = `${L.length.toLocaleString('en-IN')} designs`; $('page').textContent = `Page ${page + 1} of ${pages}`;
+  $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
+  $('lib').innerHTML = L.length ? L.slice(page * PER, page * PER + PER).map(card).join('') : `<p class="empty">${favOnly ? 'No favourites yet. Tap the heart on a design.' : 'No designs match.'}</p>`;
+}
+fetch('designs/manifest.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  const d = m[0] && m[0].date; if (!d) return; const items = m.filter(x => x.date === d); items.forEach(x => byId[x.id] = x);
+  $('todayDate').textContent = nice(d); $('today').innerHTML = items.map(card).join(''); renderSide();
+}).catch(() => { $('todayH').hidden = true });
+fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  lib = m; m.forEach(x => byId[x.id] = x); $('total').textContent = m.length.toLocaleString('en-IN');
+  const kinds = [...new Set(m.map(x => x.kind))], first = k => m.find(x => x.kind === k);
+  $('catCount').textContent = kinds.length + ' types';
+  $('cats').innerHTML = `<button class="cat" data-k="All" aria-pressed="true"><div class="all">All</div><span>All designs</span></button>` + kinds.map(k => `<button class="cat" data-k="${esc(k)}" aria-pressed="false"><img loading="lazy" src="${esc(first(k).files.png)}" alt=""><span>${esc(k)}</span></button>`).join('');
+  const pick = m.filter(x => x.kind === 'Mandir Arch Jaali'); if (pick.length) $('heroImg').src = pick[Math.floor(Math.random() * Math.min(40, pick.length))].files.png;
+  render(); renderSide();
+}).catch(() => { $('lib').innerHTML = '<p class="empty">Could not load designs.</p>' });
+$('cats').onclick = e => { const b = e.target.closest('.cat'); if (!b) return; kind = b.dataset.k; favOnly = false; page = 0; [...$('cats').children].forEach(c => c.setAttribute('aria-pressed', c === b)); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+let tm; $('q').oninput = e => { q = e.target.value; page = 0; clearTimeout(tm); tm = setTimeout(render, 150) };
+$('qbtn').onclick = e => { e.preventDefault(); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+$('prev').onclick = () => { page--; render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+$('next').onclick = () => { page++; render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+$('favLink').onclick = e => { e.preventDefault(); favOnly = true; kind = 'All'; page = 0; [...$('cats').children].forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'All')); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]'); if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store.set('favs', [...favs]); document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => b.setAttribute('aria-pressed', favs.has(id))); renderSide(); return }
+  const a = e.target.closest('a[data-id]'); if (a) { const id = a.dataset.id; recent = [id, ...recent.filter(r => r !== id)].slice(0, 12); store.set('recent', recent);
+    const today = new Date().toDateString(), c = store.get('dlc', { d: '', n: 0 }); store.set('dlc', c.d === today ? { d: today, n: c.n + 1 } : { d: today, n: 1 }); renderSide() }
+});
+$('gsign').onclick = () => toast('Google sign-in is coming soon. Favourites are saved on this device for now.');
+}
+</script>
+</body>
+</html>
