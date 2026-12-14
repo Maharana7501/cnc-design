@@ -7,7 +7,7 @@ const CNC = (() => {
   function nav(active) {
     const links = [['../index.html', 'Home'], ['../designs.html', 'Designs'], ['index.html', 'Free tools'], ['depth.html', 'Depth map'], ['relief.html', 'Relief / STL'], ['vector.html', 'Photo to DXF'], ['upscale.html', 'HD upscale'], ['correct.html', 'Photo correction']];
     const el = document.createElement('header'); el.className = 'top';
-    el.innerHTML = `<div class="wrap"><a class="brand" href="../index.html">CNC <b>Edist</b></a><nav class="nav">${links.map(([h, t]) => `<a href="${h}"${h === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
+    el.innerHTML = `<div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a><nav class="nav">${links.map(([h, t]) => `<a href="${h}"${h === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
     document.body.prepend(el);
   }
 

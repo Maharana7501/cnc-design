@@ -18,21 +18,21 @@ const ROOT = new URL('.', import.meta.url).href;
 const html = document.documentElement, gated = html.hasAttribute('data-gate');
 
 const css = `
-#cnc-gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 30% 20%,#ff8a1f,#e8431f 55%,#a82812);font-family:Poppins,system-ui,sans-serif}
-#cnc-gate .box{background:#fff;color:#1e1b18;border-radius:24px;padding:34px 28px 26px;width:min(420px,100%);text-align:center;box-shadow:0 30px 60px rgba(60,15,0,.35)}
+#cnc-gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:16px;background:#f3f6fb;background-image:linear-gradient(rgba(37,99,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.07) 1px,transparent 1px);background-size:34px 34px;font-family:Poppins,system-ui,sans-serif}
+#cnc-gate .box{background:#fff;color:#0f1733;border-radius:28px;padding:34px 28px 26px;width:min(420px,100%);text-align:center;box-shadow:0 30px 60px rgba(15,23,51,.18)}
 #cnc-gate .lg{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:22px;margin-bottom:14px}
-#cnc-gate .lg b{color:#e8431f}
+#cnc-gate .lg b{color:#2563eb}#cnc-gate .lg svg{width:28px;height:28px}
 #cnc-gate h2{display:block;text-align:center;font-size:22px;margin:0 0 6px;line-height:1.2}
-#cnc-gate p{color:#8a8078;font-size:14.5px;margin:0 0 22px}
-#cnc-gate button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:600;font-size:15.5px;color:#222;background:#fff;border:1.5px solid #e2d8cf;border-radius:12px;padding:12px;cursor:pointer}
-#cnc-gate button:hover{border-color:#e8431f}
+#cnc-gate p{color:#5b6477;font-size:14.5px;margin:0 0 22px}
+#cnc-gate button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:600;font-size:15.5px;color:#222;background:#fff;border:1.5px solid #e3e9f3;border-radius:999px;padding:12px;cursor:pointer}
+#cnc-gate button:hover{border-color:#2563eb}
 #cnc-gate button[disabled]{opacity:.6;cursor:default}
-#cnc-gate small{display:block;color:#a0958c;font-size:12.5px;margin-top:16px}
-#cnc-gate small a{color:#e8431f}
+#cnc-gate small{display:block;color:#7d869b;font-size:12.5px;margin-top:16px}
+#cnc-gate small a{color:#2563eb}
 #cnc-gate .err{color:#c0321a;font-size:13.5px;margin-top:12px;min-height:1em}
-.cnc-user{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#fff;margin-left:8px}
+.cnc-user{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#0f1733;margin-left:8px}
 .cnc-user img{width:28px;height:28px;border-radius:50%}
-.cnc-user button{font:inherit;font-size:12.5px;color:#fff;background:rgba(0,0,0,.2);border:0;border-radius:8px;padding:5px 10px;cursor:pointer}`;
+.cnc-user button{font:inherit;font-size:12.5px;color:#2563eb;background:#e8f0ff;border:0;border-radius:999px;padding:5px 10px;cursor:pointer}`;
 const st = document.createElement('style'); st.textContent = css; document.head.append(st);
 const G = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
@@ -40,7 +40,7 @@ let gate = null;
 function showGate() {
   if (gate) return;
   gate = document.createElement('div'); gate.id = 'cnc-gate';
-  gate.innerHTML = `<div class="box"><div class="lg">CNC <b>Edist</b></div><h2>${gated ? 'Sign in to continue' : 'Sign in to download'}</h2>
+  gate.innerHTML = `<div class="box"><div class="lg"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></div><h2>${gated ? 'Sign in to continue' : 'Sign in to download'}</h2>
   <p>${gated ? 'Free designs and tools are for signed-in members.' : 'Browsing is open to everyone. Downloads are free for signed-in members.'} One tap with your Google account.</p>
   <button id="cnc-gbtn">${G}Continue with Google</button><div class="err" id="cnc-err"></div>
   ${gated ? '' : '<small><a href="#" id="cnc-later">Not now</a></small>'}<small>Only Google (Gmail) accounts are accepted. We keep your name and email to run your account. <a href="${ROOT}privacy.html">Privacy</a> · <a href="${ROOT}">Home</a></small></div>`;
