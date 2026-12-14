@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17181a;--pan:#222427;--line:#383b40;--ink:#ecebe7;--mute:#a3a49f;--acc:#f2a33a;--wood:#c89b62}
+:root{--bg:#17181a;--pan:#222427;--pan2:#2b2e32;--line:#383b40;--ink:#ecebe7;--mute:#a3a49f;--acc:#f2a33a;--wood:#c89b62}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -39,12 +39,22 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;colo
 .pager button{font:inherit;font-weight:600;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
 .pager button[disabled]{opacity:.35;cursor:default}
 .big{color:var(--acc)}
+.topnav{background:var(--pan);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}.brand b{color:var(--acc)}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--pan2)}
+.links a[aria-current=page]{color:#1b1406;background:var(--acc)}
+.promo{display:inline-block;margin-top:14px;font-weight:700;color:#1b1406;background:var(--acc);border-radius:8px;padding:9px 16px;text-decoration:none}
 </style>
 </head>
 <body>
+<nav class="topnav"><div class="wrap"><a class="brand" href="./">CNC <b>Edits</b></a><span class="links"><a href="./" aria-current="page">Designs</a><a href="tools/">Free tools</a><a href="tools/depth.html">Depth map</a><a href="tools/vector.html">Photo to DXF</a><a href="tools/relief.html">Relief / STL</a></span></div></nav>
 <header><div class="wrap">
   <h1>Free CNC jaali designs, <span class="big" id="total">2000+</span></h1>
   <p class="lead">Jaali panels, arch door jaali, mandalas, borders and corner brackets for wood router and laser. Every file is in millimetres, with closed cut lines sized for a 6 mm end mill and at least 6 mm of wood between holes. New designs are added every morning.</p>
+  <a class="promo" href="tools/">Try the free tools: photo to depth map, photo to DXF, relief STL →</a>
 </div></header>
 <main class="wrap">
   <section id="today"></section>

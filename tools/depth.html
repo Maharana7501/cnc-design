@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to Depth Map – free AI relief maps for CNC | CNC Edits</title>
+<meta name="description" content="Free AI tool: turn any photo into a grayscale depth map for CNC relief carving. Export 16-bit PNG or STL. Runs in your browser, nothing is uploaded.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Image to depth map</h1>
+  <p class="lead">Drop a photo of a carving, statue, face or flower. An AI model works out what is near and far and gives you a grayscale relief map: white is high, black is low. Your photo never leaves your computer.</p>
+  <div class="layout">
+    <div class="panel">
+      <div class="drop" id="drop">Click or drop a photo here<br><small>JPG or PNG</small></div>
+      <div id="prog" hidden><div class="status" id="msg">Loading AI model…</div><div class="bar"><i id="pbar"></i></div></div>
+      <div id="ctl" hidden>
+        <h2>Adjust</h2>
+        <label class="chk"><input type="checkbox" id="inv"> Invert (swap high and low)</label>
+        <div class="row"><label for="blur">Smoothing</label><output id="blurO"></output><input type="range" id="blur" min="0" max="12" step="1" value="2"></div>
+        <div class="row"><label for="gam">Depth curve</label><output id="gamO"></output><input type="range" id="gam" min="0.4" max="2.5" step="0.05" value="1"></div>
+        <div class="row"><label for="cut">Flatten background</label><output id="cutO"></output><input type="range" id="cut" min="0" max="0.8" step="0.01" value="0"></div>
+        <h2>Export</h2>
+        <div class="two">
+          <label class="fld"><span>Width (mm)</span><input type="number" id="W" value="300" min="10" max="3000"></label>
+          <label class="fld"><span>Max depth (mm)</span><input type="number" id="D" value="10" min="0.5" max="100" step="0.5"></label>
+        </div>
+        <button class="btn pri" id="png">Save 16-bit PNG</button>
+        <button class="btn" id="stl">Save STL</button>
+        <button class="btn" id="relief">Open in Relief Sculpt</button>
+        <p class="note">In ArtCAM, import the PNG as a grayscale relief and set Z to your max depth.</p>
+      </div>
+    </div>
+    <div class="stage" id="stage"><div class="status">Your depth map will show here.</div></div>
+  </div>
+  <p class="note">AI model: Depth Anything V2 Small (Apache 2.0). It downloads once (about 25 MB), then works offline from your browser cache.</p>
+</main>
+<footer><div class="wrap">CNC Edits · free tools for CNC router and laser makers</div></footer>
+<script src="common.js"></script>
+<script type="module">
+CNC.nav('depth.html');
+const $ = CNC.$;
+let base = null, W = 0, H = 0, cur = null, pipe = null, name = 'depth';
+const outs = () => { $('#blurO').textContent = $('#blur').value; $('#gamO').textContent = (+$('#gam').value).toFixed(2); $('#cutO').textContent = Math.round($('#cut').value * 100) + '%' };
+
+async function model() {
+  if (pipe) return pipe;
+  const { pipeline, env } = await import(CNC.TRANSFORMERS);
+  env.allowLocalModels = false;
+  const files = {};
+  const opts = { progress_callback: p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total]; const v = Object.values(files), l = v.reduce((a, b) => a + b[0], 0), t = v.reduce((a, b) => a + b[1], 0); $('#pbar').style.width = (100 * l / t) + '%'; $('#msg').textContent = `Downloading AI model… ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB` } } };
+  try { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...opts, device: navigator.gpu ? 'webgpu' : 'wasm' }) }
+  catch (e) { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', opts) }
+  return pipe;
+}
+
+CNC.picker($('#drop'), async file => {
+  name = file.name.replace(/\.[^.]+$/, '');
+  $('#prog').hidden = false; $('#ctl').hidden = true; $('#msg').textContent = 'Loading AI model…'; $('#pbar').style.width = '5%';
+  try {
+    const img = await CNC.loadImage(file), src = CNC.toCanvas(img, 1600);
+    const p = await model();
+    $('#msg').textContent = 'Working out the depth…'; $('#pbar').style.width = '100%';
+    const out = await p(src.toDataURL('image/png'));
+    const t = out.predicted_depth, d = t.dims, th = d[d.length - 2], tw = d[d.length - 1], data = t.data;
+    let mn = Infinity, mx = -Infinity; for (const v of data) { if (v < mn) mn = v; if (v > mx) mx = v }
+    W = src.width; H = src.height; base = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) { const v = y / (H - 1) * (th - 1), r = Math.min(th - 2, Math.floor(v)), fv = v - r;
+      for (let x = 0; x < W; x++) { const u = x / (W - 1) * (tw - 1), i = Math.min(tw - 2, Math.floor(u)), fu = u - i, k = r * tw + i;
+        const val = (data[k] * (1 - fu) + data[k + 1] * fu) * (1 - fv) + (data[k + tw] * (1 - fu) + data[k + tw + 1] * fu) * fv;
+        base[y * W + x] = (val - mn) / (mx - mn || 1) } }
+    $('#prog').hidden = true; $('#ctl').hidden = false; outs(); render();
+  } catch (e) { $('#msg').textContent = 'Something went wrong: ' + e.message + '. Try a smaller photo or another browser (Chrome works best).' }
+});
+
+function render() {
+  if (!base) return;
+  let a = CNC.boxBlur(base, W, H, +$('#blur').value);
+  const g = +$('#gam').value, cut = +$('#cut').value, inv = $('#inv').checked, out = new Float32Array(a.length);
+  for (let i = 0; i < a.length; i++) { let v = inv ? 1 - a[i] : a[i]; v = cut ? Math.max(0, (v - cut) / (1 - cut)) : v; out[i] = Math.pow(v, g) }
+  cur = out;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), im = x.createImageData(W, H);
+  for (let i = 0; i < out.length; i++) { const v = out[i] * 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255 }
+  x.putImageData(im, 0, 0); $('#stage').replaceChildren(c);
+}
+['inv', 'blur', 'gam', 'cut'].forEach(id => $('#' + id).addEventListener('input', () => { outs(); render() }));
+const mm = () => { const w = +$('#W').value || 300; return [w, w * H / W, +$('#D').value || 10] };
+$('#png').onclick = async () => CNC.save(`${name}_depth_${W}x${H}_16bit.png`, await CNC.png16(cur, W, H));
+$('#stl').onclick = () => { const [w, h, d] = mm(); CNC.save(`${name}_relief_${Math.round(w)}x${Math.round(h)}x${d}mm.stl`, CNC.stl(cur, W, H, w, h, d, 3)) };
+$('#relief').onclick = async () => { const [w, h, d] = mm(); await CNC.put('handoff', { vals: cur, w: W, h: H, Wmm: w, Hmm: h, Dmm: d }); location.href = 'relief.html#from-depth' };
+</script>
+</body>
+</html>
