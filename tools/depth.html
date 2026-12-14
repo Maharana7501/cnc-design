@@ -586,9 +586,9 @@ function init3d() {
   R = { renderer, scene, cam, ctl, group, mesh: null, base: null, need: true };
   const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
     // keep the model in the free space beside (desktop) or above (phone) the settings panel
-    const p = document.querySelector('.rs').getBoundingClientRect(), side = w > 860;
-    R.free = side ? [w - p.width - 32, h - 230] : [w, h - p.height - 170];
-    if (side) cam.setViewOffset(w, h, (p.width + 32) / 2, 95, w, h); else cam.setViewOffset(w, h, 0, (p.height + 110) / 2, w, h);
+    const p = document.querySelector('.rs').getBoundingClientRect(), bt = document.querySelector('.bars').getBoundingClientRect().top, side = w > 860;
+    const fw = side ? p.left - 16 : w, fh = Math.max(120, (side ? bt : Math.min(bt, p.top)) - 12); // free area: top-left, beside the panel and above the bars
+    R.free = [fw, fh]; cam.setViewOffset(w, h, w / 2 - fw / 2, h / 2 - fh / 2, w, h);
     cam.updateProjectionMatrix(); R.need = true };
   R.size = size;
   addEventListener('resize', size); size(); ctl.addEventListener('change', () => R.need = true);
