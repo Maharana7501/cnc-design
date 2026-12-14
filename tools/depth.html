@@ -283,7 +283,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
           <div class="params" id="prm">
             <div><div class="pl">Optimal Size <span class="q" title="Cut away empty borders around the subject so the relief fills the sheet.">?</span></div><div class="opts" data-p="trim"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
             <div><div class="pl">Background Cleanup <span class="q" title="Flatten the background to the lowest level, so only the subject is carved.">?</span></div><div class="opts" data-p="bg"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
-            <div><div class="pl">Detail Boost <span class="q" title="Adds the fine carving texture from your photo (petals, hair, wood grain).">?</span></div><div class="opts" data-p="boost"><button aria-pressed="true" data-v="0" type="button">Off</button><button aria-pressed="false" data-v="0.12" type="button">Medium</button><button aria-pressed="false" data-v="0.25" type="button">High</button></div></div>
+            <div><div class="pl">Fine Detail <span class="q" title="Brings back small carved detail the AI misses: engravings, beads, mehendi lines, lettering. Noise is removed first. Turn it off for plain photos with stains or printed patterns.">?</span></div><div class="opts" data-p="boost"><button aria-pressed="false" data-v="0" type="button">Off</button><button aria-pressed="true" data-v="0.3" type="button">Medium</button><button aria-pressed="false" data-v="0.6" type="button">High</button></div></div>
             <div><div class="pl">Relief Style <span class="q" title="Natural keeps the real depth. Carved squeezes the deep parts and rounds every form, like a hand carving.">?</span></div><div class="opts" data-p="style"><button aria-pressed="true" data-v="0" type="button">Natural</button><button aria-pressed="false" data-v="0.5" type="button">Carved</button></div></div>
             <div><div class="pl">Bit Depth <span class="q" title="16-bit gives 65,536 height levels: smooth steps in ArtCAM and Aspire. 8-bit has 256.">?</span></div><div class="opts" data-p="bits"><button aria-pressed="false" data-v="8" type="button">8 bit</button><button aria-pressed="true" data-v="16" type="button">16 bit</button></div></div>
           </div>
@@ -404,7 +404,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
 <script type="module">
 const D = window.DepthCore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = CNC.toast;
-const st = { model: 'pro', smooth: 1, px: 2048, trim: 1, bg: 1, boost: 0, bits: 16, style: 0 };
+const st = { model: 'pro', smooth: 1, px: 2048, trim: 1, bg: 1, boost: 0.3, bits: 16, style: 0 };
 let file = null, srcURL = null, pipe = null, res = null; // res: {d, w, h, name, photo(canvas)}
 
 // ---------- user card ----------
@@ -476,9 +476,9 @@ $('#gen').onclick = async () => {
     if (st.model === 'soft') d = D.normalize(D.blur(d, W, H, Math.max(2, Math.round(Math.max(W, H) / 300))));
     else if (st.model === 'pro' && st.smooth) d = D.guided(d, W, H, 2 * gr, 0.00015);
     busy('Finishing…', 0.96);
-    if (st.bg) d = D.cleanBackground(d);
+    if (st.bg) d = D.cleanBackground(d, W, H);
     if (st.style) d = D.basRelief(d, W, H, st.style, st.bg ? D.subjectMask(d, W, H) : null);
-    if (st.boost) d = D.addDetail(d, D.guided(CNC.gray(c), W, H, gr, 0.002), W, H, st.boost);
+    if (st.boost) d = D.addBand(d, D.detailBand(CNC.gray(c), W, H), W, H, st.boost, !!st.bg);
     let w = W, h = H, photo = c;
     if (st.trim) { const b = D.trimBox(d, W, H, st.bg ? 0.02 : 0.03); if (b.w * b.h < W * H * 0.97) { d = D.crop(d, W, b); w = b.w; h = b.h; photo = sub(c, b) } }
     res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo };

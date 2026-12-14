@@ -73,15 +73,38 @@
     const bins = 256, h = new Float64Array(bins); for (const v of a) h[Math.min(bins - 1, Math.max(0, Math.floor(v * bins)))]++;
     let total = a.length, sum = 0; for (let i = 0; i < bins; i++) sum += i * h[i];
     let wB = 0, sB = 0, best = 0, th = 0;
-    for (let i = 0; i < bins; i++) { wB += h[i]; if (!wB) continue; const wF = total - wB; if (!wF) break; sB += i * h[i]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) ** 2; if (v > best) { best = v; th = i } }
-    return (th + 0.5) / bins;
+    const vs = new Float64Array(bins);
+    for (let i = 0; i < bins; i++) { wB += h[i]; if (!wB) continue; const wF = total - wB; if (!wF) break; sB += i * h[i]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) ** 2; vs[i] = v; if (v > best) { best = v; th = i } }
+    let e = th; while (e + 1 < bins && vs[e + 1] >= best * 0.999) e++; // flat top (empty gap): take its middle
+    return ((th + e) / 2 + 0.5) / bins;
   }
 
-  // flatten the background below an automatic threshold, soft edge
-  function cleanBackground(a) {
+  // flatten the background below an automatic threshold. The cut line is anti-aliased so the
+  // wall around the subject is smooth, not a pixel staircase.
+  function cleanBackground(a, w, h) {
     const t = otsu(a) * 0.85, o = new Float32Array(a.length), e = 0.04;
     for (let i = 0; i < a.length; i++) { const v = (a[i] - t) / (1 - t); o[i] = v <= 0 ? 0 : v < e ? v * v / (2 * e) : v - e / 2 }
+    if (w && h) { // soften only a thin band along the outline
+      const r = Math.max(1, Math.round(Math.max(w, h) / 600)), sm = blur(o, w, h, r), m = new Float32Array(o.length);
+      for (let i = 0; i < o.length; i++) m[i] = o[i] > 0 ? 1 : 0; const mb = blur(m, w, h, r * 2);
+      for (let i = 0; i < o.length; i++) if (mb[i] > 0.02 && mb[i] < 0.98) o[i] = sm[i];
+    }
     return normalize(o);
+  }
+
+  // carving detail from the photo: denoise, then keep the middle band of sizes (engravings, beads,
+  // grooves), not pixel noise and not big lighting. Returns roughly -0.5..0.5.
+  function detailBand(gray, w, h) {
+    const r1 = Math.max(1, Math.round(Math.max(w, h) / 1000)), g = guided(gray, w, h, 2 * r1, 0.001), a = blur(g, w, h, r1), b = blur(g, w, h, 6 * r1), o = new Float32Array(g.length);
+    for (let i = 0; i < o.length; i++) o[i] = a[i] - b[i];
+    return o;
+  }
+  // add the band to the depth on the subject only (soft mask), amount ~0.3..0.6
+  function addBand(d, band, w, h, amt, onlySubject = true) {
+    const o = new Float32Array(d.length); let mb = null;
+    if (onlySubject) { const m = subjectMask(d, w, h); mb = blur(m, w, h, Math.max(2, Math.round(Math.max(w, h) / 250))) }
+    for (let i = 0; i < o.length; i++) o[i] = clamp01(d[i] + amt * band[i] * (mb ? mb[i] : 1));
+    return o;
   }
 
   // bounding box of content (values above eps), with a margin
@@ -170,5 +193,5 @@
     return o;
   }
 
-  root.DepthCore = { clamp01, resize, normalize, blur, tiles, fit, merge, otsu, cleanBackground, trimBox, crop, addDetail, shape, obj, guided, basRelief, subjectMask, hillshade };
+  root.DepthCore = { clamp01, resize, normalize, blur, tiles, fit, merge, otsu, cleanBackground, trimBox, crop, addDetail, shape, obj, guided, basRelief, subjectMask, hillshade, detailBand, addBand };
 })(typeof window !== 'undefined' ? window : globalThis);
