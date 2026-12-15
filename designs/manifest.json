@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-16-01-corner-bracket-5-spoke-fan",
+  "date": "2026-12-16",
+  "title": "Corner Bracket Jaali · Fan · 300×300 mm",
+  "kind": "Corner bracket",
+  "style": "5-spoke fan",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 42,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-16/01-corner-bracket-5-spoke-fan.dxf",
+   "svg": "designs/2026-12-16/01-corner-bracket-5-spoke-fan.svg",
+   "ai": "designs/2026-12-16/01-corner-bracket-5-spoke-fan.ai",
+   "png": "designs/2026-12-16/01-corner-bracket-5-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-16-02-round-mandala-jaali-8-fold-mandala",
+  "date": "2026-12-16",
+  "title": "Mandala Jaali · 8-fold · Ø400 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 400,
+  "height_mm": 400,
+  "holes": 176,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-16/02-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2026-12-16/02-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2026-12-16/02-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2026-12-16/02-round-mandala-jaali-8-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-16-03-arch-door-jaali-honeycomb",
+  "date": "2026-12-16",
+  "title": "Arch Door Jaali · Honeycomb · 300×900 mm",
+  "kind": "Arch Door Jaali",
+  "style": "Honeycomb",
+  "width_mm": 300,
+  "height_mm": 900,
+  "holes": 27,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-16/03-arch-door-jaali-honeycomb.dxf",
+   "svg": "designs/2026-12-16/03-arch-door-jaali-honeycomb.svg",
+   "ai": "designs/2026-12-16/03-arch-door-jaali-honeycomb.ai",
+   "png": "designs/2026-12-16/03-arch-door-jaali-honeycomb.png"
+  }
+ },
+ {
+  "id": "2026-12-16-04-border-strip-diamond-chain",
+  "date": "2026-12-16",
+  "title": "Border Jaali · Diamond chain · 900×100 mm",
+  "kind": "Border strip",
+  "style": "Diamond chain",
+  "width_mm": 900,
+  "height_mm": 100,
+  "holes": 48,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-16/04-border-strip-diamond-chain.dxf",
+   "svg": "designs/2026-12-16/04-border-strip-diamond-chain.svg",
+   "ai": "designs/2026-12-16/04-border-strip-diamond-chain.ai",
+   "png": "designs/2026-12-16/04-border-strip-diamond-chain.png"
+  }
+ },
+ {
   "id": "2026-12-15-01-border-strip-chain-of-circles",
   "date": "2026-12-15",
   "title": "Border Jaali · Chain of circles · 1000×150 mm",
