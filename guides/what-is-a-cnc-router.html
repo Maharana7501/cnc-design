@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is a CNC Router and How Does It Work? A Beginner&#x27;s Guide | CNC Edist</title>
+<meta name="description" content="The parts of a CNC wood router, the five steps from design to cut, how to prepare your first job, and answers to common beginner questions.">
+<link rel="canonical" href="https://cncedist.in/guides/what-is-a-cnc-router.html">
+<meta property="og:title" content="What Is a CNC Router and How Does It Work? A Beginner&#x27;s Guide">
+<meta property="og:description" content="The parts of a CNC wood router, the five steps from design to cut, how to prepare your first job, and answers to common beginner questions.">
+<meta property="og:image" content="https://cncedist.in/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css?v=202612161000">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What Is a CNC Router and How Does It Work? A Beginner's Guide", "description": "The parts of a CNC wood router, the five steps from design to cut, how to prepare your first job, and answers to common beginner questions.", "inLanguage": "en", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "CNC Edist"}, "publisher": {"@type": "Organization", "name": "CNC Edist"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="w"><header class="top"><a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a><nav aria-label="Main"><a href="../designs.html">Designs</a><a href="../tools/">Free tools</a><a href="../guides/" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></header>
+<main>
+<p class="crumb"><a href="../">Home</a> › <a href="./">Guides</a> › Getting started</p><h1>What Is a CNC Router and How Does It Work? A Beginner's Guide</h1><p class="lead">The parts of a CNC wood router, the five steps from design to cut, how to prepare your first job, and answers to common beginner questions.</p><article class="sheet"><p>A CNC router cuts wood, MDF, plywood or acrylic by following lines and numbers sent from a computer. With a hand router, you move the machine. With CNC, motors move the spindle along a path that was decided beforehand. That is why you can cut the same jaali ten times and get ten matching pieces.</p>
+<h2>The main parts of the machine</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spindle</td>
+<td>Spins the bit at high speed, usually up to 24,000 RPM on a wood router</td>
+</tr>
+<tr>
+<td>VFD</td>
+<td>Controls the spindle speed</td>
+</tr>
+<tr>
+<td>X, Y and Z axes</td>
+<td>X and Y move the bit across the board, Z moves it up and down</td>
+</tr>
+<tr>
+<td>Stepper or servo motors</td>
+<td>Drive the axes</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Reads the G-code and signals the motors, for example a DSP handheld or a computer-based controller</td>
+</tr>
+<tr>
+<td>Bed with clamps or vacuum</td>
+<td>Holds the board still</td>
+</tr>
+</tbody>
+</table></div>
+<h2>From design to cut in five steps</h2>
+<ol>
+<li><strong>Make the design.</strong> Draw vectors in software such as ArtCAM, Aspire or CorelDRAW, or start from a ready DXF.</li>
+<li><strong>Fix the size and material.</strong> Measure the real board thickness with a vernier caliper. A board sold as 18 mm is often slightly thinner or thicker.</li>
+<li><strong>Create the toolpath.</strong> Tell the software which bit you are using, how deep to cut, and whether to cut inside or outside the line.</li>
+<li><strong>Save the G-code.</strong> The software writes the file through the post processor for your machine. With the wrong one, the machine may refuse the file or misread the units.</li>
+<li><strong>Set zero and cut.</strong> Set X, Y and Z zero on the machine at the same place you set them in the software.</li>
+</ol>
+<h2>What G-code looks like</h2>
+<p>G-code is plain text. Here are four lines:</p>
+<pre><code>G21
+G0 X50 Y50 Z5
+G1 Z-3 F800
+G1 X250 Y50 F3000
+</code></pre>
+<p><code>G21</code> sets the units to millimetres. <code>G0</code> is a fast move without cutting. <code>G1</code> is a cutting move, and the number after <code>F</code> is the feed rate in mm per minute. So this code travels to X50 Y50 at 5 mm above the board, goes down 3 mm, and cuts a straight line 200 mm long.</p>
+<p>Knowing this much is already useful. Read the first few lines before you run a file and you can confirm that the units and the safe height are right.</p>
+<h2>2D, 2.5D and 3D</h2>
+<ul>
+<li><strong>2D:</strong> cutting right through the board, such as jaali panels or cabinet parts.</li>
+<li><strong>2.5D:</strong> pockets and grooves at set depths, such as a name plate.</li>
+<li><strong>3D relief:</strong> the depth changes all the time, as in flowers, figures and carvings. This takes the longest to cut.</li>
+</ul>
+<p>Start with 2D. One small jaali file gives you practice with zero, depth, clamping and bits together.</p>
+<h2>Preparing your first job</h2>
+<ol>
+<li>Use a leftover piece of MDF, not expensive wood.</li>
+<li>Pick a design of about 300 × 300 mm.</li>
+<li>Put a spoil board under the work so you do not cut into the bed.</li>
+<li>Raise Z by 20 mm and run the file in the air first. This is called an air cut.</li>
+<li>If the path looks right, set the real zero and cut. Keep one hand near the emergency stop.</li>
+</ol>
+<h2>Common questions</h2>
+<p><strong>Do I need to know coding?</strong> No. The software writes the G-code. You only need to be able to read it and check it.</p>
+<p><strong>Does the laptop have to stay connected?</strong> Not with a DSP controller, which runs the file from a USB drive. With a setup like Mach3, the computer stays connected for the whole job.</p>
+<p><strong>Which software should I learn first?</strong> The one you already have, as long as it has a post processor for your machine.</p>
+<p>Read next: <a href="how-to-choose-a-router-bit.html">how to choose a router bit</a> and <a href="feed-rate-and-rpm.html">how to work out feed rate and RPM</a>.</p></article><h2 class="more">Read next</h2><div class="cards"><a class="card" href="how-to-choose-a-router-bit.html"><span class="tag">Bits</span><b>How to Choose a Router Bit: Upcut, Downcut, Ball Nose and V-Bit</b><p>CNC router bit types, how many flutes you need, the right bit for MDF, plywood and acrylic, and how to tell when a bit is worn.</p><i>Read guide →</i></a><a class="card" href="feed-rate-and-rpm.html"><span class="tag">Feeds and speeds</span><b>Feed Rate and RPM for CNC Routers: Formula, Examples and Burn Fixes</b><p>A simple chip load formula for CNC router feed rates, with worked examples, depth per pass and fixes for burning, chatter and broken bits.</p><i>Read guide →</i></a><a class="card" href="artcam-new-model-size-and-resolution.html"><span class="tag">ArtCAM</span><b>ArtCAM New Model: How to Set Size, Resolution and Origin</b><p>Understand the New Model dialog in ArtCAM 2018, including width, height, resolution points, mm and inch, and common job origin mistakes.</p><i>Read guide →</i></a></div>
+</main></div>
+<footer><div class="w"><div><b style="color:#fff">CNC Edist</b> · cncedist.in · Free CNC designs and tools</div><div><a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body>
+</html>

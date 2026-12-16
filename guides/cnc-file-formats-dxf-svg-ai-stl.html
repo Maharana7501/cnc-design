@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DXF, SVG, AI, STL and 16-Bit PNG: Which CNC File Do You Need? | CNC Edist</title>
+<meta name="description" content="A simple comparison of CNC and laser file formats, what opens in which software, and how to turn a photo or JPG into a DXF.">
+<link rel="canonical" href="https://cncedist.in/guides/cnc-file-formats-dxf-svg-ai-stl.html">
+<meta property="og:title" content="DXF, SVG, AI, STL and 16-Bit PNG: Which CNC File Do You Need?">
+<meta property="og:description" content="A simple comparison of CNC and laser file formats, what opens in which software, and how to turn a photo or JPG into a DXF.">
+<meta property="og:image" content="https://cncedist.in/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css?v=202612161000">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DXF, SVG, AI, STL and 16-Bit PNG: Which CNC File Do You Need?", "description": "A simple comparison of CNC and laser file formats, what opens in which software, and how to turn a photo or JPG into a DXF.", "inLanguage": "en", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "CNC Edist"}, "publisher": {"@type": "Organization", "name": "CNC Edist"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="w"><header class="top"><a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a><nav aria-label="Main"><a href="../designs.html">Designs</a><a href="../tools/">Free tools</a><a href="../guides/" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></header>
+<main>
+<p class="crumb"><a href="../">Home</a> › <a href="./">Guides</a> › File formats</p><h1>DXF, SVG, AI, STL and 16-Bit PNG: Which CNC File Do You Need?</h1><p class="lead">A simple comparison of CNC and laser file formats, what opens in which software, and how to turn a photo or JPG into a DXF.</p><article class="sheet"><p>A customer sends a JPG on WhatsApp and says "just cut this". A machine cannot run from a JPG. Knowing which file suits which job removes half the trouble.</p>
+<h2>At a glance</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What is inside</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DXF</td>
+<td>Lines and curves</td>
+<td>2D cutting in almost any CAM software</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>Lines and curves</td>
+<td>Lasers, LightBurn, Inkscape</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Illustrator vector file</td>
+<td>Editing in Illustrator or CorelDRAW</td>
+</tr>
+<tr>
+<td>STL</td>
+<td>A 3D surface made of small triangles</td>
+<td>3D reliefs and 3D printing</td>
+</tr>
+<tr>
+<td>16-bit PNG</td>
+<td>Heights stored as greys</td>
+<td>Reliefs in software such as ArtCAM</td>
+</tr>
+<tr>
+<td>JPG</td>
+<td>Coloured dots only</td>
+<td>Looking at, not cutting</td>
+</tr>
+<tr>
+<td>G-code (.tap, .nc)</td>
+<td>Machine movements</td>
+<td>Only the machine and bit it was made for</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Vector and bitmap</h2>
+<p>A <strong>bitmap</strong>, such as a JPG or PNG, is made of dots. Zoom in far enough and you see squares. A <strong>vector</strong>, such as a DXF, SVG or AI, stores lines as geometry, so it stays sharp at any size. A router needs a line to follow, which is why 2D cutting uses vectors.</p>
+<h2>What to check in a DXF</h2>
+<p>The units in a DXF are sometimes misread or missing, so measure the size as soon as you open it.</p>
+<ul>
+<li>If it is 25.4 times too big or too small, mm and inches have been mixed up.</li>
+<li>If curves are made of many tiny straight lines, the machine may move in jerks. Use arc fitting or smoothing.</li>
+<li>If a newer DXF will not open in older software, ask for it to be saved as R12 or 2000.</li>
+</ul>
+<h2>AI and CDR</h2>
+<p>CDR is CorelDRAW's own format and AI belongs to Illustrator, but PDF-based AI files can also be imported into CorelDRAW. For CNC, export a DXF from CorelDRAW. Convert text to curves first, or the font may change on another computer.</p>
+<h2>STL or 16-bit PNG?</h2>
+<p>Both can give you a relief.</p>
+<ul>
+<li><strong>STL</strong> holds the shape at its real proportions, normally in mm, and opens in almost any 3D CAM software. The files are heavy.</li>
+<li><strong>16-bit PNG</strong> is lighter but does not carry the size in mm. You enter the width and Z height yourself when you import it.</li>
+</ul>
+<p>A PNG cannot store an undercut, where the shape turns in underneath. A 3-axis router cannot cut one either, so you lose nothing.</p>
+<h2>How to turn a JPG into a DXF</h2>
+<ol>
+<li>Take a straight, sharp photo. If the design is on paper, shoot from directly above in even light.</li>
+<li>Fix any tilt with <a href="../tools/correct.html">Photo Correction</a>.</li>
+<li>Open it in <a href="../tools/vector.html">Photo to DXF</a>. Adjust the threshold until the lines are clean and the background is white.</li>
+<li>Use <em>Remove small specks</em> to clear dust marks, and keep <em>Smooth curves</em> on.</li>
+<li>Enter the real width in mm and save the DXF.</li>
+<li>Open it in your CAM software and look for open lines and very small holes.</li>
+</ol>
+<p>This works well for black and white drawings, logos and stencils. It is not meant for colour photos or shaded carvings, which need a <a href="photo-to-3d-relief.html">depth map</a>.</p>
+<p>Get permission before you cut a company's logo or another designer's work.</p>
+<h2>Should you share G-code?</h2>
+<p>Usually not. G-code is made for one machine, bit, thickness and zero point. On another machine, the same file can be dangerous. Share a DXF or STL and let others make their own toolpath.</p></article><h2 class="more">Read next</h2><div class="cards"><a class="card" href="what-is-a-cnc-router.html"><span class="tag">Getting started</span><b>What Is a CNC Router and How Does It Work? A Beginner's Guide</b><p>The parts of a CNC wood router, the five steps from design to cut, how to prepare your first job, and answers to common beginner questions.</p><i>Read guide →</i></a><a class="card" href="how-to-choose-a-router-bit.html"><span class="tag">Bits</span><b>How to Choose a Router Bit: Upcut, Downcut, Ball Nose and V-Bit</b><p>CNC router bit types, how many flutes you need, the right bit for MDF, plywood and acrylic, and how to tell when a bit is worn.</p><i>Read guide →</i></a><a class="card" href="feed-rate-and-rpm.html"><span class="tag">Feeds and speeds</span><b>Feed Rate and RPM for CNC Routers: Formula, Examples and Burn Fixes</b><p>A simple chip load formula for CNC router feed rates, with worked examples, depth per pass and fixes for burning, chatter and broken bits.</p><i>Read guide →</i></a></div>
+</main></div>
+<footer><div class="w"><div><b style="color:#fff">CNC Edist</b> · cncedist.in · Free CNC designs and tools</div><div><a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body>
+</html>

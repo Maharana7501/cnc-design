@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo to 3D Relief: Using a Depth Map for CNC Carving | CNC Edist</title>
+<meta name="description" content="What a grayscale depth map is, which photos work, how deep to carve, 16-bit PNG and STL, and how to estimate roughing and finishing time.">
+<link rel="canonical" href="https://cncedist.in/guides/photo-to-3d-relief.html">
+<meta property="og:title" content="Photo to 3D Relief: Using a Depth Map for CNC Carving">
+<meta property="og:description" content="What a grayscale depth map is, which photos work, how deep to carve, 16-bit PNG and STL, and how to estimate roughing and finishing time.">
+<meta property="og:image" content="https://cncedist.in/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css?v=202612161000">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Photo to 3D Relief: Using a Depth Map for CNC Carving", "description": "What a grayscale depth map is, which photos work, how deep to carve, 16-bit PNG and STL, and how to estimate roughing and finishing time.", "inLanguage": "en", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "CNC Edist"}, "publisher": {"@type": "Organization", "name": "CNC Edist"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="w"><header class="top"><a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a><nav aria-label="Main"><a href="../designs.html">Designs</a><a href="../tools/">Free tools</a><a href="../guides/" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></header>
+<main>
+<p class="crumb"><a href="../">Home</a> › <a href="./">Guides</a> › 3D relief</p><h1>Photo to 3D Relief: Using a Depth Map for CNC Carving</h1><p class="lead">What a grayscale depth map is, which photos work, how deep to carve, 16-bit PNG and STL, and how to estimate roughing and finishing time.</p><article class="sheet"><p>You cannot cut a photo of a carving directly on a CNC, because a photo records light, not depth. The step in between is a <strong>depth map</strong>.</p>
+<h2>What is a depth map?</h2><figure><svg viewBox="0 0 680 210" role="img" aria-label="Top: the depth map. Bottom: the relief it makes, seen from the side."><defs><linearGradient id="g"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect x="40" y="20" width="600" height="60" rx="6" fill="url(#g)"/><path d="M40 200 V180 L340 110 L640 180 V200 Z" fill="#d9a866" stroke="#7a5200" stroke-width="2"/><text x="340" y="104" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >White = highest</text><text x="95" y="150" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >Black = low</text><text x="585" y="150" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >Black = low</text></svg><figcaption>Top: the depth map. Bottom: the relief it makes, seen from the side.</figcaption></figure>
+<p>It is a grayscale picture where the shade shows height. White is the highest, black is the lowest, and the greys are in between.</p>
+<p>An ordinary black and white photo is not a depth map. Its shadows are dark, so the machine would carve them as holes. An AI tool looks at the photo and estimates which parts are closer and which are further away.</p>
+<h2>Which photos work well</h2>
+<ul>
+<li>Taken straight on, not at an angle</li>
+<li>Even light, with no flash glare</li>
+<li>One main subject on a plain background</li>
+<li>Sharp and large. Photos sent on WhatsApp are often compressed, so ask for the original</li>
+</ul>
+<p>If the photo is at an angle, straighten it first with <a href="../tools/correct.html">Photo Correction</a>. If it is soft, clean it up with <a href="../tools/upscale.html">HD Upscale</a>. Use only photos you have the right to use.</p>
+<h2>Making one with the CNC Edist tool</h2>
+<ol>
+<li>Open the <a href="../tools/depth.html">AI Depth Map Studio</a> and add your photo.</li>
+<li>Choose a model. <em>Edist Detail Pro</em> is for fine work, <em>Fast</em> is for a quick look, and <em>Soft Relief</em> is for smooth, rounded shapes.</li>
+<li>Keep Bit Depth at <strong>16 bit</strong>.</li>
+<li>Turn the model around in 3D Preview. If the background looks uneven, switch on Background Cleanup.</li>
+<li>Enter the width, base and relief depth in mm, then save an STL or a 16-bit PNG.</li>
+</ol>
+<p>The AI result is an estimate. Check noses, fingers and folds of cloth closely, and repair problem areas with the brushes in <a href="../tools/relief.html">Relief Sculpt</a>.</p>
+<h2>8-bit or 16-bit?</h2>
+<p>An 8-bit picture has 256 levels. In a relief 12 mm deep, each step is 12 ÷ 255, or about 0.05 mm, which can show as lines on gentle slopes. A 16-bit picture has 65,536 levels, so the problem goes away.</p>
+<h2>How deep should it be?</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Relief depth</th>
+<th>Board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name plate or sign</td>
+<td>2 to 3 mm</td>
+<td>12 mm</td>
+</tr>
+<tr>
+<td>Door or wall panel</td>
+<td>5 to 8 mm</td>
+<td>18 mm</td>
+</tr>
+<tr>
+<td>Deep carving or figure</td>
+<td>10 to 15 mm</td>
+<td>25 mm or thicker</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave at least 6 mm of wood under the deepest point, or the panel may warp.</p>
+<p>Deeper does not always look better. A face can look strange at 15 mm and natural at 6 mm. Judge it in the preview with the light coming from the side.</p>
+<h2>Cutting in two stages</h2>
+<p><strong>Roughing:</strong> a 6 mm end mill removes most of the waste and leaves 0.5 to 1 mm on the surface.</p>
+<p><strong>Finishing:</strong> a ball nose or tapered ball nose brings out the final shape. Use a stepover of 8 to 12% of the bit diameter. For a 6 mm ball nose, that is about 0.5 to 0.7 mm. Use less with a smaller tip for fine work.</p>
+<h2>Estimating the time</h2>
+<p>For a 300 × 300 mm panel with a 0.5 mm stepover at 3,000 mm/min:</p>
+<ul>
+<li>Lines: 300 ÷ 0.5 = 600</li>
+<li>Total path: 600 × 300 = 180,000 mm</li>
+<li>Time: 180,000 ÷ 3,000 = <strong>60 minutes</strong></li>
+</ul>
+<p>The real time is longer, because the machine slows down at every turn. Halve the stepover to 0.25 mm and the time doubles. Work this out before you quote a price.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The relief is inside out:</strong> black and white are swapped, so use Invert.</li>
+<li><strong>Steps on the surface:</strong> the file is 8-bit, so save it as 16-bit.</li>
+<li><strong>The face looks flat:</strong> try Contrast and Relief Intensity before adding depth.</li>
+<li><strong>The computer freezes:</strong> the STL is too heavy, so save it with less detail.</li>
+</ul></article><h2 class="more">Read next</h2><div class="cards"><a class="card" href="how-to-choose-a-jaali-design.html"><span class="tag">Jaali design</span><b>How to Choose a Jaali Design: Types, Sizes and Materials</b><p>Where partition, mandir arch, octagon, mandala, border and corner jaalis are used, with advice on strip width, board choice and finishing.</p><i>Read guide →</i></a><a class="card" href="cnc-mistakes-and-safety.html"><span class="tag">Safety</span><b>Common CNC Router Mistakes and Essential Safety Rules</b><p>Z zero, clamp, bit and post processor mistakes, MDF dust, fire risk, and a checklist to run through before every CNC job.</p><i>Read guide →</i></a><a class="card" href="cnc-file-formats-dxf-svg-ai-stl.html"><span class="tag">File formats</span><b>DXF, SVG, AI, STL and 16-Bit PNG: Which CNC File Do You Need?</b><p>A simple comparison of CNC and laser file formats, what opens in which software, and how to turn a photo or JPG into a DXF.</p><i>Read guide →</i></a></div>
+</main></div>
+<footer><div class="w"><div><b style="color:#fff">CNC Edist</b> · cncedist.in · Free CNC designs and tools</div><div><a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body>
+</html>

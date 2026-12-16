@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common CNC Router Mistakes and Essential Safety Rules | CNC Edist</title>
+<meta name="description" content="Z zero, clamp, bit and post processor mistakes, MDF dust, fire risk, and a checklist to run through before every CNC job.">
+<link rel="canonical" href="https://cncedist.in/guides/cnc-mistakes-and-safety.html">
+<meta property="og:title" content="Common CNC Router Mistakes and Essential Safety Rules">
+<meta property="og:description" content="Z zero, clamp, bit and post processor mistakes, MDF dust, fire risk, and a checklist to run through before every CNC job.">
+<meta property="og:image" content="https://cncedist.in/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css?v=202612161000">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Common CNC Router Mistakes and Essential Safety Rules", "description": "Z zero, clamp, bit and post processor mistakes, MDF dust, fire risk, and a checklist to run through before every CNC job.", "inLanguage": "en", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "CNC Edist"}, "publisher": {"@type": "Organization", "name": "CNC Edist"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="w"><header class="top"><a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a><nav aria-label="Main"><a href="../designs.html">Designs</a><a href="../tools/">Free tools</a><a href="../guides/" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></header>
+<main>
+<p class="crumb"><a href="../">Home</a> › <a href="./">Guides</a> › Safety</p><h1>Common CNC Router Mistakes and Essential Safety Rules</h1><p class="lead">Z zero, clamp, bit and post processor mistakes, MDF dust, fire risk, and a checklist to run through before every CNC job.</p><article class="sheet"><p><strong>Safety first:</strong> never put your hands near a spinning spindle, wear eye protection, and do not leave a running machine alone. Loose clothes, scarves and gloves can catch on a spinning bit, so do not wear them while cutting.</p>
+<h2>Common mistakes</h2>
+<h3>Setting Z zero in the wrong place</h3>
+<p>If the software has zero at the top of the board and you set it at the bed, or the other way round, the bit either cuts air or drives into the bed. Note where Z was taken with every job file.</p>
+<h3>Not resetting Z after a bit change</h3>
+<p>Every bit sits at a different length. After each change, set Z again. Leave X and Y alone.</p>
+<h3>Clamps in the path</h3>
+<p>Hitting a clamp is one of the most expensive mistakes. Keep the safe Z above the clamps and run an air cut.</p>
+<h3>Holding the board only at the corners</h3>
+<p>Large sheets lift in the middle, and the cut gets deeper there. Hold the middle too, with screws placed where the toolpath does not go.</p>
+<h3>Not measuring the thickness</h3>
+<p>Do not trust the label. Measure at four corners and use the thickest reading.</p>
+<h3>Using the wrong post processor</h3>
+<p>A Mach3 file may not run properly on a DSP controller, and the reverse is also true. Always run a new post processor in the air first.</p>
+<h3>Mixing up units</h3>
+<p>If the file is in inches and the machine reads millimetres, the design comes out 25.4 times too small. In G-code, <code>G21</code> means mm and <code>G20</code> means inches.</p>
+<h3>Running at full speed the first time</h3>
+<p>Start a new design with the feed override at 50%. Raise it once everything looks right.</p>
+<h3>Using a worn bit</h3>
+<p>If you smell burning, stop. Learn the <a href="how-to-choose-a-router-bit.html">signs of a worn bit</a>.</p>
+<h3>Not keeping a backup</h3>
+<p>It is hard to rebuild a design from G-code. Keep a copy of the original design file in a second place.</p>
+<h2>Take dust seriously</h2>
+<p>Fine dust from MDF and wood goes deep into the lungs. MDF is also usually made with a resin that contains formaldehyde.</p>
+<ul>
+<li>Use a dust collector and empty the bag on time.</li>
+<li>Wear a P2 or N95 mask. A cloth over the face is not enough.</li>
+<li>Vacuum dust up instead of blowing it around with compressed air.</li>
+<li>Wear hearing protection if the machine is loud.</li>
+</ul>
+<h2>Fire risk</h2>
+<p>A worn bit, a low feed and a high RPM together can make dust smoulder. If a glowing piece gets into the dust bag, a fire can start some time later.</p>
+<ol>
+<li>Keep a fire extinguisher near the machine. For electrical panels use CO₂ or ABC powder, never water.</li>
+<li>If you smell burning, stop the machine and check the dust bag too.</li>
+<li>Take the dust outside at the end of the day.</li>
+</ol>
+<h2>Electrical safety</h2>
+<ul>
+<li>Have the spindle, VFD and machine body earthed.</li>
+<li>A VFD holds voltage for a while after it is switched off. Leave opening the cover to an electrician.</li>
+<li>Make sure the spindle cannot start by accident while you change a bit.</li>
+</ul>
+<h2>Checklist before every job</h2>
+<ol>
+<li>Is it the right file and the right material?</li>
+<li>Is the bit tight, and is it the one you chose in the software?</li>
+<li>Does the board stay still when you push it?</li>
+<li>Do X, Y and Z zero match the software?</li>
+<li>Are the clamps out of the way?</li>
+<li>Is the dust collector on, and are your glasses and mask on?</li>
+<li>Does the emergency stop work?</li>
+<li>Have you done an air cut?</li>
+</ol>
+<p>Print this list and stick it next to the machine.</p>
+<p>Your machine's own manual comes before anything in this article. If you are unsure, ask the technician from the company that sold you the machine.</p></article><h2 class="more">Read next</h2><div class="cards"><a class="card" href="cnc-file-formats-dxf-svg-ai-stl.html"><span class="tag">File formats</span><b>DXF, SVG, AI, STL and 16-Bit PNG: Which CNC File Do You Need?</b><p>A simple comparison of CNC and laser file formats, what opens in which software, and how to turn a photo or JPG into a DXF.</p><i>Read guide →</i></a><a class="card" href="what-is-a-cnc-router.html"><span class="tag">Getting started</span><b>What Is a CNC Router and How Does It Work? A Beginner's Guide</b><p>The parts of a CNC wood router, the five steps from design to cut, how to prepare your first job, and answers to common beginner questions.</p><i>Read guide →</i></a><a class="card" href="how-to-choose-a-router-bit.html"><span class="tag">Bits</span><b>How to Choose a Router Bit: Upcut, Downcut, Ball Nose and V-Bit</b><p>CNC router bit types, how many flutes you need, the right bit for MDF, plywood and acrylic, and how to tell when a bit is worn.</p><i>Read guide →</i></a></div>
+</main></div>
+<footer><div class="w"><div><b style="color:#fff">CNC Edist</b> · cncedist.in · Free CNC designs and tools</div><div><a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body>
+</html>

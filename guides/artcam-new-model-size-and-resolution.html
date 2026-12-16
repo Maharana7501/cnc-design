@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArtCAM New Model: How to Set Size, Resolution and Origin | CNC Edist</title>
+<meta name="description" content="Understand the New Model dialog in ArtCAM 2018, including width, height, resolution points, mm and inch, and common job origin mistakes.">
+<link rel="canonical" href="https://cncedist.in/guides/artcam-new-model-size-and-resolution.html">
+<meta property="og:title" content="ArtCAM New Model: How to Set Size, Resolution and Origin">
+<meta property="og:description" content="Understand the New Model dialog in ArtCAM 2018, including width, height, resolution points, mm and inch, and common job origin mistakes.">
+<meta property="og:image" content="https://cncedist.in/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css?v=202612161000">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ArtCAM New Model: How to Set Size, Resolution and Origin", "description": "Understand the New Model dialog in ArtCAM 2018, including width, height, resolution points, mm and inch, and common job origin mistakes.", "inLanguage": "en", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "CNC Edist"}, "publisher": {"@type": "Organization", "name": "CNC Edist"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="w"><header class="top"><a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a><nav aria-label="Main"><a href="../designs.html">Designs</a><a href="../tools/">Free tools</a><a href="../guides/" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></header>
+<main>
+<p class="crumb"><a href="../">Home</a> › <a href="./">Guides</a> › ArtCAM</p><h1>ArtCAM New Model: How to Set Size, Resolution and Origin</h1><p class="lead">Understand the New Model dialog in ArtCAM 2018, including width, height, resolution points, mm and inch, and common job origin mistakes.</p><article class="sheet"><p>Every ArtCAM job starts with a new model. Three things are decided here: size, resolution and origin. A mistake in any of them usually shows up at the machine, after the board is already cut.</p>
+<p>ArtCAM 2018 was the last release before Autodesk discontinued the product, but many workshops still use it. The ideas below about size and resolution apply to other software too.</p>
+<h2>Width (X) and Height (Y)</h2>
+<p><strong>Width</strong> is the X direction and <strong>Height</strong> is the Y direction. Height here does not mean board thickness, which is the most common confusion for beginners. Thickness is entered later, in the material setup for the toolpath.</p>
+<p>Make the model the size of your design or your board. For a full 8 × 4 ft sheet, that is 2440 × 1220 mm. For a single panel, use the panel size.</p>
+<p>Always check the units. If inches are selected and you type 300, the model will be 300 inches wide, which is 7,620 mm.</p>
+<h2>What resolution does</h2>
+<p>Resolution sets how many points the model contains. It matters for 3D reliefs and bitmaps. If you only cut vectors, it makes very little difference.</p>
+<p>Think of it this way: points ÷ mm = points in each millimetre.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Panel width</th>
+<th>Points</th>
+<th>Distance between points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300 mm</td>
+<td>600</td>
+<td>0.5 mm, looks rough</td>
+</tr>
+<tr>
+<td>300 mm</td>
+<td>1,500</td>
+<td>0.2 mm, good for reliefs</td>
+</tr>
+<tr>
+<td>300 mm</td>
+<td>3,000</td>
+<td>0.1 mm, fine work</td>
+</tr>
+<tr>
+<td>1,200 mm</td>
+<td>3,000</td>
+<td>0.4 mm, large and simple designs</td>
+</tr>
+</tbody>
+</table></div>
+<p>More points mean a heavier file and a slower computer. Double the points in both directions and the total becomes four times as large.</p>
+<p><strong>A simple rule:</strong> keep the distance between points smaller than the stepover of your finishing bit. With a 0.4 mm stepover, 0.2 mm is enough. Going down to 0.05 mm will not show in the wood. It only slows the computer.</p>
+<h2>Where to place the origin</h2><figure><svg viewBox="0 0 680 210" role="img" aria-label="The blue dot is the origin, X0 Y0"><rect x="50" y="20" width="240" height="140" fill="#e9d3ad"/><path d="M50 160H130M50 160V90" stroke="#ef4444" stroke-width="4"/><circle cx="50" cy="160" r="8" fill="#2563eb"/><text x="142" y="152" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >X</text><text x="66" y="86" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >Y</text><text x="170" y="195" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >Corner: sheet cutting</text><rect x="390" y="20" width="240" height="140" fill="#e9d3ad"/><path d="M510 90H590M510 90V30" stroke="#ef4444" stroke-width="4"/><circle cx="510" cy="90" r="8" fill="#2563eb"/><text x="602" y="95" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >X</text><text x="526" y="40" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >Y</text><text x="510" y="195" font-family="Poppins,sans-serif" font-size="15" fill="#0f1733" text-anchor="middle" >Centre: round designs, carving</text></svg><figcaption>The blue dot is the origin, X0 Y0</figcaption></figure>
+<p>The origin is the point where X and Y are both zero. You have to set the same point on the machine.</p>
+<ul>
+<li><strong>Bottom left corner:</strong> easiest for sheet cutting and furniture parts, because the corner of the board is easy to find.</li>
+<li><strong>Centre:</strong> best for round designs, medallions and carving in the middle of a finished panel.</li>
+</ul>
+<p>If the software origin is in the centre but you zero the machine at the corner, three quarters of the design falls off the board. It is a good habit to put the origin in the file name, such as <code>mandala_400_center.tap</code>.</p>
+<h2>Z zero is separate</h2>
+<p>Z zero is chosen when you create the toolpath. There are two options:</p>
+<ul>
+<li><strong>Top of the board:</strong> for carving and grooves, because depth is measured from the top.</li>
+<li><strong>Surface of the bed:</strong> for through cuts, so that small changes in board thickness do not make you cut the bed.</li>
+</ul>
+<p>Whichever you choose in the software, do the same on the machine.</p>
+<h2>Changing the size later</h2>
+<p>Vectors are easy to resize. Be careful with reliefs. Enlarging a small relief does not add detail, it only spreads the same points further apart. Start at the right size.</p>
+<h2>Checklist before you begin</h2>
+<ol>
+<li>Are the units in mm?</li>
+<li>Are width and height the right way round?</li>
+<li>For a relief, are the points about 0.2 mm apart?</li>
+<li>Is the origin where you will set it on the machine?</li>
+<li>Have you saved the file? Keep the ArtCAM <code>.art</code> file and not just the G-code, because later changes are made in the <code>.art</code> file.</li>
+</ol>
+<p>Next, learn how to <a href="cut-a-jaali-from-dxf.html">make a jaali toolpath from a DXF</a>.</p></article><h2 class="more">Read next</h2><div class="cards"><a class="card" href="cut-a-jaali-from-dxf.html"><span class="tag">Jaali cutting</span><b>How to Cut a Jaali from a DXF: From Import to G-Code</b><p>Open a jaali DXF in ArtCAM or any CAM software, check the size, cut inside shapes first and the outline last, and use tabs and simulation.</p><i>Read guide →</i></a><a class="card" href="photo-to-3d-relief.html"><span class="tag">3D relief</span><b>Photo to 3D Relief: Using a Depth Map for CNC Carving</b><p>What a grayscale depth map is, which photos work, how deep to carve, 16-bit PNG and STL, and how to estimate roughing and finishing time.</p><i>Read guide →</i></a><a class="card" href="how-to-choose-a-jaali-design.html"><span class="tag">Jaali design</span><b>How to Choose a Jaali Design: Types, Sizes and Materials</b><p>Where partition, mandir arch, octagon, mandala, border and corner jaalis are used, with advice on strip width, board choice and finishing.</p><i>Read guide →</i></a></div>
+</main></div>
+<footer><div class="w"><div><b style="color:#fff">CNC Edist</b> · cncedist.in · Free CNC designs and tools</div><div><a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body>
+</html>
