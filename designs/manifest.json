@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-17-01-corner-bracket-4-spoke-fan",
+  "date": "2026-12-17",
+  "title": "Corner Bracket Jaali · Fan · 300×300 mm",
+  "kind": "Corner bracket",
+  "style": "4-spoke fan",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 32,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-17/01-corner-bracket-4-spoke-fan.dxf",
+   "svg": "designs/2026-12-17/01-corner-bracket-4-spoke-fan.svg",
+   "ai": "designs/2026-12-17/01-corner-bracket-4-spoke-fan.ai",
+   "png": "designs/2026-12-17/01-corner-bracket-4-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-17-02-border-strip-wave-vine",
+  "date": "2026-12-17",
+  "title": "Border Jaali · Wave vine · 1200×120 mm",
+  "kind": "Border strip",
+  "style": "Wave vine",
+  "width_mm": 1200,
+  "height_mm": 120,
+  "holes": 36,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-17/02-border-strip-wave-vine.dxf",
+   "svg": "designs/2026-12-17/02-border-strip-wave-vine.svg",
+   "ai": "designs/2026-12-17/02-border-strip-wave-vine.ai",
+   "png": "designs/2026-12-17/02-border-strip-wave-vine.png"
+  }
+ },
+ {
+  "id": "2026-12-17-03-partition-jaali-leaf-vine",
+  "date": "2026-12-17",
+  "title": "Partition Jaali · Leaf Vine · 400×1200 mm",
+  "kind": "Partition Jaali",
+  "style": "Leaf Vine",
+  "width_mm": 400,
+  "height_mm": 1200,
+  "holes": 122,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-17/03-partition-jaali-leaf-vine.dxf",
+   "svg": "designs/2026-12-17/03-partition-jaali-leaf-vine.svg",
+   "ai": "designs/2026-12-17/03-partition-jaali-leaf-vine.ai",
+   "png": "designs/2026-12-17/03-partition-jaali-leaf-vine.png"
+  }
+ },
+ {
+  "id": "2026-12-17-04-jaali-panel-overlapping-circles",
+  "date": "2026-12-17",
+  "title": "Jaali Panel · Overlapping Circles · 600×600 mm",
+  "kind": "Jaali panel",
+  "style": "Overlapping Circles",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 258,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-17/04-jaali-panel-overlapping-circles.dxf",
+   "svg": "designs/2026-12-17/04-jaali-panel-overlapping-circles.svg",
+   "ai": "designs/2026-12-17/04-jaali-panel-overlapping-circles.ai",
+   "png": "designs/2026-12-17/04-jaali-panel-overlapping-circles.png"
+  }
+ },
+ {
   "id": "2026-12-16-01-corner-bracket-5-spoke-fan",
   "date": "2026-12-16",
   "title": "Corner Bracket Jaali · Fan · 300×300 mm",
