@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-18-01-corner-bracket-5-spoke-fan",
+  "date": "2026-12-18",
+  "title": "Corner Bracket Jaali · Fan · 350×350 mm",
+  "kind": "Corner bracket",
+  "style": "5-spoke fan",
+  "width_mm": 350,
+  "height_mm": 350,
+  "holes": 39,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-18/01-corner-bracket-5-spoke-fan.dxf",
+   "svg": "designs/2026-12-18/01-corner-bracket-5-spoke-fan.svg",
+   "ai": "designs/2026-12-18/01-corner-bracket-5-spoke-fan.ai",
+   "png": "designs/2026-12-18/01-corner-bracket-5-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-18-02-arch-door-jaali-interlaced-rings",
+  "date": "2026-12-18",
+  "title": "Arch Door Jaali · Interlaced Rings · 300×600 mm",
+  "kind": "Arch Door Jaali",
+  "style": "Interlaced Rings",
+  "width_mm": 300,
+  "height_mm": 600,
+  "holes": 81,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-18/02-arch-door-jaali-interlaced-rings.dxf",
+   "svg": "designs/2026-12-18/02-arch-door-jaali-interlaced-rings.svg",
+   "ai": "designs/2026-12-18/02-arch-door-jaali-interlaced-rings.ai",
+   "png": "designs/2026-12-18/02-arch-door-jaali-interlaced-rings.png"
+  }
+ },
+ {
+  "id": "2026-12-18-03-round-mandala-jaali-12-fold-mandala",
+  "date": "2026-12-18",
+  "title": "Mandala Jaali · 12-fold · Ø600 mm",
+  "kind": "Round mandala jaali",
+  "style": "12-fold mandala",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 252,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-18/03-round-mandala-jaali-12-fold-mandala.dxf",
+   "svg": "designs/2026-12-18/03-round-mandala-jaali-12-fold-mandala.svg",
+   "ai": "designs/2026-12-18/03-round-mandala-jaali-12-fold-mandala.ai",
+   "png": "designs/2026-12-18/03-round-mandala-jaali-12-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-18-04-partition-jaali-kashmiri-lattice",
+  "date": "2026-12-18",
+  "title": "Partition Jaali · Kashmiri Lattice · 450×900 mm",
+  "kind": "Partition Jaali",
+  "style": "Kashmiri Lattice",
+  "width_mm": 450,
+  "height_mm": 900,
+  "holes": 130,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-18/04-partition-jaali-kashmiri-lattice.dxf",
+   "svg": "designs/2026-12-18/04-partition-jaali-kashmiri-lattice.svg",
+   "ai": "designs/2026-12-18/04-partition-jaali-kashmiri-lattice.ai",
+   "png": "designs/2026-12-18/04-partition-jaali-kashmiri-lattice.png"
+  }
+ },
+ {
   "id": "2026-12-17-01-corner-bracket-4-spoke-fan",
   "date": "2026-12-17",
   "title": "Corner Bracket Jaali · Fan · 300×300 mm",
