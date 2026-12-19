@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-19-01-border-strip-diamond-chain",
+  "date": "2026-12-19",
+  "title": "Border Jaali · Diamond chain · 1200×120 mm",
+  "kind": "Border strip",
+  "style": "Diamond chain",
+  "width_mm": 1200,
+  "height_mm": 120,
+  "holes": 64,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-19/01-border-strip-diamond-chain.dxf",
+   "svg": "designs/2026-12-19/01-border-strip-diamond-chain.svg",
+   "ai": "designs/2026-12-19/01-border-strip-diamond-chain.ai",
+   "png": "designs/2026-12-19/01-border-strip-diamond-chain.png"
+  }
+ },
+ {
+  "id": "2026-12-19-02-round-mandala-jaali-12-fold-mandala",
+  "date": "2026-12-19",
+  "title": "Mandala Jaali · 12-fold · Ø300 mm",
+  "kind": "Round mandala jaali",
+  "style": "12-fold mandala",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 96,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-19/02-round-mandala-jaali-12-fold-mandala.dxf",
+   "svg": "designs/2026-12-19/02-round-mandala-jaali-12-fold-mandala.svg",
+   "ai": "designs/2026-12-19/02-round-mandala-jaali-12-fold-mandala.ai",
+   "png": "designs/2026-12-19/02-round-mandala-jaali-12-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-19-03-partition-jaali-parametric-waves",
+  "date": "2026-12-19",
+  "title": "Partition Jaali · Parametric Waves · 600×1800 mm",
+  "kind": "Partition Jaali",
+  "style": "Parametric Waves",
+  "width_mm": 600,
+  "height_mm": 1800,
+  "holes": 47,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-19/03-partition-jaali-parametric-waves.dxf",
+   "svg": "designs/2026-12-19/03-partition-jaali-parametric-waves.svg",
+   "ai": "designs/2026-12-19/03-partition-jaali-parametric-waves.ai",
+   "png": "designs/2026-12-19/03-partition-jaali-parametric-waves.png"
+  }
+ },
+ {
+  "id": "2026-12-19-04-corner-bracket-9-spoke-fan",
+  "date": "2026-12-19",
+  "title": "Corner Bracket Jaali · Fan · 400×400 mm",
+  "kind": "Corner bracket",
+  "style": "9-spoke fan",
+  "width_mm": 400,
+  "height_mm": 400,
+  "holes": 80,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-19/04-corner-bracket-9-spoke-fan.dxf",
+   "svg": "designs/2026-12-19/04-corner-bracket-9-spoke-fan.svg",
+   "ai": "designs/2026-12-19/04-corner-bracket-9-spoke-fan.ai",
+   "png": "designs/2026-12-19/04-corner-bracket-9-spoke-fan.png"
+  }
+ },
+ {
   "id": "2026-12-18-01-corner-bracket-5-spoke-fan",
   "date": "2026-12-18",
   "title": "Corner Bracket Jaali · Fan · 350×350 mm",
