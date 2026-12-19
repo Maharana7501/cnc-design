@@ -346,14 +346,18 @@ def pro_border(R, tool, web):
                     lines.append(petal(x, base, 0, ih * 0.92 * sc, math.pi / 2 + da, step * 0.16 * sc))
                 lines.append(ring(x + step / 2, Hh - edge - ih * 0.18, ih * 0.1, 40))
             elif style == "Pointed arches":
-                w = step * 0.42
-                pts = [(x - w, edge), (x - w, cy)]
-                for t in range(1, 21):
-                    a = math.pi * t / 20
-                    pts.append((x - w * math.cos(a), cy + (ih / 2) * 0.92 * math.sin(a) ** 0.7))
-                pts.append((x + w, edge))
-                lines.append(LineString(pts + [pts[0]]))
-                lines.append(ring(x, cy - ih * 0.05, w * 0.32, 48))
+                w = step * 0.4
+                def arch(wd, base, top):
+                    p = [(x - wd, base), (x - wd, cy)]
+                    for t_ in range(1, 31):
+                        a = math.pi * t_ / 30
+                        p.append((x - wd * math.cos(a), cy + (top - cy) * math.sin(a) ** 0.65))
+                    p.append((x + wd, base))
+                    return LineString(p + [p[0]])
+                lines.append(arch(w, edge, Hh - edge - web * 0.6))
+                lines.append(arch(w * 0.55, edge + ih * 0.12, cy + ih * 0.3))
+                lines.append(ring(x + step / 2, Hh - edge - ih * 0.16, ih * 0.09, 40))
+                lines.append(ring(x + step / 2, edge + ih * 0.16, ih * 0.09, 40))
             else:  # leaf vine
                 ang = math.radians(35) if k % 2 else math.radians(-35)
                 lines.append(petal(x - step * 0.3, cy, 0, step * 0.6, ang, ih * 0.16))
@@ -366,29 +370,51 @@ def pro_border(R, tool, web):
 
 
 def pro_corner(R, tool, web):
+    """Quarter-mandala corner bracket: frame, inner fan, petal band and drop band."""
     S = R.choice([300, 350, 400, 450])
     web = max(web, 6.5)
-    arm = S * 0.22
-    # outline: quarter disc with scalloped edge, plus the two straight arms
-    n = R.choice([5, 6, 7])
+    n = R.choice([4, 5, 6])
+    scal = R.random() < 0.6
     pts = [(0, 0)]
-    for k in range(n * 30 + 1):
-        a = (math.pi / 2) * k / (n * 30)
-        rr = S - S * 0.06 * (1 - abs(math.cos(n * a)) ** 0.5)
+    N = 240
+    for k in range(N + 1):
+        a = (math.pi / 2) * k / N
+        rr = S - (S * 0.035 * (1 - abs(math.cos(n * 2 * a))) if scal else 0)
         pts.append((rr * math.cos(a), rr * math.sin(a)))
     shape = Polygon(pts)
-    fr = 18
-    region = shape.buffer(-fr, join_style=2)
+    fr = 16
+    region = shape.buffer(-fr, join_style=1)
+    rin = S - fr
     lines = [region.exterior]
-    r1 = S * 0.22
-    lines.append(ring(0, 0, r1 + web))
+    r1, r2, r3 = rin * 0.2, rin * 0.62, rin * 0.84
+    lines += [ring(0, 0, r1, 240), ring(0, 0, r2, 360), ring(0, 0, r3, 360)]
+    q = math.pi / 2
+    # inner fan: n blades
     for k in range(n):
-        a = (math.pi / 2) * (k + 0.5) / n
-        lines.append(petal(0, 0, r1 + web * 2.5, S * 0.86, a, (S * 0.55) * (math.pi / 2) / n * 0.42))
-        lines.append(petal(0, 0, r1 + web * 2.5, S * 0.6, (math.pi / 2) * k / n, (S * 0.45) * (math.pi / 2) / n * 0.22))
+        a = q * (k + 0.5) / n
+        lines.append(petal(0, 0, r1 + web, r2 - web * 0.5, a, (r1 + r2) / 2 * q / n * 0.42))
+    # small petals between blades
+    for k in range(1, n):
+        a = q * k / n
+        lines.append(petal(0, 0, r1 + web * 3, r2 * 0.78, a, (r1 + r2) / 2 * q / n * 0.16))
+    # middle band: 2n drops or beads
+    m = 2 * n
+    beads = R.random() < 0.5
+    for k in range(m):
+        a = q * (k + 0.5) / m
+        if beads:
+            lines.append(ring((r2 + r3) / 2 * math.cos(a), (r2 + r3) / 2 * math.sin(a), (r3 - r2) * 0.3, 60))
+        else:
+            lines.append(petal(0, 0, r2 + web * 1.2, r3 - web * 0.6, a, (r2 + r3) / 2 * q / m * 0.38))
+    # outer band: 3n small drops
+    m2 = 3 * n
+    for k in range(m2):
+        a = q * (k + 0.5) / m2
+        lines.append(petal(0, 0, r3 + web * 1.1, rin - web * 0.4, a, (r3 + rin) / 2 * q / m2 * 0.35))
     holes = holes_from(region, lines, web, tool)
-    return dict(kind="Pro Corner Bracket", style=f"{n}-petal fan", w=S, h=S, outline=[shape], holes=holes,
-                title=f"Corner Bracket Jaali · {n}-petal fan · {S}×{S} mm")
+    st = f"{n}-blade fan" + (" scalloped" if scal else "")
+    return dict(kind="Pro Corner Bracket", style=st, w=S, h=S, outline=[shape], holes=holes,
+                title=f"Corner Bracket Jaali · {st} · {S}×{S} mm")
 
 
 def pro_medallion_panel(R, tool, web):
@@ -397,8 +423,18 @@ def pro_medallion_panel(R, tool, web):
     W, H = d["w"], d["h"]
     rr = min(W, H) * 0.26
     cx, cy = W / 2, H / 2
-    keep = [h for h in d["holes"] if h.distance(Point(cx, cy)) > rr + 4]
     web = max(web, 7.0)
+    disc = Point(cx, cy).buffer(rr + web, quad_segs=48)
+    keep = []
+    tr = tool / 2
+    for h in d["holes"]:
+        if not h.intersects(disc):
+            keep.append(h)
+            continue
+        cut = h.difference(disc).buffer(-tr, quad_segs=8).buffer(tr, quad_segs=8)
+        for g in getattr(cut, "geoms", [cut]):
+            if g.geom_type == "Polygon" and g.area > tool * tool * 2.5:
+                keep.append(Polygon(g.exterior).simplify(0.06))
     reg_ = Point(cx, cy).buffer(rr, quad_segs=48)
     n = 12
     lines = [ring(cx, cy, rr)]
@@ -469,17 +505,24 @@ def open_slot(part, x0, y0, x1, y1, r, bottom_y):
 
 
 def place(parts, gap=25):
-    """Lay parts out left to right on one sheet; returns moved parts and sheet size."""
-    x = 0
+    """Pack parts in rows (tallest first) so the sheet stays roughly square."""
+    sizes = [(p["shape"].bounds[2] - p["shape"].bounds[0], p["shape"].bounds[3] - p["shape"].bounds[1]) for p in parts]
+    total = sum((w + gap) * (h + gap) for w, h in sizes)
+    target = max(max(w for w, _ in sizes), math.sqrt(total) * 1.3)
+    order = sorted(range(len(parts)), key=lambda k: -sizes[k][1])
     out = []
-    for p in parts:
+    x = y = rowh = 0
+    for k in order:
+        p, (w, h) = parts[k], sizes[k]
+        if x > 0 and x + w > target:
+            x, y, rowh = 0, y + rowh + gap, 0
         b = p["shape"].bounds
-        dx, dy = x - b[0], -b[1]
-        q = dict(shape=affinity.translate(p["shape"], dx, dy),
-                 holes=[affinity.translate(h, dx, dy) for h in p.get("holes", [])])
-        out.append(q)
-        x += (b[2] - b[0]) + gap
-    W = x - gap
+        dx, dy = x - b[0], y - b[1]
+        out.append(dict(shape=affinity.translate(p["shape"], dx, dy),
+                        holes=[affinity.translate(h_, dx, dy) for h_ in p.get("holes", [])]))
+        x += w + gap
+        rowh = max(rowh, h)
+    W = max(q["shape"].bounds[2] for q in out)
     H = max(q["shape"].bounds[3] for q in out)
     return out, round(W), round(H)
 
@@ -631,11 +674,15 @@ PATTERN_FAMS = ["Eight Point Star", "Six Point Star", "Star of Hexagons", "Twelv
 def pro_pattern(R, tool, web, fam=None):
     """A seamless repeat tile: put tiles side by side and the pattern continues with no seam."""
     fam = fam or R.choice(PATTERN_FAMS)
-    web = max(web, 7.0)
-    a = R.choice([80, 100, 120, 150])
+    web = max(web, R.choice([6.5, 7.0, 8.0, 9.0, 10.0]))
+    hank = fam in TILINGS or fam == "Twelve Point Rosette"
+    a = R.choice([40, 45, 50, 55, 60, 65, 70]) if hank else R.choice(range(70, 170, 10))
+    if fam == "Twelve Point Rosette":
+        a = R.choice([75, 80, 90, 100, 110])
+    target = R.choice([240, 300, 360, 420])
     px, py, v1, v2, cell, style = pattern_family(R, fam, a)
-    kx = max(1, round(300 / px))
-    ky = max(1, round(300 / py))
+    kx = max(1, round(target / px))
+    ky = max(1, round(target / py))
     TW, TH = px * kx, py * ky
     tile = box(0, 0, TW, TH)
     big = (-px, -py, TW + px, TH + py)
@@ -655,3 +702,102 @@ def pro_pattern(R, tool, web, fam=None):
         inner += [Polygon(i).simplify(0.06) for i in g.interiors]
     return dict(kind="Seamless Pattern Tile", style=style, w=round(TW, 2), h=round(TH, 2), outline=outs, holes=inner,
                 title=f"Seamless Pattern Tile · {style} · {TW:.1f}×{TH:.1f} mm repeat")
+
+
+# ------------------------------------------------------------------ phone stands (flat-pack)
+def _rot_rect(cx, cy, length, width, ang, r):
+    """Mortise of given length (along ang) and width, dog-bones at the corners."""
+    m = dogbone_rect(-length / 2, -width / 2, length / 2, width / 2, r)
+    return affinity.translate(affinity.rotate(m, ang, origin=(0, 0), use_radians=True), cx, cy)
+
+
+def fp_phone_stand(R, tool, web, style=None):
+    style = style or R.choice(["Simple", "Jaali back", "Mandala back", "Desk organizer"])
+    tool = 3.175  # small parts: 1/8 inch (3 mm) bit
+    t = R.choice([12, 15, 18])
+    c, r = 0.3, tool / 2
+    web = max(web, 6.0)
+    Wp = R.choice([80, 90, 100])            # inner width (phone width side)
+    Lb = R.choice([130, 150, 170])          # back plate length
+    al = math.radians(R.choice([62, 65, 68]))
+    lip = t + 8                             # lip block depth
+    gap = 14                                # room for the phone + case
+    tray = 70 if style == "Desk organizer" else 0
+    ux, uy = math.cos(al), math.sin(al)     # up the backrest, leaning back
+    nx, ny = math.sin(al), -math.cos(al)    # behind the backrest
+    seat = 16
+    T = tray
+    Fx = T + lip + gap
+    Gt = (Fx + ux * Lb, seat + uy * Lb)
+    band = t + 4 + 14
+    Bt = (Gt[0] + nx * band, Gt[1] + ny * band)
+    pts = [(0, 0)]
+    if T:
+        pts += [(0, 40), (T, 40)]
+    else:
+        pts += [(0, seat + 16)]
+    pts += [(T + lip, seat + 16), (T + lip, seat), (Fx, seat), Gt, Bt, (Bt[0] + 6, 0)]
+    side = Polygon(pts).buffer(4, join_style=1).buffer(-4, join_style=1).buffer(-2, join_style=1).buffer(2, join_style=1)
+    holes_side = []
+    tab_w = 28
+    off = 4 + t / 2
+    for f in (0.25, 0.72):
+        px, py = Fx + ux * Lb * f + nx * off, seat + uy * Lb * f + ny * off
+        holes_side.append(_rot_rect(px, py, tab_w + c, t + c, al, r))
+    lx = T + lip / 2
+    holes_side.append(dogbone_rect(lx - (t + c) / 2, seat + 2 - c / 2, lx + (t + c) / 2, seat + 14 + c / 2, r))
+    if T:
+        holes_side.append(dogbone_rect(T / 2 - 20 - c / 2, 6, T / 2 + 20 + c / 2, 6 + t + c, r))
+    # open frame: hollow the wedge, keeping solid wood round every joint
+    keep = unary_union([h.buffer(9) for h in holes_side] + [box(-1, -1, T + lip + gap + 10, seat + 20)])
+    hollow = side.buffer(-12, join_style=2).difference(keep).buffer(-5).buffer(5)
+    for g in getattr(hollow, "geoms", [hollow]):
+        if g.geom_type == "Polygon" and g.area > 500:
+            holes_side.append(Polygon(g.exterior).simplify(0.05))
+    side_part = dict(shape=side, holes=holes_side)
+    # back plate: Wp wide, Lb long, tabs t long into each side
+    plate = box(0, 0, Wp, Lb).buffer(-12, join_style=1).buffer(12, join_style=1).union(box(0, 0, Wp, 20))
+    for f in (0.25, 0.72):
+        y = Lb * f
+        plate = plate.union(box(-t, y - tab_w / 2, 0, y + tab_w / 2)).union(box(Wp, y - tab_w / 2, Wp + t, y + tab_w / 2))
+    ph = [unary_union([Point(Wp / 2, 26).buffer(7, quad_segs=16), box(Wp / 2 - 5, -1, Wp / 2 + 5, 26)])]  # cable slot
+    plate = plate.difference(ph[0])
+    ph = []
+    deco = box(10, 44, Wp - 10, Lb - 10)
+    if style == "Jaali back":
+        name = R.choice(["Eight Point Star", "Six Point Star", "Star of Hexagons"])
+        lo, hi = TILINGS[name][1]
+        size = (Wp - 20) / 2 / TILINGS[name][0](1.0)[0][0]
+        pl = pattern_lines(name, deco.bounds, size, R.uniform(lo, hi), (Wp / 2, (44 + Lb - 10) / 2))
+        lines = [g for g in (l.intersection(deco.buffer(web)) for l in pl) if not g.is_empty] + [deco.exterior]
+        ph += holes_from(deco, lines, 4.0, tool)
+    elif style == "Mandala back":
+        cx, cy, rr = Wp / 2, (44 + Lb - 10) / 2, min(Wp - 20, Lb - 54) / 2
+        n = R.choice([8, 12])
+        lines = [ring(cx, cy, rr), ring(cx, cy, rr * 0.25), G.star(cx, cy, rr * 0.22, rr * 0.11, n // 2, 0)]
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            lines.append(petal(cx, cy, rr * 0.25, rr * 0.95, a, rr * 0.75 * math.pi / n * 0.8))
+        ph += holes_from(Point(cx, cy).buffer(rr, quad_segs=48), lines, 4.0, tool)
+    elif style == "Desk organizer" or style == "Simple":
+        # three slim slots
+        for dx in (-0.25, 0, 0.25):
+            x = Wp / 2 + dx * Wp
+            ph.append(unary_union([box(x - 5, 60, x + 5, Lb - 30), Point(x, 60).buffer(5, quad_segs=16),
+                                   Point(x, Lb - 30).buffer(5, quad_segs=16)]))
+    plate_part = dict(shape=plate, holes=ph)
+    # lip bar: Wp wide, 16 high, tabs into the side mortises, cable notch
+    bar = box(0, 0, Wp, 16).union(box(-t, 2, 0, 14)).union(box(Wp, 2, Wp + t, 14))
+    bar = bar.difference(unary_union([box(Wp / 2 - 6, 6, Wp / 2 + 6, 17), Point(Wp / 2, 6).buffer(6, quad_segs=16)]))
+    parts = [side_part, dict(shape=affinity.scale(side, -1, 1), holes=[affinity.scale(h, -1, 1, origin=side.centroid) for h in []]),
+             plate_part, dict(shape=bar)]
+    # mirrored side (same part cut twice is fine; draw two copies)
+    parts[1] = dict(shape=side, holes=holes_side)
+    if tray:
+        floor = box(0, 0, Wp, T - 12).union(box(-t, (T - 12) / 2 - 20, 0, (T - 12) / 2 + 20)).union(box(Wp, (T - 12) / 2 - 20, Wp + t, (T - 12) / 2 + 20))
+        parts.append(dict(shape=floor))
+    d = as_design(parts, "Flat-pack Mobile Stand", f"{style}, {t} mm sheet, 3 mm bit", f"{Wp} mm wide")
+    return d
+
+
+PHONE_STYLES = ["Simple", "Jaali back", "Mandala back", "Desk organizer"]
