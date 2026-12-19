@@ -53,7 +53,7 @@ def valid(d, cat):
             return False
     if cat in JAALI:
         area = sum(o.area for o in d["outline"])
-        if cat != "mirror" and max(h.area for h in d["holes"]) > 0.2 * area:
+        if not d["holes"] or (cat != "mirror" and max(h.area for h in d["holes"]) > 0.2 * area):
             return False
         if len(d["outline"]) > 1:
             return False
@@ -174,7 +174,7 @@ def main():
                     hashes.add(h); keys.add(key)
                     state["hashes"].append(h); state["keys"].append(key)
                     n += 1; have += 1
-                stall = stall + 1 if have == before else 0
+                stall = stall + 1 if have - before < 3 else 0
                 state["made"][cat] = have
                 state["seed_" + cat] = seed
                 json.dump(state, open(a.state, "w"))
