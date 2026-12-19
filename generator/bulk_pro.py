@@ -7,17 +7,19 @@ sys.path.insert(0, os.path.dirname(__file__))
 import ezdxf
 from PIL import Image
 from shapely.geometry import Polygon
+from shapely.strtree import STRtree
 import generate as G
 import pro
 import pro_extra as X
+import pro_more as M
 
 FUNCS = {
     "pattern": lambda R: pro.pro_pattern(R, 6.0, 7.0),
     "panel": lambda R: pro.pro_panel(R, 6.0, 7.0),
     "medallion": lambda R: pro.pro_medallion_panel(R, 6.0, 7.0),
-    "mandala": lambda R: pro.pro_mandala(R, 6.0, 7.0),
-    "border": lambda R: pro.pro_border(R, 6.0, 7.0),
-    "corner": lambda R: pro.pro_corner(R, 6.0, 7.0),
+    "mandala": lambda R: (pro.pro_mandala if R.random() < 0.15 else M.pro_mandala2)(R, 6.0, 7.0),
+    "border": lambda R: M.pro_border2(R, 6.0, 7.0),
+    "corner": lambda R: (pro.pro_corner if R.random() < 0.15 else M.pro_corner2)(R, 6.0, 7.0),
     "phone": lambda R: pro.fp_phone_stand(R, 6.0, 7.0),
     "furniture": lambda R: R.choice([
         lambda: pro.fp_stool(R, 6.0, 7.0), lambda: pro.fp_stool(R, 6.0, 7.0, table=True), lambda: pro.fp_shelf(R, 6.0, 7.0),
@@ -51,6 +53,15 @@ def valid(d, cat):
             return False
     if cat in JAALI:
         area = sum(o.area for o in d["outline"])
+        if cat != "mirror" and max(h.area for h in d["holes"]) > 0.2 * area:
+            return False
+        if len(d["outline"]) > 1:
+            return False
+        tree = STRtree(d["holes"])
+        for i, h in enumerate(d["holes"]):
+            for j in tree.query(h, predicate="contains_properly"):
+                if j != i:
+                    return False
         ratio = sum(h.area for h in d["holes"]) / area
         if len(d["holes"]) < 8 or not (0.15 < ratio < 0.75):
             return False
@@ -132,6 +143,8 @@ def main():
     ap.add_argument("--start", type=int, required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--state", required=True)
+    ap.add_argument("--max-mb", type=float, default=1e9)
+    ap.add_argument("--stall", type=int, default=15)
     a = ap.parse_args()
     plan = json.load(open(a.plan))
     state = json.load(open(a.state)) if os.path.exists(a.state) else {"items": [], "hashes": [], "keys": [], "made": {}}
@@ -144,7 +157,7 @@ def main():
             have = state["made"].get(cat, 0)
             seed = state.get("seed_" + cat, 0)
             stall = 0
-            while have < want and stall < 15:
+            while have < want and stall < a.stall and state.get("bytes", 0) < a.max_mb * 1e6:
                 before = have
                 batch = [(cat, seed + i) for i in range(min(40, (want - have) * 2))]
                 seed += len(batch)
@@ -156,6 +169,7 @@ def main():
                         continue
                     item = write_files(d, n, a.repo)
                     item["category"] = CAT_NAME[cat]
+                    state["bytes"] = state.get("bytes", 0) + sum(os.path.getsize(os.path.join(a.repo, f)) for f in item["files"].values())
                     state["items"].append(item)
                     hashes.add(h); keys.add(key)
                     state["hashes"].append(h); state["keys"].append(key)
