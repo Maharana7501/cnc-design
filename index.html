@@ -192,11 +192,12 @@ let tt; const toast = m => { let t = document.getElementById('toast'); if (!t) {
 const gs = document.getElementById('gsign');
 gs.onclick = async () => { if (window.cncUser) { location.href = 'designs.html'; return } if (window.cncSignIn && await window.cncSignIn()) location.href = 'designs.html' };
 document.addEventListener('cnc-auth', e => { gs.querySelector('span').textContent = e.detail ? 'My account' : 'Sign in' });
-const PART2 = 'https://maharana7501.github.io/cnc-design-2/';
+const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/'];
+const loadPart = P => fetch(P + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, P + v])) }))).catch(() => []);
 const loadLib = () => Promise.all([
   fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()),
-  fetch(PART2 + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, PART2 + v])) }))).catch(() => [])
-]).then(([a, b]) => a.concat(b));
+  ...PARTS.map(loadPart)
+]).then(ls => [].concat(...ls));
 loadLib().then(m => {
   const want = ['Mandir Arch Jaali', 'Round mandala jaali', 'Partition Jaali', 'Arch Door Jaali', 'Octagon Jaali', 'Jaali panel'], pick = [];
   want.forEach((k, i) => { const l = m.filter(x => x.kind === k); if (l.length) pick.push(l[(i * 37 + new Date().getDate() * 11) % l.length]) });

@@ -234,11 +234,12 @@ fetch('designs/manifest.json', { cache: 'no-store' }).then(r => r.json()).then(m
   const d = m[0] && m[0].date; if (!d) return; const items = m.filter(x => x.date === d); items.forEach(x => byId[x.id] = x);
   $('todayDate').textContent = nice(d); $('today').innerHTML = items.map(card).join(''); renderSide();
 }).catch(() => { $('todayH').hidden = true });
-const PART2 = 'https://maharana7501.github.io/cnc-design-2/';
+const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/'];
+const loadPart = P => fetch(P + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, P + v])) }))).catch(() => []);
 const loadLib = () => Promise.all([
   fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()),
-  fetch(PART2 + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, PART2 + v])) }))).catch(() => [])
-]).then(([a, b]) => a.concat(b));
+  ...PARTS.map(loadPart)
+]).then(ls => [].concat(...ls));
 loadLib().then(m => {
   lib = m; m.forEach(x => byId[x.id] = x);
   const kinds = [...new Set(m.map(x => x.kind))], first = k => m.find(x => x.kind === k);
