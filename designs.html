@@ -234,7 +234,7 @@ fetch('designs/manifest.json', { cache: 'no-store' }).then(r => r.json()).then(m
   const d = m[0] && m[0].date; if (!d) return; const items = m.filter(x => x.date === d); items.forEach(x => byId[x.id] = x);
   $('todayDate').textContent = nice(d); $('today').innerHTML = items.map(card).join(''); renderSide();
 }).catch(() => { $('todayH').hidden = true });
-const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/'];
+const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/', 'https://maharana7501.github.io/cnc-design-4/'];
 const loadPart = P => fetch(P + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, P + v])) }))).catch(() => []);
 const loadLib = () => Promise.all([
   fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()),
