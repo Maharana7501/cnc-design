@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-22-01-corner-bracket-6-spoke-fan",
+  "date": "2026-12-22",
+  "title": "Corner Bracket Jaali · Fan · 300×300 mm",
+  "kind": "Corner bracket",
+  "style": "6-spoke fan",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 48,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-22/01-corner-bracket-6-spoke-fan.dxf",
+   "svg": "designs/2026-12-22/01-corner-bracket-6-spoke-fan.svg",
+   "ai": "designs/2026-12-22/01-corner-bracket-6-spoke-fan.ai",
+   "png": "designs/2026-12-22/01-corner-bracket-6-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-22-02-round-mandala-jaali-8-fold-mandala",
+  "date": "2026-12-22",
+  "title": "Mandala Jaali · 8-fold · Ø600 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 176,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-22/02-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2026-12-22/02-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2026-12-22/02-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2026-12-22/02-round-mandala-jaali-8-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-22-03-border-strip-chain-of-circles",
+  "date": "2026-12-22",
+  "title": "Border Jaali · Chain of circles · 1200×120 mm",
+  "kind": "Border strip",
+  "style": "Chain of circles",
+  "width_mm": 1200,
+  "height_mm": 120,
+  "holes": 52,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-22/03-border-strip-chain-of-circles.dxf",
+   "svg": "designs/2026-12-22/03-border-strip-chain-of-circles.svg",
+   "ai": "designs/2026-12-22/03-border-strip-chain-of-circles.ai",
+   "png": "designs/2026-12-22/03-border-strip-chain-of-circles.png"
+  }
+ },
+ {
+  "id": "2026-12-22-04-partition-jaali-honeycomb",
+  "date": "2026-12-22",
+  "title": "Partition Jaali · Honeycomb · 450×450 mm",
+  "kind": "Partition Jaali",
+  "style": "Honeycomb",
+  "width_mm": 450,
+  "height_mm": 450,
+  "holes": 17,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-22/04-partition-jaali-honeycomb.dxf",
+   "svg": "designs/2026-12-22/04-partition-jaali-honeycomb.svg",
+   "ai": "designs/2026-12-22/04-partition-jaali-honeycomb.ai",
+   "png": "designs/2026-12-22/04-partition-jaali-honeycomb.png"
+  }
+ },
+ {
   "id": "2026-12-21-01-border-strip-chain-of-circles",
   "date": "2026-12-21",
   "title": "Border Jaali · Chain of circles · 900×100 mm",
