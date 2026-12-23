@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-23-01-round-mandala-jaali-10-fold-mandala",
+  "date": "2026-12-23",
+  "title": "Mandala Jaali · 10-fold · Ø400 mm",
+  "kind": "Round mandala jaali",
+  "style": "10-fold mandala",
+  "width_mm": 400,
+  "height_mm": 400,
+  "holes": 180,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-23/01-round-mandala-jaali-10-fold-mandala.dxf",
+   "svg": "designs/2026-12-23/01-round-mandala-jaali-10-fold-mandala.svg",
+   "ai": "designs/2026-12-23/01-round-mandala-jaali-10-fold-mandala.ai",
+   "png": "designs/2026-12-23/01-round-mandala-jaali-10-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-23-02-partition-jaali-moroccan-quatrefoil",
+  "date": "2026-12-23",
+  "title": "Partition Jaali · Moroccan Quatrefoil · 600×1800 mm",
+  "kind": "Partition Jaali",
+  "style": "Moroccan Quatrefoil",
+  "width_mm": 600,
+  "height_mm": 1800,
+  "holes": 134,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-23/02-partition-jaali-moroccan-quatrefoil.dxf",
+   "svg": "designs/2026-12-23/02-partition-jaali-moroccan-quatrefoil.svg",
+   "ai": "designs/2026-12-23/02-partition-jaali-moroccan-quatrefoil.ai",
+   "png": "designs/2026-12-23/02-partition-jaali-moroccan-quatrefoil.png"
+  }
+ },
+ {
+  "id": "2026-12-23-03-corner-bracket-6-spoke-fan",
+  "date": "2026-12-23",
+  "title": "Corner Bracket Jaali · Fan · 250×250 mm",
+  "kind": "Corner bracket",
+  "style": "6-spoke fan",
+  "width_mm": 250,
+  "height_mm": 250,
+  "holes": 44,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-23/03-corner-bracket-6-spoke-fan.dxf",
+   "svg": "designs/2026-12-23/03-corner-bracket-6-spoke-fan.svg",
+   "ai": "designs/2026-12-23/03-corner-bracket-6-spoke-fan.ai",
+   "png": "designs/2026-12-23/03-corner-bracket-6-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-23-04-jaali-panel-ogee-waves",
+  "date": "2026-12-23",
+  "title": "Jaali Panel · Ogee Waves · 450×900 mm",
+  "kind": "Jaali panel",
+  "style": "Ogee Waves",
+  "width_mm": 450,
+  "height_mm": 900,
+  "holes": 100,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-23/04-jaali-panel-ogee-waves.dxf",
+   "svg": "designs/2026-12-23/04-jaali-panel-ogee-waves.svg",
+   "ai": "designs/2026-12-23/04-jaali-panel-ogee-waves.ai",
+   "png": "designs/2026-12-23/04-jaali-panel-ogee-waves.png"
+  }
+ },
+ {
   "id": "2026-12-22-01-corner-bracket-6-spoke-fan",
   "date": "2026-12-22",
   "title": "Corner Bracket Jaali · Fan · 300×300 mm",
