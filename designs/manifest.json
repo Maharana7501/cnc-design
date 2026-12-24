@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-24-01-mandir-arch-jaali-modern-voronoi",
+  "date": "2026-12-24",
+  "title": "Mandir Arch Jaali · Modern Voronoi · 300×900 mm",
+  "kind": "Mandir Arch Jaali",
+  "style": "Modern Voronoi",
+  "width_mm": 300,
+  "height_mm": 900,
+  "holes": 67,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-24/01-mandir-arch-jaali-modern-voronoi.dxf",
+   "svg": "designs/2026-12-24/01-mandir-arch-jaali-modern-voronoi.svg",
+   "ai": "designs/2026-12-24/01-mandir-arch-jaali-modern-voronoi.ai",
+   "png": "designs/2026-12-24/01-mandir-arch-jaali-modern-voronoi.png"
+  }
+ },
+ {
+  "id": "2026-12-24-02-jaali-panel-eight-point-star",
+  "date": "2026-12-24",
+  "title": "Jaali Panel · Eight Point Star · 300×300 mm",
+  "kind": "Jaali panel",
+  "style": "Eight Point Star",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 61,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-24/02-jaali-panel-eight-point-star.dxf",
+   "svg": "designs/2026-12-24/02-jaali-panel-eight-point-star.svg",
+   "ai": "designs/2026-12-24/02-jaali-panel-eight-point-star.ai",
+   "png": "designs/2026-12-24/02-jaali-panel-eight-point-star.png"
+  }
+ },
+ {
+  "id": "2026-12-24-03-border-strip-wave-vine",
+  "date": "2026-12-24",
+  "title": "Border Jaali · Wave vine · 1200×180 mm",
+  "kind": "Border strip",
+  "style": "Wave vine",
+  "width_mm": 1200,
+  "height_mm": 180,
+  "holes": 29,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-24/03-border-strip-wave-vine.dxf",
+   "svg": "designs/2026-12-24/03-border-strip-wave-vine.svg",
+   "ai": "designs/2026-12-24/03-border-strip-wave-vine.ai",
+   "png": "designs/2026-12-24/03-border-strip-wave-vine.png"
+  }
+ },
+ {
+  "id": "2026-12-24-04-round-mandala-jaali-8-fold-mandala",
+  "date": "2026-12-24",
+  "title": "Mandala Jaali · 8-fold · Ø600 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 128,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-24/04-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2026-12-24/04-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2026-12-24/04-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2026-12-24/04-round-mandala-jaali-8-fold-mandala.png"
+  }
+ },
+ {
   "id": "2026-12-23-01-round-mandala-jaali-10-fold-mandala",
   "date": "2026-12-23",
   "title": "Mandala Jaali · 10-fold · Ø400 mm",
