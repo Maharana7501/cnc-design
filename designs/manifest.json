@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-25-01-round-mandala-jaali-16-fold-mandala",
+  "date": "2026-12-25",
+  "title": "Mandala Jaali · 16-fold · Ø600 mm",
+  "kind": "Round mandala jaali",
+  "style": "16-fold mandala",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 384,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-25/01-round-mandala-jaali-16-fold-mandala.dxf",
+   "svg": "designs/2026-12-25/01-round-mandala-jaali-16-fold-mandala.svg",
+   "ai": "designs/2026-12-25/01-round-mandala-jaali-16-fold-mandala.ai",
+   "png": "designs/2026-12-25/01-round-mandala-jaali-16-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-25-02-jaali-panel-interlaced-rings",
+  "date": "2026-12-25",
+  "title": "Jaali Panel · Interlaced Rings · 450×900 mm",
+  "kind": "Jaali panel",
+  "style": "Interlaced Rings",
+  "width_mm": 450,
+  "height_mm": 900,
+  "holes": 127,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-25/02-jaali-panel-interlaced-rings.dxf",
+   "svg": "designs/2026-12-25/02-jaali-panel-interlaced-rings.svg",
+   "ai": "designs/2026-12-25/02-jaali-panel-interlaced-rings.ai",
+   "png": "designs/2026-12-25/02-jaali-panel-interlaced-rings.png"
+  }
+ },
+ {
+  "id": "2026-12-25-03-border-strip-lotus-repeat",
+  "date": "2026-12-25",
+  "title": "Border Jaali · Lotus repeat · 1200×180 mm",
+  "kind": "Border strip",
+  "style": "Lotus repeat",
+  "width_mm": 1200,
+  "height_mm": 180,
+  "holes": 93,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-25/03-border-strip-lotus-repeat.dxf",
+   "svg": "designs/2026-12-25/03-border-strip-lotus-repeat.svg",
+   "ai": "designs/2026-12-25/03-border-strip-lotus-repeat.ai",
+   "png": "designs/2026-12-25/03-border-strip-lotus-repeat.png"
+  }
+ },
+ {
+  "id": "2026-12-25-04-corner-bracket-4-spoke-fan",
+  "date": "2026-12-25",
+  "title": "Corner Bracket Jaali · Fan · 250×250 mm",
+  "kind": "Corner bracket",
+  "style": "4-spoke fan",
+  "width_mm": 250,
+  "height_mm": 250,
+  "holes": 26,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-25/04-corner-bracket-4-spoke-fan.dxf",
+   "svg": "designs/2026-12-25/04-corner-bracket-4-spoke-fan.svg",
+   "ai": "designs/2026-12-25/04-corner-bracket-4-spoke-fan.ai",
+   "png": "designs/2026-12-25/04-corner-bracket-4-spoke-fan.png"
+  }
+ },
+ {
   "id": "2026-12-24-01-mandir-arch-jaali-modern-voronoi",
   "date": "2026-12-24",
   "title": "Mandir Arch Jaali · Modern Voronoi · 300×900 mm",
