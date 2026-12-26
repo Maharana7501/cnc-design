@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-26-01-border-strip-diamond-chain",
+  "date": "2026-12-26",
+  "title": "Border Jaali · Diamond chain · 1200×120 mm",
+  "kind": "Border strip",
+  "style": "Diamond chain",
+  "width_mm": 1200,
+  "height_mm": 120,
+  "holes": 66,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-26/01-border-strip-diamond-chain.dxf",
+   "svg": "designs/2026-12-26/01-border-strip-diamond-chain.svg",
+   "ai": "designs/2026-12-26/01-border-strip-diamond-chain.ai",
+   "png": "designs/2026-12-26/01-border-strip-diamond-chain.png"
+  }
+ },
+ {
+  "id": "2026-12-26-02-arch-door-jaali-triangle-geometric",
+  "date": "2026-12-26",
+  "title": "Arch Door Jaali · Triangle Geometric · 400×1200 mm",
+  "kind": "Arch Door Jaali",
+  "style": "Triangle Geometric",
+  "width_mm": 400,
+  "height_mm": 1200,
+  "holes": 192,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-26/02-arch-door-jaali-triangle-geometric.dxf",
+   "svg": "designs/2026-12-26/02-arch-door-jaali-triangle-geometric.svg",
+   "ai": "designs/2026-12-26/02-arch-door-jaali-triangle-geometric.ai",
+   "png": "designs/2026-12-26/02-arch-door-jaali-triangle-geometric.png"
+  }
+ },
+ {
+  "id": "2026-12-26-03-round-mandala-jaali-8-fold-mandala",
+  "date": "2026-12-26",
+  "title": "Mandala Jaali · 8-fold · Ø450 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 450,
+  "height_mm": 450,
+  "holes": 184,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-26/03-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2026-12-26/03-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2026-12-26/03-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2026-12-26/03-round-mandala-jaali-8-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-26-04-jaali-panel-star-and-cross",
+  "date": "2026-12-26",
+  "title": "Jaali Panel · Star and Cross · 300×600 mm",
+  "kind": "Jaali panel",
+  "style": "Star and Cross",
+  "width_mm": 300,
+  "height_mm": 600,
+  "holes": 189,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-26/04-jaali-panel-star-and-cross.dxf",
+   "svg": "designs/2026-12-26/04-jaali-panel-star-and-cross.svg",
+   "ai": "designs/2026-12-26/04-jaali-panel-star-and-cross.ai",
+   "png": "designs/2026-12-26/04-jaali-panel-star-and-cross.png"
+  }
+ },
+ {
   "id": "2026-12-25-01-round-mandala-jaali-16-fold-mandala",
   "date": "2026-12-25",
   "title": "Mandala Jaali · 16-fold · Ø600 mm",
