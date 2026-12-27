@@ -270,7 +270,8 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
         <div class="blk">
           <button class="bh" aria-expanded="true" data-col="mdl" type="button">Select Model <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="models" id="mdl">
-            <button class="model big" data-m="pro" aria-pressed="true" type="button"><span class="art" style="background:radial-gradient(circle at 80% 30%,#3b82f6 0,transparent 40%),radial-gradient(circle at 15% 90%,#f97316 0,transparent 35%),linear-gradient(135deg,#0f1733,#1e3a8a 60%,#312e81)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Edist Detail Pro</b><span class="nm">DETAIL PRO</span><small>Smoothing</small><span class="seg2" id="smo"><span data-s="0">Off</span><span data-s="1" class="on">• On</span></span></button>
+            <button class="model big" data-m="sculpt" aria-pressed="false" type="button" hidden><span class="art" style="background:radial-gradient(circle at 80% 30%,#3b82f6 0,transparent 40%),radial-gradient(circle at 15% 90%,#f97316 0,transparent 35%),linear-gradient(135deg,#0f1733,#1e3a8a 60%,#312e81)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Edist Sculpt AI <span class="badge o" style="margin-left:6px">NEW</span></b><span class="nm">SCULPT HD</span><small>Real carved shapes: round faces, petals and folds. For PC or laptop.</small><span class="seg2"><span id="skNote" class="on" style="grid-column:1/-1">Checking your graphics card…</span></span></button>
+            <button class="model big" data-m="pro" aria-pressed="true" type="button"><span class="art" style="background:radial-gradient(circle at 80% 30%,#0ea5e9 0,transparent 42%),radial-gradient(circle at 10% 95%,#6366f1 0,transparent 38%),linear-gradient(135deg,#0f1733,#164e63)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Edist Detail Pro</b><span class="nm">DETAIL PRO</span><small>Works on every device</small></button>
             <button class="model" data-m="fast" aria-pressed="false" type="button"><span class="art" style="background:radial-gradient(circle at 75% 70%,#22d3ee 0,transparent 45%),linear-gradient(135deg,#0c4a6e,#0f1733)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Fast</b><span class="nm" style="font-size:20px">FAST</span><small>One pass, quick preview</small></button>
             <button class="model" data-m="soft" aria-pressed="false" type="button"><span class="art" style="background:radial-gradient(circle at 70% 30%,#f5b301 0,transparent 45%),linear-gradient(135deg,#3f2a06,#0f1733)"></span><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>Soft Relief</b><span class="nm" style="font-size:20px">SOFT</span><small>Smooth, rounded shapes</small></button>
           </div>
@@ -290,8 +291,8 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
           <div class="params" id="prm">
             <div><div class="pl">Optimal Size <span class="q" title="Cut away empty borders around the subject so the relief fills the sheet.">?</span></div><div class="opts" data-p="trim"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
             <div><div class="pl">Background Cleanup <span class="q" title="Flatten the background to the lowest level, so only the subject is carved.">?</span></div><div class="opts" data-p="bg"><button aria-pressed="true" data-v="1" type="button">On</button><button aria-pressed="false" data-v="0" type="button">Off</button></div></div>
-            <div><div class="pl">Fine Detail <span class="q" title="Brings back small carved detail the AI misses: engravings, beads, mehendi lines, lettering. Noise is removed first. Turn it off for plain photos with stains or printed patterns.">?</span></div><div class="opts" data-p="boost"><button aria-pressed="false" data-v="0" type="button">Off</button><button aria-pressed="true" data-v="0.3" type="button">Medium</button><button aria-pressed="false" data-v="0.6" type="button">High</button></div></div>
-            <div><div class="pl">Relief Style <span class="q" title="Natural keeps the real depth. Carved squeezes the deep parts and rounds every form, like a hand carving.">?</span></div><div class="opts" data-p="style"><button aria-pressed="true" data-v="0" type="button">Natural</button><button aria-pressed="false" data-v="0.5" type="button">Carved</button></div></div>
+            <div><div class="pl">Fine Detail <span class="q" title="How crisp the small cuts are: hair, beads, engraving, lettering. Turn it off for photos with stains or printed patterns.">?</span></div><div class="opts" data-p="boost"><button aria-pressed="false" data-v="0" type="button">Off</button><button aria-pressed="true" data-v="1" type="button">Medium</button><button aria-pressed="false" data-v="2" type="button">High</button></div></div>
+            <div><div class="pl">Relief Style <span class="q" title="Natural keeps more of the real depth. Carved squeezes the deep parts so every form shows, like a hand carving.">?</span></div><div class="opts" data-p="style"><button aria-pressed="false" data-v="0" type="button">Natural</button><button aria-pressed="true" data-v="1" type="button">Carved</button></div></div>
             <div><div class="pl">Bit Depth <span class="q" title="16-bit gives 65,536 height levels: smooth steps in ArtCAM and Aspire. 8-bit has 256.">?</span></div><div class="opts" data-p="bits"><button aria-pressed="false" data-v="8" type="button">8 bit</button><button aria-pressed="true" data-v="16" type="button">16 bit</button></div></div>
           </div>
         </div>
@@ -307,7 +308,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
           <button class="rb p" id="b3d" disabled type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D Preview</button>
         </div>
         <div class="view" id="view"><div class="empty"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></div>Your depth map will show here.<br><small>White is high, black is low.</small></div></div>
-        <div class="info" id="info">Runs in your browser with the free Depth Anything V2 model (Apache 2.0). Your photo is never uploaded.</div>
+        <div class="info" id="info">Runs on your own computer, free and without limits. Your photo is never uploaded. <a href="../credits.html#ai">AI credits</a></div>
       </section>
     </div>
 
@@ -323,6 +324,10 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
     <div class="bd">
       <div class="sc">
         <div id="tabRelief">
+          <div class="sub" id="carveBox" hidden style="margin:0 0 14px"><div class="two">
+            <div class="f" style="margin:0"><div class="fl">Detail <span class="q" title="Small cuts: hair, beads, engraving.">?</span><span class="num" id="oDet">100%</span></div><input type="range" id="rDet" min="0" max="200" step="5" value="100"></div>
+            <div class="f" style="margin:0"><div class="fl">Shape <span class="q" title="Lower brings out faces and folds, higher keeps more of the real depth.">?</span><span class="num" id="oBody">60%</span></div><input type="range" id="rBody" min="10" max="180" step="5" value="60"></div>
+          </div></div>
           <div class="f"><div class="fl">Width <span class="num"><input type="number" id="sW" value="300" min="10" max="3000"> mm</span></div><input type="range" id="rW" min="20" max="1200" step="1" value="300"></div>
           <div class="two">
             <div class="f"><div class="fl">Base <span class="q" title="Solid backing under the relief.">?</span></div><div class="num"><input type="number" id="sB" value="3" min="0" max="50" step="0.1"> mm</div><input type="range" id="rB" min="0" max="20" step="0.1" value="3"></div>
@@ -379,8 +384,9 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
       <button id="tExp" class="ex" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
     </div>
     <div class="stat" id="stat3">Size –</div>
-    <div class="pop" id="popExp" hidden><h3>Export <button class="ib" data-close="popExp" aria-label="Close" type="button" style="width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
-      <div class="xs"><button id="xStl" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>STL<small>3D mesh</small></button><button id="xObj" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9"/></svg>OBJ<small>3D mesh</small></button><button id="xPng" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>PNG<small id="xBits">16 bit</small></button></div></div>
+    <div class="pop" id="popExp" hidden style="min-width:320px"><h3>Export <button class="ib" data-close="popExp" aria-label="Close" type="button" style="width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+      <div class="xs"><button id="xStl" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>STL<small>3D mesh</small></button><button id="xObj" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9"/></svg>OBJ<small>3D mesh</small></button><button id="xPng" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>PNG<small id="xBits">16 bit</small></button></div>
+      <div class="fl" style="margin:12px 0 0">STL / OBJ detail</div><div class="sg" id="mq" style="grid-template-columns:repeat(3,1fr)"><button aria-pressed="false" data-q="600" type="button">Light</button><button aria-pressed="true" data-q="1000" type="button">Fine</button><button aria-pressed="false" data-q="1600" type="button">Finest</button></div><div class="stat" id="mqNote" style="background:none;box-shadow:none;color:#8f99ad;padding:6px 0 0"></div></div>
     <div class="pop pl2" id="popPre" hidden><h3>Presets <button class="ib" data-close="popPre" aria-label="Close" type="button" style="width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
       <button data-pre="door" type="button">Door / wall panel<small>300 mm wide, 6 mm deep, 18 mm board</small></button>
       <button data-pre="deep" type="button">Deep carving<small>Tall subject, strong highlights</small></button>
@@ -395,24 +401,26 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:linear-gradient(rgb
   <h3 id="gt">How to make a CNC relief</h3>
   <ol>
     <li><b>Upload a photo</b> of a carving, statue, face or flower. A straight, well-lit photo gives the best result. Use Photo Correction first if it was taken at an angle.</li>
-    <li><b>Pick a model.</b> Detail Pro runs the AI at high resolution for the sharpest carving detail, then removes grain. Fast is a quick single pass. Soft Relief gives smooth, rounded shapes.</li>
+    <li><b>Pick a model.</b> Detail Pro works on every device. Fast is a quick look. Soft Relief gives smooth, rounded shapes.<span id="gSk" hidden> Sculpt HD gives the finest carved shapes: it needs a PC or laptop with Chrome or Edge, and downloads its AI once.</span></li>
     <li><b>Choose the quality.</b> HD is the best value. Ultra shows the finest detail but takes longer. Keep Background Cleanup on for a flat, clean base.</li>
     <li><b>Generate</b>, then check it with Compare. White is high, black is low.</li>
-    <li><b>Open 3D Preview</b> to set the width, base and relief depth in millimetres, and the contrast and intensity.</li>
+    <li><b>Open 3D Preview</b> to set the width, base and relief depth in millimetres. Use Detail and Shape to change how the wood is cut.</li>
     <li><b>Export</b> STL or OBJ for Aspire, Fusion or a 3D printer, or a 16-bit PNG for ArtCAM (import as a grayscale relief and set Z to your depth).</li>
   </ol>
   <button class="gen" id="gClose" type="button">Got it</button>
 </div></div>
 
 <script src="common.js?v=202612161000"></script>
-<script src="depthcore.js?v=202612141708"></script>
+<script src="depthcore.js?v=202612272200"></script>
+<script src="sculptcore.js?v=202612272200"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script type="module">
-const D = window.DepthCore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const D = window.DepthCore, S = window.SculptCore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = CNC.toast;
-const st = { model: 'pro', smooth: 1, px: 2048, trim: 1, bg: 1, boost: 0.3, bits: 16, style: 0 };
-let file = null, srcURL = null, pipe = null, res = null; // res: {d, w, h, name, photo(canvas)}
+const AI_BASE = 'https://maharana7501.github.io/cnc-ai/'; // where the AI files live
+const st = { model: 'pro', px: 2048, trim: 1, bg: 1, boost: 1, bits: 16, style: 1 };
+let file = null, srcURL = null, res = null; // res: {d, w, h, name, photo(canvas), live}
 
 // ---------- user card ----------
 document.addEventListener('cnc-auth', e => { const u = e.detail; $('#uname').textContent = u ? (u.displayName || u.email) : 'Guest';
@@ -421,10 +429,8 @@ $('#uout').onclick = () => window.cncSignOut && window.cncSignOut();
 
 // ---------- form controls ----------
 $$('.bh[data-col]').forEach(b => { const t = $('#' + b.dataset.col); t.hidden = b.getAttribute('aria-expanded') !== 'true'; b.onclick = () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); t.hidden = !o } });
-$$('.model').forEach(b => b.onclick = e => {
-  const s = e.target.closest('[data-s]');
-  if (s) { st.smooth = +s.dataset.s; $$('#smo span').forEach(x => { const on = x === s; x.classList.toggle('on', on); x.textContent = (on ? '• ' : '') + (x.dataset.s === '1' ? 'On' : 'Off') }) }
-  st.model = b.dataset.m; $$('.model').forEach(x => x.setAttribute('aria-pressed', x === b)) });
+const pick = m => { st.model = m; $$('.model').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)) };
+$$('.model').forEach(b => b.onclick = () => { if (b.dataset.m === 'sculpt' && cap && !cap.sculpt) return toast('Sculpt HD needs a PC or laptop with Chrome or Edge'); pick(b.dataset.m) });
 $$('.dim').forEach(b => b.onclick = () => { st.px = +b.dataset.px; $$('.dim').forEach(x => x.setAttribute('aria-pressed', x === b)) });
 $$('.opts').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { st[g.dataset.p] = +b.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (g.dataset.p === 'bits') $('#xBits').textContent = st.bits + ' bit' }));
 const guide = () => $('#guide').hidden = false; $('#guideBtn').onclick = guide; $('#sideGuide').onclick = guide; $('#gClose').onclick = () => $('#guide').hidden = true;
@@ -438,19 +444,47 @@ $('#drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preven
 // ---------- busy view ----------
 function busy(msg, p) { let b = $('#view .busy'); if (!b) { b = document.createElement('div'); b.className = 'busy'; b.innerHTML = '<div class="dots">' + '<i></i>'.repeat(9) + '</div><div class="m"></div><div class="pbar"><i></i></div>'; $('#view').replaceChildren(b) } b.querySelector('.m').textContent = msg; b.querySelector('.pbar i').style.width = (p == null ? 0 : p * 100) + '%' }
 
-// ---------- AI model ----------
+// ---------- AI worker (runs on this device, off the main thread) ----------
+let wk = null, cap = null, job = null; const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), MB = n => Math.round(n / 1048576);
+function showCap() { // Sculpt HD appears only when its files are online; phones and weak PCs see why it is off
+  const g = cap && cap.groups, el = $('[data-m=sculpt]'), n = $('#skNote'), first = el.hidden; if (!g) return; if (phone) cap.sculpt = false;
+  el.hidden = $('#gSk').hidden = false; const pro = $('[data-m=pro]'); pro.classList.remove('big'); pro.querySelector('.nm').style.fontSize = '20px'; $('[data-m=fast]').hidden = true; if (st.model === 'fast') pick('pro');
+  if (!cap.sculpt) { n.textContent = phone ? 'Open this page on a PC to use it' : 'This computer cannot run it. Try Chrome or Edge.'; return }
+  const left = g.lite.total - g.lite.have + g.sculpt.total - g.sculpt.have; n.textContent = left ? `Downloads ${MB(left)} MB once, then stays on this computer` : '✓ Ready on this computer'; if (first) pick('sculpt');
+}
+function worker() {
+  if (wk) return wk; wk = new Worker('sculptworker.js?v=202612272200', { type: 'module' });
+  wk.onmessage = e => { const m = e.data;
+    if (m.type === 'ready') { cap = m; showCap() } else if (m.type === 'progress') busy(m.text, m.p);
+    else if (m.type === 'done') { if (m.again) recarved(m); else if (job) { job.ok(m); job = null } }
+    else if (m.type === 'error') { if (job) { job.no(new Error(m.message)); job = null } else toast(m.message) } };
+  wk.onerror = e => { wk = null; if (job) { job.no(new Error('This browser could not start the relief engine. Please update Chrome or Edge.')); job = null } };
+  wk.postMessage({ type: 'init', base: AI_BASE }); return wk;
+}
+const ask = (m, tr) => new Promise((ok, no) => { job = { ok, no }; worker().postMessage(m, tr) });
+worker(); // looks at the graphics card and at what is already downloaded; fetches nothing large
+// small depth model for every device (Detail Pro, Fast, Soft)
+let pipe = null;
 async function model() {
   if (pipe) return pipe;
   const { pipeline, env } = await import(CNC.TRANSFORMERS); env.allowLocalModels = false;
-  const files = {}; const opts = { progress_callback: p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total]; const v = Object.values(files), l = v.reduce((a, b) => a + b[0], 0), t = v.reduce((a, b) => a + b[1], 0); busy(`Downloading the AI model, first time only… ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB`, l / t) } } };
-  try { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...opts, device: navigator.gpu ? 'webgpu' : 'wasm' }) }
-  catch (e) { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', opts) }
+  const files = {}; const o = { progress_callback: p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total]; const v = Object.values(files), l = v.reduce((a, b) => a + b[0], 0), t = v.reduce((a, b) => a + b[1], 0); busy(`Downloading the AI model, first time only… ${(l / 1e6).toFixed(1)} of ${(t / 1e6).toFixed(1)} MB`, l / t) } } };
+  let gpu = null; try { gpu = navigator.gpu && await navigator.gpu.requestAdapter() } catch (e) { } // some browsers offer WebGPU without a usable card
+  try { pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...o, device: gpu ? 'webgpu' : 'wasm' }) }
+  catch (e) { if (!gpu) throw e; pipe = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...o, device: 'wasm' }) }
   return pipe;
 }
-async function infer(canvas, w, h, res = 518) { // depth for a canvas at AI resolution `res`, resized to w x h, normalised 0..1
-  const fe = pipe.processor && pipe.processor.feature_extractor; if (fe) fe.size = { height: res, width: res };
-  let out; try { out = await pipe(canvas.toDataURL('image/png')) } finally { if (fe) fe.size = { height: 518, width: 518 } } const t = out.predicted_depth, d = t.dims, th = d[d.length - 2], tw = d[d.length - 1];
-  return D.normalize(D.resize(t.data, tw, th, w, h));
+async function infer(canvas, size) { // depth for a canvas at AI resolution `size`
+  const fe = pipe.processor && pipe.processor.feature_extractor; if (fe) fe.size = { height: size, width: size };
+  let r; try { r = await pipe(canvas.toDataURL('image/png')) } finally { if (fe) fe.size = { height: 518, width: 518 } } const t = r.predicted_depth, d = t.dims;
+  return { D: D.normalize(Float32Array.from(t.data)), dw: d[d.length - 1], dh: d[d.length - 2] };
+}
+const carveSet = { det: 1, body: 0.6 }; // the two sliders in the 3D panel
+function opts() { // engine settings from the form and the sliders
+  const soft = st.model === 'soft', i = st.boost, k = carveSet.det;
+  if (soft) return { detail: 0.8 * k, tex: 0, body: carveSet.body + 0.3, step: 0, lim: 1.4, wall: 0.18 };
+  if (st.model !== 'sculpt') return { detail: [1, 1.3, 1.6][i] * k, tex: [0.05, 0.3, 0.55][i] * k, body: carveSet.body + 0.2, step: 0, lim: 1.6, wall: 0.18 };
+  return { detail: [0.85, 1, 1.25][i] * k, tex: [0, 0.12, 0.35][i] * k, body: carveSet.body, step: 0.6, lim: 2, wall: 0.16 };
 }
 
 // ---------- image improvement ----------
@@ -468,33 +502,29 @@ $('#gen').onclick = async () => {
   if (!file) return; $('#gen').disabled = true; const t0 = performance.now();
   try {
     busy('Preparing your photo…', 0.02);
-    const img = await CNC.loadImage(file), c0 = improve(CNC.toCanvas(img, st.px));
-    const AI = { 1024: 728, 2048: 1036, 3072: 1414 }[st.px] || 1036, res0 = st.model === 'fast' ? 518 : st.model === 'soft' ? 728 : AI;
-    // small photos are enlarged so the depth map has room for the detail the AI finds
-    let c = c0; if (Math.max(c0.width, c0.height) < Math.min(st.px, res0 * 1.4)) { const k = Math.min(st.px, Math.round(res0 * 1.4)) / Math.max(c0.width, c0.height); c = document.createElement('canvas'); c.width = Math.round(c0.width * k); c.height = Math.round(c0.height * k); const cx = c.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(c0, 0, 0, c.width, c.height) }
-    const W = c.width, H = c.height;
-    await model();
-    busy(st.model === 'fast' ? 'Working out the depth…' : 'Drawing the fine detail… this takes a little longer', 0.3);
-    let d;
-    try { d = await infer(c, W, H, res0) }
-    catch (e) { if (res0 <= 728) throw e; busy('Your device ran short of memory, trying a lighter setting…', 0.5); d = await infer(c, W, H, 728) }
-    busy('Cleaning the surface…', 0.85); await new Promise(r => setTimeout(r, 30));
-    const gr = Math.max(1, Math.round(Math.max(W, H) / 700));
-    if (st.model === 'soft') d = D.normalize(D.blur(d, W, H, Math.max(2, Math.round(Math.max(W, H) / 300))));
-    else if (st.model === 'pro' && st.smooth) d = D.guided(d, W, H, 2 * gr, 0.00015);
-    busy('Finishing…', 0.96);
-    if (st.bg) d = D.cleanBackground(d, W, H);
-    if (st.style) d = D.basRelief(d, W, H, st.style, st.bg ? D.subjectMask(d, W, H) : null);
-    if (st.boost) d = D.addBand(d, D.detailBand(CNC.gray(c), W, H), W, H, st.boost, !!st.bg);
-    let w = W, h = H, photo = c;
-    if (st.trim) { const b = D.trimBox(d, W, H, st.bg ? 0.02 : 0.03); if (b.w * b.h < W * H * 0.97) { d = D.crop(d, W, b); w = b.w; h = b.h; photo = sub(c, b) } }
-    res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo };
+    const img = await CNC.loadImage(file), c = improve(CNC.toCanvas(img, st.px)), bmp = await createImageBitmap(c), mode = st.model === 'sculpt' ? 'sculpt' : 'light', side = { 1024: 640, 2048: 896, 3072: 1152 }[st.px];
+    carveSet.det = 1; carveSet.body = st.style ? 0.6 : 1.1; syncCarve(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist() } catch (e) { }
+    let dep = {};
+    if (mode === 'light') {
+      await model(); busy(st.model === 'fast' ? 'Working out the depth…' : 'Drawing the fine detail… this takes a little longer', 0.3);
+      const q = st.model === 'fast' ? 518 : st.model === 'soft' ? 728 : { 1024: 728, 2048: 1036, 3072: 1414 }[st.px]; try { dep = await infer(c, q) } catch (e) { if (q <= 728) throw e; busy('Your device ran short of memory, trying a lighter setting…', 0.5); dep = await infer(c, 728) }
+    }
+    const m = await ask({ type: 'run', img: bmp, mode, side, cut: !!st.bg, out: st.px, opt: opts(), ...dep }, dep.D ? [bmp, dep.D.buffer] : [bmp]);
+    let { z: d, w, h } = m, box = null, photo = document.createElement('canvas'); photo.width = w; photo.height = h; photo.getContext('2d').drawImage(c, 0, 0, w, h);
+    if (st.trim) { const b = D.trimBox(d, w, h, st.bg ? 0.02 : 0.03); if (b.w * b.h < w * h * 0.97) { box = b; d = D.crop(d, w, b); w = b.w; h = b.h; photo = sub(photo, b) } }
+    res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo, live: true, box };
     show(); $$('.rb').forEach(b => b.disabled = false);
-    $('#info').textContent = `${w} × ${h} px · ${st.model === 'pro' ? 'Detail Pro' : st.model === 'fast' ? 'Fast' : 'Soft Relief'} · AI at ${res0} px · made in ${((performance.now() - t0) / 1000).toFixed(1)} s on your device`;
+    $('#info').textContent = `${w} × ${h} px · ${{ sculpt: 'Sculpt HD', pro: 'Detail Pro', fast: 'Fast', soft: 'Soft Relief' }[st.model]} · made in ${((performance.now() - t0) / 1000).toFixed(0)} s on your device`;
+    if (cap && cap.groups) { for (const g of mode === 'sculpt' ? ['lite', 'sculpt'] : st.bg ? ['lite'] : []) cap.groups[g].have = cap.groups[g].total; showCap() }
     addHistory();
-  } catch (e) { console.error(e); $('#view').innerHTML = ''; const p = document.createElement('div'); p.className = 'empty'; p.textContent = 'Something went wrong: ' + e.message + '. Try Basic size or the Fast model. Chrome works best.'; $('#view').append(p) }
+  } catch (e) { console.error(e); $('#view').innerHTML = ''; const p = document.createElement('div'); p.className = 'empty'; p.textContent = 'Something went wrong: ' + e.message + (st.model === 'sculpt' ? ' You can also try Basic size, or Detail Pro.' : ' Try Basic size or the Fast model. Chrome works best.'); $('#view').append(p) }
   $('#gen').disabled = false;
 };
+// the sliders cut the same surface again; the AI does not run twice
+let rcT = null;
+function syncCarve() { $('#rDet').value = Math.round(carveSet.det * 100); $('#rBody').value = Math.round(carveSet.body * 100); $('#oDet').textContent = $('#rDet').value + '%'; $('#oBody').textContent = $('#rBody').value + '%' }
+for (const [id, k, o] of [['#rDet', 'det', '#oDet'], ['#rBody', 'body', '#oBody']]) $(id).oninput = e => { carveSet[k] = e.target.value / 100; $(o).textContent = e.target.value + '%'; clearTimeout(rcT); rcT = setTimeout(() => res && res.live && worker().postMessage({ type: 'carve', out: st.px, opt: opts() }), 220) };
+function recarved(m) { if (!res || !res.live) return; res.d = res.box ? D.crop(m.z, m.w, res.box) : m.z; show(); build() }
 
 function depthCanvas(d, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), im = x.createImageData(w, h); for (let i = 0; i < d.length; i++) { const v = d[i] * 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255 } x.putImageData(im, 0, 0); return c }
 let cmp = false;
@@ -540,7 +570,7 @@ async function drawHistory() {
     const im = new Image(); im.src = o.thumb; im.alt = o.name; b.append(im);
     const ok = document.createElement('span'); ok.className = 'ok'; ok.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; b.append(ok);
     const act = document.createElement('div'); act.className = 'act'; act.innerHTML = `<span data-a="3d" title="3D preview">${IC.open}</span><span data-a="dl" title="Download PNG">${IC.dl}</span><span data-a="del" title="Delete">${IC.del}</span>`; b.append(act);
-    const load = () => { const d = new Float32Array(o.data.length); for (let i = 0; i < d.length; i++) d[i] = o.data[i] / 65535; res = { d, w: o.w, h: o.h, name: o.name, photo: depthCanvas(d, o.w, o.h) }; cmp = false; $('#bCmp').classList.remove('p'); show(); $$('.rb').forEach(x => x.disabled = false); $('#info').textContent = `${o.w} × ${o.h} px · from history` };
+    const load = () => { const d = new Float32Array(o.data.length); for (let i = 0; i < d.length; i++) d[i] = o.data[i] / 65535; res = { d, w: o.w, h: o.h, name: o.name, photo: depthCanvas(d, o.w, o.h), live: false }; cmp = false; $('#bCmp').classList.remove('p'); show(); $$('.rb').forEach(x => x.disabled = false); $('#info').textContent = `${o.w} × ${o.h} px · from history` };
     b.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'del') { await hDel(o.id); drawHistory(); return } load(); if (a === 'dl') savePng(res.d, res.w, res.h, res.name + '_depth'); else if (a === '3d') open3d(); else window.scrollTo({ top: 0, behavior: 'smooth' }) };
     b.onkeydown = e => { if (e.key === 'Enter') b.click() };
     return b }));
@@ -559,9 +589,9 @@ $$('#bm button').forEach(b => b.onclick = () => { rs.mode = b.dataset.b; syncInp
 $$('.rail button').forEach(b => b.onclick = () => { $$('.rail button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#tabRelief').hidden = b.dataset.t !== 'tabRelief'; $('#tabFrame').hidden = b.dataset.t !== 'tabFrame' });
 
 // relief heights (0..1 of relief depth) at a given grid size, with all settings applied
-function heights(w, h, src = res) {
-  let d = src.d, sw = src.w, sh = src.h;
-  if (w !== sw || h !== sh) d = D.resize(d, sw, sh, w, h);
+function heights(w, h, src, fine) { // fine: slower resampling without jagged edges, for files
+  src = src || res; let d = src.d, sw = src.w, sh = src.h;
+  if (w !== sw || h !== sh) d = (fine ? S : D).resize(d, sw, sh, w, h);
   if (rs.smooth) d = D.blur(d, w, h, Math.max(1, Math.round(rs.smooth * Math.max(w, h) / 600)));
   d = D.shape(d, { invert: rs.invert, contrast: rs.contrast, highlights: rs.highlights, shadows: rs.shadows, intensity: rs.intensity, cut: rs.mode === 'cut' ? rs.cut : 0 });
   if (rs.frame > 0) { const fx = Math.round(rs.frame / rs.W * w); if (fx > 0) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < fx || y < fx || x >= w - fx || y >= h - fx) d[y * w + x] = rs.frameH }
@@ -571,26 +601,44 @@ function mmSize() { const W = rs.W, H = W * res.h / res.w; return [W, H] }
 
 function matcap(kind) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-  const C = { silver: ['#ffffff', '#b9c0cc', '#59606e', '#1a1d24'], white: ['#ffffff', '#f2f4f7', '#c3c9d3', '#7d8594'], wood: ['#ffe9c7', '#d9a46a', '#9a6131', '#3b230d'], copper: ['#ffe2cc', '#e08a52', '#8f4318', '#2e1205'], steel: ['#f4f8ff', '#a6b3c6', '#4f5b6e', '#141a24'], gold: ['#fff7d6', '#f2c94c', '#b07d00', '#3d2a00'], clay: ['#ffffff', '#e4e7ec', '#aab1bd', '#6b7280'] }[kind];
+  const C = { silver: ['#ffffff', '#a7afbd', '#4a5160', '#14171e'], white: ['#ffffff', '#e6eaf0', '#aeb6c3', '#666e7e'], wood: ['#ffe9c7', '#d9a46a', '#9a6131', '#3b230d'], copper: ['#ffe2cc', '#e08a52', '#8f4318', '#2e1205'], steel: ['#f4f8ff', '#93a2b8', '#414d60', '#10151e'], gold: ['#fff7d6', '#f2c94c', '#b07d00', '#3d2a00'], clay: ['#ffffff', '#d3d8e0', '#949dab', '#555d6c'] }[kind];
   const g = x.createRadialGradient(95, 80, 6, 128, 128, 135); g.addColorStop(0, C[0]); g.addColorStop(0.35, C[1]); g.addColorStop(0.75, C[2]); g.addColorStop(1, C[3]);
   x.fillStyle = g; x.fillRect(0, 0, 256, 256);
   if (kind !== 'clay' && kind !== 'white') { const s = x.createRadialGradient(90, 72, 0, 90, 72, 40); s.addColorStop(0, 'rgba(255,255,255,.85)'); s.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = s; x.fillRect(0, 0, 256, 256) }
-  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+  return new THREE.CanvasTexture(c);
 }
-function material() {
-  if (rs.disp === 'normal') return new THREE.MeshNormalMaterial();
-  if (rs.disp === 'heat') return new THREE.MeshMatcapMaterial({ matcap: matcap('white'), vertexColors: true });
-  return new THREE.MeshMatcapMaterial({ matcap: matcap(rs.disp === 'clay' ? 'clay' : rs.mat) });
+// The height map goes to the graphics card as it is, and the shader works out the slope at every point,
+// so the preview shows the same detail as the exported file.
+const HFN = `float H(vec2 uv){vec2 p=vec2(uv.x,1.0-uv.y)*(tsz-1.0);ivec2 m=ivec2(tsz)-1;ivec2 i=clamp(ivec2(floor(p)),ivec2(0),m),j=min(i+1,m);vec2 f=clamp(p-vec2(i),0.0,1.0);
+return mix(mix(texelFetch(hMap,i,0).r,texelFetch(hMap,ivec2(j.x,i.y),0).r,f.x),mix(texelFetch(hMap,ivec2(i.x,j.y),0).r,texelFetch(hMap,j,0).r,f.x),f.y);}`;
+const VS = `uniform highp sampler2D hMap;uniform vec2 tsz;uniform float zs,zb;attribute float top;attribute vec3 sn;varying vec2 vUv;varying vec3 vS,vV;${HFN}
+void main(){vUv=uv;vS=sn;vec3 p=position;p.z=top*(zb+zs*H(uv));vec4 mv=modelViewMatrix*vec4(p,1.0);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS = `uniform highp sampler2D hMap;uniform highp sampler2D aMap;uniform sampler2D mc;uniform vec2 tsz,cell;uniform float zs;uniform int mode;uniform mat3 normalMatrix;varying vec2 vUv;varying vec3 vS,vV;${HFN}
+void main(){float v=H(vUv);vec3 n;bool side=dot(vS,vS)>0.5;if(side)n=vS;else{vec2 e=1.0/(tsz-1.0);n=normalize(vec3((H(vUv-vec2(e.x,0.0))-H(vUv+vec2(e.x,0.0)))*zs/(2.0*cell.x),(H(vUv-vec2(0.0,e.y))-H(vUv+vec2(0.0,e.y)))*zs/(2.0*cell.y),1.0));}
+vec3 N=normalize(normalMatrix*n);if(mode==2){gl_FragColor=vec4(N*0.5+0.5,1.0);return;}
+vec3 V=normalize(vV),X=normalize(vec3(V.z,0.0,-V.x)),Y=cross(V,X);vec3 c=texture2D(mc,vec2(dot(X,N),dot(Y,N))*0.495+0.5).rgb;
+if(!side){float a=texture2D(aMap,vec2(vUv.x,1.0-vUv.y)).r;c*=clamp(1.0+(v-a)*2.6,0.5,1.12);if(mode==1)c*=1.25*vec3(clamp(1.6*v-0.1,0.0,1.0),clamp(1.0-abs(v-0.55)*2.0,0.05,1.0),clamp(1.0-1.8*v,0.0,1.0));}
+gl_FragColor=vec4(c,1.0);}`;
+function tex(d, w, h, lin) { const t = lin ? new THREE.DataTexture(Uint8Array.from(d, v => v * 255), w, h, THREE.LuminanceFormat) : new THREE.DataTexture(d, w, h, THREE.RedFormat, THREE.FloatType); t.minFilter = t.magFilter = lin ? THREE.LinearFilter : THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true; return t }
+function slab(W, H, sx, sy) { // top grid plus four side walls down to the table
+  const P = [], U = [], T = [], N = [], I = []; const v = (x, y, t, n) => { P.push((x - 0.5) * W, (0.5 - y) * H, 0); U.push(x, 1 - y); T.push(t); N.push(...n); return T.length - 1 };
+  for (let r = 0; r <= sy; r++) for (let i = 0; i <= sx; i++) v(i / sx, r / sy, 1, [0, 0, 0]);
+  for (let r = 0; r < sy; r++) for (let i = 0; i < sx; i++) { const a = r * (sx + 1) + i, b = a + 1, c = a + sx + 1; I.push(a, c, b, b, c, c + 1) }
+  const wall = (n, q, at) => { for (let k = 0; k <= n; k++) { const [x, y] = at(k / n), a = v(x, y, 1, q), b = v(x, y, 0, q); if (k) I.push(a - 2, b - 2, a, a, b - 2, b) } };
+  wall(sx, [0, -1, 0], t => [t, 1]); wall(sy, [1, 0, 0], t => [1, 1 - t]); wall(sx, [0, 1, 0], t => [1 - t, 0]); wall(sy, [-1, 0, 0], t => [0, t]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('top', new THREE.Float32BufferAttribute(T, 1)); g.setAttribute('sn', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(new THREE.Uint32BufferAttribute(I, 1)); return g;
 }
 function init3d() {
   if (R) return R;
   if (!window.THREE) { toast('3D viewer could not load. Check your internet and refresh.'); return null }
   const canvas = $('#gl'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); if (!renderer.capabilities.isWebGL2) { toast('3D preview needs a newer browser. Please update Chrome or Edge.'); renderer.dispose(); return null }
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 1, 20000), ctl = new THREE.OrbitControls(cam, canvas);
   ctl.enableDamping = true; ctl.dampingFactor = 0.12;
   const group = new THREE.Group(); scene.add(group);
-  R = { renderer, scene, cam, ctl, group, mesh: null, base: null, need: true };
+  const mat = new THREE.ShaderMaterial({ uniforms: { hMap: { value: null }, aMap: { value: null }, mc: { value: null }, tsz: { value: new THREE.Vector2() }, cell: { value: new THREE.Vector2() }, zs: { value: 1 }, zb: { value: 0 }, mode: { value: 0 } }, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); mesh.frustumCulled = false; group.add(mesh); group.rotation.set(-Math.PI / 2, 0, 0);
+  R = { renderer, scene, cam, ctl, group, mesh, mat, need: true };
   const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
     // keep the model in the free space beside (desktop) or above (phone) the settings panel
     const p = document.querySelector('.rs').getBoundingClientRect(), bt = document.querySelector('.bars').getBoundingClientRect().top, side = w > 860;
@@ -604,23 +652,18 @@ function init3d() {
 }
 let rbT = null;
 function rebuild() { clearTimeout(rbT); rbT = setTimeout(build, 60) }
+const caps = {}; // matcap textures, made once
 function build() {
   if (!R || !res) return;
-  const n = Math.min(420, Math.max(res.w, res.h)), gw = Math.max(2, Math.round(res.w / Math.max(res.w, res.h) * n)), gh = Math.max(2, Math.round(res.h / Math.max(res.w, res.h) * n));
-  const hv = heights(gw, gh), [Wm, Hm] = mmSize(), B = rs.flat ? rs.B : rs.B;
-  const geo = new THREE.PlaneGeometry(Wm, Hm, gw - 1, gh - 1), pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) pos.setZ(i, B + hv[i] * rs.D);
-  if (rs.disp === 'heat') { const col = new Float32Array(pos.count * 3); for (let i = 0; i < pos.count; i++) { const v = hv[i]; const r = Math.min(1, Math.max(0, 1.6 * v - 0.2)), g = Math.max(0, 1 - Math.abs(v - 0.55) * 2.2), b = Math.max(0, 1 - 1.8 * v); col[i * 3] = r; col[i * 3 + 1] = g; col[i * 3 + 2] = b } geo.setAttribute('color', new THREE.BufferAttribute(col, 3)) }
-  geo.computeVertexNormals();
-  const mat = material();
-  if (R.mesh) { R.group.remove(R.mesh); R.mesh.geometry.dispose(); R.mesh.material.dispose() }
-  if (R.base) { R.group.remove(R.base); R.base.geometry.dispose(); R.base.material.dispose(); R.base = null }
-  R.mesh = new THREE.Mesh(geo, mat); R.group.add(R.mesh);
-  if (B > 0.01) { const bg = new THREE.BoxGeometry(Wm, Hm, B); bg.translate(0, 0, B / 2); R.base = new THREE.Mesh(bg, rs.disp === 'normal' ? new THREE.MeshNormalMaterial() : new THREE.MeshMatcapMaterial({ matcap: matcap(rs.disp === 'clay' || rs.disp === 'heat' ? 'clay' : rs.mat) })); R.group.add(R.base) }
-  R.group.rotation.set(-Math.PI / 2 + (rs.light ? 0 : 0), 0, 0);
-  const faces = (gw - 1) * (gh - 1) * 2;
-  $('#stat3').textContent = `Size ${Wm.toFixed(0)} × ${Hm.toFixed(0)} × ${(B + rs.D).toFixed(1)} mm  ·  base ${B} mm + relief ${rs.D} mm  ·  ${(faces / 1000).toFixed(0)}k faces preview`;
-  R.need = true; if (!$('#popProf').hidden) drawProfile();
+  const L = Math.max(res.w, res.h), n = Math.min(phone ? 1100 : 1700, L), w = Math.max(2, Math.round(res.w / L * n)), h = Math.max(2, Math.round(res.h / L * n)), hv = heights(w, h), [Wm, Hm] = mmSize(), B = rs.B, u = R.mat.uniforms;
+  const q = Math.min(1, 360 / n), aw = Math.max(2, Math.round(w * q)), ah = Math.max(2, Math.round(h * q)), ao = S.gauss(D.resize(hv, w, h, aw, ah), aw, ah, Math.max(aw, ah) / 70);
+  for (const k of ['hMap', 'aMap']) if (u[k].value) u[k].value.dispose(); u.hMap.value = tex(hv, w, h); u.aMap.value = tex(ao, aw, ah, true);
+  const kind = rs.disp === 'clay' ? 'clay' : rs.disp === 'heat' ? 'white' : rs.mat; u.mc.value = caps[kind] || (caps[kind] = matcap(kind)); u.mode.value = { heat: 1, normal: 2 }[rs.disp] || 0;
+  u.tsz.value.set(w, h); u.cell.value.set(Wm / (w - 1), Hm / (h - 1)); u.zs.value = rs.D; u.zb.value = B;
+  const m = Math.min(phone ? 380 : 760, n) / n, sx = Math.max(2, Math.round(w * m)), sy = Math.max(2, Math.round(h * m)), key = [Wm, Hm, sx, sy].join(); if (R.key !== key) { R.mesh.geometry.dispose(); R.mesh.geometry = slab(Wm, Hm, sx, sy); R.key = key }
+  $('#carveBox').hidden = !res.live;
+  $('#stat3').textContent = `Size ${Wm.toFixed(0)} × ${Hm.toFixed(0)} × ${(B + rs.D).toFixed(1)} mm  ·  base ${B} mm + relief ${rs.D} mm  ·  ${(Wm / (res.w - 1)).toFixed(2)} mm per point`;
+  R.need = true; meshNote(); if (!$('#popProf').hidden) drawProfile();
 }
 function frameView(top) {
   const [Wm, Hm] = mmSize(), f = Math.tan(THREE.MathUtils.degToRad(R.cam.fov / 2)), [fw, fh] = R.free || [innerWidth, innerHeight];
@@ -652,11 +695,15 @@ $('#profY').oninput = drawProfile;
 const PRE = { door: { W: 300, B: 12, D: 6, contrast: 1.1, highlights: 10, shadows: 0, intensity: 15, smooth: 1, mode: 'solid' }, deep: { D: 18, contrast: 1.3, highlights: 30, shadows: -10, intensity: 45, smooth: 0, mode: 'solid' }, shallow: { D: 3, B: 6, contrast: 0.9, highlights: 0, shadows: 10, intensity: 0, smooth: 2, mode: 'solid' }, medal: { W: 80, B: 2, D: 2.5, contrast: 1.2, highlights: 15, shadows: 0, intensity: 10, smooth: 1, mode: 'cut', cut: 0.2 } };
 $$('[data-pre]').forEach(b => b.onclick = () => { Object.assign(rs, PRE[b.dataset.pre]); syncInputs(); build(); frameView(false); toast('Preset applied: ' + b.firstChild.textContent.trim()) });
 
-// exports at full quality
-function fullGrid() { const n = Math.min(1400, Math.max(res.w, res.h)), s = n / Math.max(res.w, res.h), w = Math.max(2, Math.round(res.w * s)), h = Math.max(2, Math.round(res.h * s)); return [heights(w, h), w, h] }
+// exports: STL and OBJ at the chosen mesh detail, PNG at full size
+let mq = 1000;
+function fullGrid(n) { n = Math.min(n, Math.max(res.w, res.h)); const s = n / Math.max(res.w, res.h), w = Math.max(2, Math.round(res.w * s)), h = Math.max(2, Math.round(res.h * s)); return [heights(w, h, null, true), w, h] }
+function meshNote() { if (!res) return; const s = Math.min(1, mq / Math.max(res.w, res.h)), f = 2 * res.w * s * res.h * s; $('#mqNote').textContent = `${(f / 1e6).toFixed(1)} million triangles · STL about ${Math.max(1, Math.round(f * 50 / 1048576))} MB` }
+$$('#mq button').forEach(b => b.onclick = () => { mq = +b.dataset.q; $$('#mq button').forEach(x => x.setAttribute('aria-pressed', x === b)); meshNote() });
 const fname = () => { const [Wm, Hm] = mmSize(); return `${res.name}_relief_${Math.round(Wm)}x${Math.round(Hm)}x${+(rs.B + rs.D).toFixed(1)}mm` };
-$('#xStl').onclick = () => { if (!res) return; toast('Building STL…'); setTimeout(() => { const [hv, w, h] = fullGrid(), [Wm, Hm] = mmSize(); CNC.save(fname() + '.stl', CNC.stl(hv, w, h, Wm, Hm, rs.D, rs.B, 900)) }, 30) };
-$('#xObj').onclick = () => { if (!res) return; toast('Building OBJ…'); setTimeout(() => { const [hv, w, h] = fullGrid(), [Wm, Hm] = mmSize(); CNC.save(fname() + '.obj', new Blob([D.obj(hv, w, h, Wm, Hm, rs.D, rs.B, 700)], { type: 'text/plain' })) }, 30) };
+const heavy = (t, f) => { if (!res) return; toast(t); setTimeout(() => { try { f() } catch (e) { toast('Too large for this device. Choose a lighter detail.') } }, 40) };
+$('#xStl').onclick = () => heavy('Building STL…', () => { const [hv, w, h] = fullGrid(mq), [Wm, Hm] = mmSize(); CNC.save(fname() + '.stl', CNC.stl(hv, w, h, Wm, Hm, rs.D, rs.B, Math.max(w, h))) });
+$('#xObj').onclick = () => heavy('Building OBJ…', () => { const [hv, w, h] = fullGrid(Math.min(mq, 1000)), [Wm, Hm] = mmSize(); CNC.save(fname() + '.obj', new Blob([D.obj(hv, w, h, Wm, Hm, rs.D, rs.B, Math.max(w, h))], { type: 'text/plain' })) });
 $('#xPng').onclick = () => { if (!res) return; const hv = heights(res.w, res.h); savePng(hv, res.w, res.h, res.name + '_relief') };
 
 // handoff from other tools (e.g. a depth map opened from the gallery later)
