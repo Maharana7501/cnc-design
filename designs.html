@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-V7JHMWN59X"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V7JHMWN59X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-V7JHMWN59X');
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -124,6 +125,10 @@ footer{color:var(--mute);font-size:12.5px;margin:26px 0 6px}
 .right{grid-column:1}
 .hero{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}
 }
+.catinfo{margin:34px 0 10px;background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,51,.05);line-height:1.6;font-size:14.5px}
+.catinfo h2{margin-top:0}.catinfo h3{font-size:16px;margin:18px 0 6px}.catinfo p,.catinfo li{color:#3a4257}.catinfo ul{padding-left:20px}
+.catinfo .ci{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 22px}.catinfo .ci h3{margin-top:12px}.catinfo .lic{font-size:13px;margin-top:16px}
+.catintro{background:#eef3ff;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14px;line-height:1.55;color:#3a4257}
 </style>
 <script type="module" src="auth.js?v=202612141708"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
@@ -169,9 +174,36 @@ footer{color:var(--mute);font-size:12.5px;margin:26px 0 6px}
     <div class="grid" id="today"></div>
 
     <h2 id="library">Recommended designs</h2>
+    <p class="catintro" id="catIntro" hidden></p>
     <div class="grid" id="lib"><p class="empty">Loading designs…</p></div>
     <div class="pager"><button id="prev">Previous</button><span class="count" id="page"></span><button id="next">Next</button></div>
-    <footer>CNC Edist · Layers: OUTLINE = profile cut, JAALI_CUT = inside cut-outs · AI files are PDF-based and open in Illustrator and CorelDRAW · Free for personal and commercial use.<br><a href="guides/">Guides</a> · <a href="about.html">About</a> · <a href="credits.html">Credits</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></footer>
+
+    <section class="catinfo" id="catinfo">
+      <h2>About these CNC designs</h2>
+      <p>Every design on CNC Edist is a 2D vector file made for CNC wood routers, and most of them also work on laser cutters. Each download has the same design in three formats: <b>DXF</b> for ArtCAM, Aspire, VCarve, Fusion and most CAM software, <b>SVG</b> for LightBurn, Inkscape and laser software, and <b>AI</b> for Illustrator and CorelDRAW. All sizes are in millimetres. You can scale a design, but if you make it smaller, check that the holes are still wider than your bit.</p>
+      <h3>Before you cut</h3>
+      <ul>
+        <li>Open the file and check its size, then set the material thickness and zero in your CAM software.</li>
+        <li>Cut the inside shapes first and the outer profile last, and use tabs on the outline so the piece does not move.</li>
+        <li>Start with the feed rate and RPM for your bit and material. Our <a href="guides/feed-rate-and-rpm.html">feed rate and RPM guide</a> explains how.</li>
+        <li>Run the simulation and test on scrap if the design is new to you. See <a href="guides/cut-a-jaali-from-dxf.html">how to cut a jaali from a DXF</a>.</li>
+      </ul>
+      <h3>Design categories</h3>
+      <div class="ci">
+<article data-keys="sofa|bed |bed frame|headboard|footboard"><h3>Sofa and bed parts</h3><p>Sofa side panels, sofa back jaali, legs and frame kits, and bed headboards, footboards and rails. These are the parts a furniture shop cuts most often on a CNC router. Each file is drawn to a real size in millimetres, so check it against your own cushion, mattress and board size before cutting. Use 18 mm plywood or MDF for most parts, and cut the outline last so the panel does not move.</p></article>
+<article data-keys="flat-pack|trestle|planter|crate|finger joint|bench"><h3>Flat-pack furniture</h3><p>Stools, side tables, coffee tables, chairs, shelves, plant stands, mobile stands and boxes that slot together without screws. The slots have dog-bone corners, so a round bit can still make a tight joint. The design name or file shows the board thickness it is made for, usually 12, 15 or 18 mm. Measure your real sheet first: plywood is often 0.5 mm thinner or thicker than its label, and a slot that is too tight will crack the part.</p></article>
+<article data-keys="parametric"><h3>Parametric designs</h3><p>Waffle and slice shapes, wave shelves, voronoi panels, wall panels, slot lamps and stacked vases, bowls and holders. These are built from many flat layers or ribs that are cut one by one and then glued or slotted together. Number each part as it comes off the machine, because many of them look alike. Thin 6 mm or 9 mm plywood and MDF work well for the stacked pieces.</p></article>
+<article data-keys="mirror"><h3>Mirror frames</h3><p>Decorative mirror frames with a jaali or floral border around an open centre. Cut the inside opening first, then the pattern, and the outline last. If you want the mirror to sit inside, add a pocket of about 5 mm on the back in your CAM software before you cut the outline.</p></article>
+<article data-keys="mandala|lotus"><h3>Mandala and lotus jaali</h3><p>Round and square mandala jaali with 8, 12 or 16 fold symmetry, and lotus designs. They are popular for ceiling panels, wall art, puja room doors and lamp shades. Because every cut-out repeats around the centre, small errors show clearly, so set the work zero carefully. For a clean result in MDF, use a sharp 6 mm or smaller bit and a down-cut bit if you can.</p></article>
+<article data-keys="mandir|arch|mashrabiya|peacock|tree of life"><h3>Arch, mandir and decorative jaali</h3><p>Mandir arch jaali, arch door jaali, mashrabiya medallion panels, peacock feather and tree of life designs. These are made for puja room doors, temple backs, main door glass panels and room dividers. The arched top is part of the outline, so cut it as a profile cut. For a door, place the jaali panel inside a frame with at least 40 mm of solid wood around it.</p></article>
+<article data-keys="border|corner"><h3>Borders and corner brackets</h3><p>Long border strips and corner brackets for cupboard tops, ceiling edges, shelves and door frames. A border can be repeated end to end, so you can join several pieces for a long wall. Corner brackets are made in pairs: mirror one copy in your software for the other side.</p></article>
+<article data-keys="seamless"><h3>Seamless pattern tiles</h3><p>Pattern tiles such as flower of life, quatrefoil, fish scale, star and hexagon that join on every side without a visible seam. Copy the tile in a grid in ArtCAM, Aspire or CorelDRAW to fill a panel of any size, then trim it to your outline. Keep at least 6 mm of wood between the holes so the panel stays strong.</p></article>
+<article data-keys="silhouette|animal|floral|ornament"><h3>Silhouettes, animals, flowers and ornaments</h3><p>Single-piece shapes for wall art, name boards, signs, toys and laser cutting. Most of them are traced from free artwork whose licence allows sharing. Designs under a CC BY licence show the artist on the design card, and the download has a LICENSE.txt with the full credit, which you should keep if you share the file. See the credits page for the full list.</p></article>
+<article data-keys="jaali|octagon|partition|panel"><h3>Jaali panels and partitions</h3><p>Square, rectangle and octagon jaali panels and full partition jaali for room dividers, wall panels, cupboard doors and ceiling work. The patterns include stars, hexagons, Kashmiri lattice, Mughal stars and modern voronoi. Every hole is large enough for a 6 mm bit, and every strip of wood is at least 6 mm wide. Cut the inside holes (layer JAALI_CUT) first and the outline (layer OUTLINE) last.</p></article>
+      </div>
+      <p class="lic">Our own designs are free to cut for personal and commercial work. Please do not resell the files. Designs based on other artists' work keep their licence; see <a href="credits.html">credits</a> and <a href="terms.html">terms</a>.</p>
+    </section>
+    <footer>CNC Edist · Layers: OUTLINE = profile cut, JAALI_CUT = inside cut-outs · AI files are PDF-based and open in Illustrator and CorelDRAW · Free for personal and commercial use.<br><a href="guides/">Guides</a> · <a href="about.html">About</a> · <a href="credits.html">Credits</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
   </main>
 
   <aside class="right">
@@ -247,7 +279,10 @@ loadLib().then(m => {
   const pick = m.filter(x => x.kind === 'Mandir Arch Jaali'); if (pick.length) $('heroImg').src = pick[Math.floor(Math.random() * Math.min(40, pick.length))].files.png;
   render(); renderSide();
 }).catch(() => { $('lib').innerHTML = '<p class="empty">Could not load designs.</p>' });
-$('cats').onclick = e => { const b = e.target.closest('.cat'); if (!b) return; kind = b.dataset.k; favOnly = false; page = 0; [...$('cats').children].forEach(c => c.setAttribute('aria-pressed', c === b)); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+const intro = k => { const el = $('catIntro'); if (k === 'All') { el.hidden = true; return } const lk = k.toLowerCase();
+  const a = [...document.querySelectorAll('#catinfo article')].find(a => a.dataset.keys.split('|').some(w => lk.includes(w)));
+  if (!a) { el.hidden = true; return } el.textContent = a.querySelector('p').textContent; el.hidden = false };
+$('cats').onclick = e => { const b = e.target.closest('.cat'); if (!b) return; kind = b.dataset.k; intro(kind); favOnly = false; page = 0; [...$('cats').children].forEach(c => c.setAttribute('aria-pressed', c === b)); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
 let tm; $('q').oninput = e => { q = e.target.value; page = 0; clearTimeout(tm); tm = setTimeout(render, 150) };
 $('qbtn').onclick = e => { e.preventDefault(); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
 $('prev').onclick = () => { page--; render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
