@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-28-01-partition-jaali-moroccan-quatrefoil",
+  "date": "2026-12-28",
+  "title": "Partition Jaali · Moroccan Quatrefoil · 300×900 mm",
+  "kind": "Partition Jaali",
+  "style": "Moroccan Quatrefoil",
+  "width_mm": 300,
+  "height_mm": 900,
+  "holes": 40,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-28/01-partition-jaali-moroccan-quatrefoil.dxf",
+   "svg": "designs/2026-12-28/01-partition-jaali-moroccan-quatrefoil.svg",
+   "ai": "designs/2026-12-28/01-partition-jaali-moroccan-quatrefoil.ai",
+   "png": "designs/2026-12-28/01-partition-jaali-moroccan-quatrefoil.png"
+  }
+ },
+ {
+  "id": "2026-12-28-02-jaali-panel-overlapping-circles",
+  "date": "2026-12-28",
+  "title": "Jaali Panel · Overlapping Circles · 300×600 mm",
+  "kind": "Jaali panel",
+  "style": "Overlapping Circles",
+  "width_mm": 300,
+  "height_mm": 600,
+  "holes": 53,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-28/02-jaali-panel-overlapping-circles.dxf",
+   "svg": "designs/2026-12-28/02-jaali-panel-overlapping-circles.svg",
+   "ai": "designs/2026-12-28/02-jaali-panel-overlapping-circles.ai",
+   "png": "designs/2026-12-28/02-jaali-panel-overlapping-circles.png"
+  }
+ },
+ {
+  "id": "2026-12-28-03-corner-bracket-6-spoke-fan",
+  "date": "2026-12-28",
+  "title": "Corner Bracket Jaali · Fan · 400×400 mm",
+  "kind": "Corner bracket",
+  "style": "6-spoke fan",
+  "width_mm": 400,
+  "height_mm": 400,
+  "holes": 54,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-28/03-corner-bracket-6-spoke-fan.dxf",
+   "svg": "designs/2026-12-28/03-corner-bracket-6-spoke-fan.svg",
+   "ai": "designs/2026-12-28/03-corner-bracket-6-spoke-fan.ai",
+   "png": "designs/2026-12-28/03-corner-bracket-6-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2026-12-28-04-round-mandala-jaali-10-fold-mandala",
+  "date": "2026-12-28",
+  "title": "Mandala Jaali · 10-fold · Ø450 mm",
+  "kind": "Round mandala jaali",
+  "style": "10-fold mandala",
+  "width_mm": 450,
+  "height_mm": 450,
+  "holes": 130,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-28/04-round-mandala-jaali-10-fold-mandala.dxf",
+   "svg": "designs/2026-12-28/04-round-mandala-jaali-10-fold-mandala.svg",
+   "ai": "designs/2026-12-28/04-round-mandala-jaali-10-fold-mandala.ai",
+   "png": "designs/2026-12-28/04-round-mandala-jaali-10-fold-mandala.png"
+  }
+ },
+ {
   "id": "2026-12-27-01-jaali-panel-eight-point-star",
   "date": "2026-12-27",
   "title": "Jaali Panel · Eight Point Star · 600×600 mm",
