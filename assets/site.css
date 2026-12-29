@@ -62,9 +62,9 @@ h1,h2,h3{letter-spacing:-.025em}
 .search button{border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:0 22px;min-height:44px;cursor:pointer;flex:none}
 .search button:hover{background:var(--red2)}
 
-/* design thumbnails: black lines turn wood-brown on a white card */
-.th{background:var(--wood);overflow:hidden;display:grid;place-items:center;position:relative}
-.th img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;display:block}
+/* design thumbnails: the black cut shape turns wood-brown on a white card (svg filter #wood in each page) */
+.th{background:#fff;overflow:hidden;display:grid;place-items:center;position:relative}
+.th img{width:100%;height:100%;object-fit:contain;display:block;filter:url(#wood)}
 .th::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);pointer-events:none}
 
 /* design card */
