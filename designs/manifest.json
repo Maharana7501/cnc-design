@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-29-01-arch-door-jaali-leaf-vine",
+  "date": "2026-12-29",
+  "title": "Arch Door Jaali · Leaf Vine · 600×1800 mm",
+  "kind": "Arch Door Jaali",
+  "style": "Leaf Vine",
+  "width_mm": 600,
+  "height_mm": 1800,
+  "holes": 49,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-29/01-arch-door-jaali-leaf-vine.dxf",
+   "svg": "designs/2026-12-29/01-arch-door-jaali-leaf-vine.svg",
+   "ai": "designs/2026-12-29/01-arch-door-jaali-leaf-vine.ai",
+   "png": "designs/2026-12-29/01-arch-door-jaali-leaf-vine.png"
+  }
+ },
+ {
+  "id": "2026-12-29-02-border-strip-lotus-repeat",
+  "date": "2026-12-29",
+  "title": "Border Jaali · Lotus repeat · 1000×150 mm",
+  "kind": "Border strip",
+  "style": "Lotus repeat",
+  "width_mm": 1000,
+  "height_mm": 150,
+  "holes": 84,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-29/02-border-strip-lotus-repeat.dxf",
+   "svg": "designs/2026-12-29/02-border-strip-lotus-repeat.svg",
+   "ai": "designs/2026-12-29/02-border-strip-lotus-repeat.ai",
+   "png": "designs/2026-12-29/02-border-strip-lotus-repeat.png"
+  }
+ },
+ {
+  "id": "2026-12-29-03-round-mandala-jaali-10-fold-mandala",
+  "date": "2026-12-29",
+  "title": "Mandala Jaali · 10-fold · Ø450 mm",
+  "kind": "Round mandala jaali",
+  "style": "10-fold mandala",
+  "width_mm": 450,
+  "height_mm": 450,
+  "holes": 130,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-29/03-round-mandala-jaali-10-fold-mandala.dxf",
+   "svg": "designs/2026-12-29/03-round-mandala-jaali-10-fold-mandala.svg",
+   "ai": "designs/2026-12-29/03-round-mandala-jaali-10-fold-mandala.ai",
+   "png": "designs/2026-12-29/03-round-mandala-jaali-10-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2026-12-29-04-arch-door-jaali-interlaced-rings",
+  "date": "2026-12-29",
+  "title": "Arch Door Jaali · Interlaced Rings · 500×1000 mm",
+  "kind": "Arch Door Jaali",
+  "style": "Interlaced Rings",
+  "width_mm": 500,
+  "height_mm": 1000,
+  "holes": 389,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-29/04-arch-door-jaali-interlaced-rings.dxf",
+   "svg": "designs/2026-12-29/04-arch-door-jaali-interlaced-rings.svg",
+   "ai": "designs/2026-12-29/04-arch-door-jaali-interlaced-rings.ai",
+   "png": "designs/2026-12-29/04-arch-door-jaali-interlaced-rings.png"
+  }
+ },
+ {
   "id": "2026-12-28-01-partition-jaali-moroccan-quatrefoil",
   "date": "2026-12-28",
   "title": "Partition Jaali · Moroccan Quatrefoil · 300×900 mm",
