@@ -14,7 +14,7 @@
 <title>AI Depth Map Studio – photo to relief, 3D preview and STL | CNC Edist</title>
 <meta name="description" content="Free AI depth map studio for CNC: turn a photo into a detailed grayscale relief, preview it in 3D, shape it in millimetres and export STL, OBJ or 16-bit PNG. Runs in your browser.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script type="module" src="../auth.js?v=202612291300"></script>
+<script type="module" src="../auth.js?v=202612292330"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
 <style>
 html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
@@ -105,6 +105,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:radial-gradient(cir
 .gen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;border:0;border-radius:14px;padding:15px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;box-shadow:0 12px 26px rgba(226,36,40,.3)}
 .gen:hover{background:var(--blue2)}
 .gen[disabled]{background:#93b4f5;box-shadow:none;cursor:default}
+.crline{margin:10px 0 0;text-align:center;font-size:13px;color:#8f99ad}.crline b{color:inherit}.crline a{color:inherit;text-decoration:underline}
 .gen .free{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-size:12.5px}
 /* result */
 .res{min-height:560px;display:flex;flex-direction:column;position:sticky;top:20px}
@@ -298,7 +299,8 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:radial-gradient(cir
           </div>
         </div>
 
-        <button class="gen" id="gen" disabled type="button">Generate depth map <span class="free">Free</span></button>
+        <button class="gen" id="gen" disabled type="button">Generate depth map <span class="free" id="genCost">5 credits</span></button>
+        <p class="crline" id="crLine">You have <b data-credits>…</b> credits · <a href="../my-credits.html">How credits work</a></p>
       </section>
 
       <section class="card res" aria-label="Result">
@@ -309,7 +311,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:radial-gradient(cir
           <button class="rb p" id="b3d" disabled type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D Preview</button>
         </div>
         <div class="view" id="view"><div class="empty"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></div>Your depth map will show here.<br><small>White is high, black is low.</small></div></div>
-        <div class="info" id="info">Runs on your own computer, free and without limits. Your photo is never uploaded. <a href="../credits.html#ai">AI credits</a></div>
+        <div class="info" id="info">Runs on your own computer. Your photo is never uploaded. Making a relief uses 5 credits; the 3D view and all downloads of it use 15 credits, once. <a href="../credits.html#ai">AI credits</a></div>
       </section>
     </div>
 
@@ -407,6 +409,7 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:radial-gradient(cir
     <li><b>Generate</b>, then check it with Compare. White is high, black is low.</li>
     <li><b>Open 3D Preview</b> to set the width, base and relief depth in millimetres. Use Detail and Shape to change how the wood is cut.</li>
     <li><b>Export</b> STL or OBJ for Aspire, Fusion or a 3D printer, or a 16-bit PNG for ArtCAM (import as a grayscale relief and set Z to your depth).</li>
+    <li><b>Credits.</b> New accounts get 200 free credits. Making a relief uses 5. Unlocking its 3D view and downloads uses 15, once for that relief. <a href="../my-credits.html">How credits work</a></li>
   </ol>
   <button class="gen" id="gClose" type="button">Got it</button>
 </div></div>
@@ -419,6 +422,13 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:radial-gradient(cir
 <script type="module">
 const D = window.DepthCore, S = window.SculptCore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = CNC.toast;
+// ---------- credits (see ../credits.js) ----------
+const CR = () => window.cncCredits || null;
+const crWait = () => CR() ? Promise.resolve(CR()) : new Promise(ok => document.addEventListener('cnc-credits-ready', () => ok(CR()), { once: true }));
+const newRid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+crWait().then(c => { $('#genCost').textContent = c.CONFIG.on ? c.CONFIG.generate + ' credits' : 'Free'; if (!c.CONFIG.on) $('#crLine').hidden = true });
+// the 3D view and every download of one relief are unlocked once
+async function paid() { if (!res) { toast('Generate a depth map first'); return false } const c = await crWait(); return c.unlock(res.rid) }
 const AI_BASE = 'https://maharana7501.github.io/cnc-ai/'; // where the AI files live
 const st = { model: 'pro', px: 2048, trim: 1, bg: 1, boost: 1, bits: 16, style: 1 };
 let file = null, srcURL = null, res = null; // res: {d, w, h, name, photo(canvas), live}
@@ -500,7 +510,7 @@ function sub(c, r) { const t = document.createElement('canvas'); t.width = r.w; 
 
 // ---------- generate ----------
 $('#gen').onclick = async () => {
-  if (!file) return; $('#gen').disabled = true; const t0 = performance.now();
+  if (!file) return; const cr = await crWait(); if (!await cr.canGenerate()) return; $('#gen').disabled = true; const t0 = performance.now();
   try {
     busy('Preparing your photo…', 0.02);
     const img = await CNC.loadImage(file), c = improve(CNC.toCanvas(img, st.px)), bmp = await createImageBitmap(c), mode = st.model === 'sculpt' ? 'sculpt' : 'light', side = { 1024: 640, 2048: 896, 3072: 1152 }[st.px];
@@ -513,7 +523,9 @@ $('#gen').onclick = async () => {
     const m = await ask({ type: 'run', img: bmp, mode, side, cut: !!st.bg, out: st.px, opt: opts(), ...dep }, dep.D ? [bmp, dep.D.buffer] : [bmp]);
     let { z: d, w, h } = m, box = null, photo = document.createElement('canvas'); photo.width = w; photo.height = h; photo.getContext('2d').drawImage(c, 0, 0, w, h);
     if (st.trim) { const b = D.trimBox(d, w, h, st.bg ? 0.02 : 0.03); if (b.w * b.h < w * h * 0.97) { box = b; d = D.crop(d, w, b); w = b.w; h = b.h; photo = sub(photo, b) } }
-    res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo, live: true, box };
+    const rid = newRid();
+    if (!await cr.payGenerate(rid)) { $('#gen').disabled = false; return }
+    res = { d, w, h, name: file.name.replace(/\.[^.]+$/, ''), photo, live: true, box, rid };
     show(); $$('.rb').forEach(b => b.disabled = false);
     $('#info').textContent = `${w} × ${h} px · ${{ sculpt: 'Sculpt HD', pro: 'Detail Pro', fast: 'Fast', soft: 'Soft Relief' }[st.model]} · made in ${((performance.now() - t0) / 1000).toFixed(0)} s on your device`;
     if (cap && cap.groups) { for (const g of mode === 'sculpt' ? ['lite', 'sculpt'] : st.bg ? ['lite'] : []) cap.groups[g].have = cap.groups[g].total; showCap() }
@@ -545,8 +557,8 @@ async function savePng(vals, w, h, name) {
   if (st.bits === 16) return CNC.save(`${name}_${w}x${h}_16bit.png`, await CNC.png16(vals, w, h));
   depthCanvas(vals, w, h).toBlob(b => CNC.save(`${name}_${w}x${h}_8bit.png`, b), 'image/png');
 }
-$('#bPng').onclick = () => res && savePng(res.d, res.w, res.h, res.name + '_depth');
-$('#bRel').onclick = async () => { if (!res) return; await CNC.put('handoff', { vals: res.d, w: res.w, h: res.h, Wmm: 300, Hmm: 300 * res.h / res.w, Dmm: 10 }); location.href = 'relief.html#from-depth' };
+$('#bPng').onclick = async () => res && await paid() && savePng(res.d, res.w, res.h, res.name + '_depth');
+$('#bRel').onclick = async () => { if (!res || !await paid()) return; await CNC.put('handoff', { vals: res.d, w: res.w, h: res.h, Wmm: 300, Hmm: 300 * res.h / res.w, Dmm: 10 }); location.href = 'relief.html#from-depth' };
 
 // ---------- history (IndexedDB, this device only) ----------
 const HMAX = 6;
@@ -558,7 +570,7 @@ async function addHistory() {
   try {
     const q = new Uint16Array(res.d.length); for (let i = 0; i < q.length; i++) q[i] = Math.round(res.d[i] * 65535);
     const s = Math.min(1, 320 / Math.max(res.w, res.h)), tc = document.createElement('canvas'); tc.width = Math.round(res.w * s); tc.height = Math.round(res.h * s); tc.getContext('2d').drawImage(depthCanvas(res.d, res.w, res.h), 0, 0, tc.width, tc.height);
-    await hPut({ id: Date.now(), name: res.name, w: res.w, h: res.h, data: q, thumb: tc.toDataURL('image/jpeg', 0.85) });
+    await hPut({ id: Date.now(), rid: res.rid, name: res.name, w: res.w, h: res.h, data: q, thumb: tc.toDataURL('image/jpeg', 0.85) });
     const all = await hAll(); for (const o of all.slice(HMAX)) await hDel(o.id);
   } catch (e) { console.warn('history', e) }
   drawHistory();
@@ -571,8 +583,8 @@ async function drawHistory() {
     const im = new Image(); im.src = o.thumb; im.alt = o.name; b.append(im);
     const ok = document.createElement('span'); ok.className = 'ok'; ok.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; b.append(ok);
     const act = document.createElement('div'); act.className = 'act'; act.innerHTML = `<span data-a="3d" title="3D preview">${IC.open}</span><span data-a="dl" title="Download PNG">${IC.dl}</span><span data-a="del" title="Delete">${IC.del}</span>`; b.append(act);
-    const load = () => { const d = new Float32Array(o.data.length); for (let i = 0; i < d.length; i++) d[i] = o.data[i] / 65535; res = { d, w: o.w, h: o.h, name: o.name, photo: depthCanvas(d, o.w, o.h), live: false }; cmp = false; $('#bCmp').classList.remove('p'); show(); $$('.rb').forEach(x => x.disabled = false); $('#info').textContent = `${o.w} × ${o.h} px · from history` };
-    b.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'del') { await hDel(o.id); drawHistory(); return } load(); if (a === 'dl') savePng(res.d, res.w, res.h, res.name + '_depth'); else if (a === '3d') open3d(); else window.scrollTo({ top: 0, behavior: 'smooth' }) };
+    const load = () => { const d = new Float32Array(o.data.length); for (let i = 0; i < d.length; i++) d[i] = o.data[i] / 65535; res = { d, w: o.w, h: o.h, name: o.name, photo: depthCanvas(d, o.w, o.h), live: false, rid: o.rid || 'h' + o.id }; cmp = false; $('#bCmp').classList.remove('p'); show(); $$('.rb').forEach(x => x.disabled = false); $('#info').textContent = `${o.w} × ${o.h} px · from history` };
+    b.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'del') { await hDel(o.id); drawHistory(); return } load(); if (a === 'dl') { if (await paid()) savePng(res.d, res.w, res.h, res.name + '_depth') } else if (a === '3d') open3d(); else window.scrollTo({ top: 0, behavior: 'smooth' }) };
     b.onkeydown = e => { if (e.key === 'Enter') b.click() };
     return b }));
 }
@@ -672,8 +684,9 @@ function frameView(top) {
   const dist = Math.max(Hm / 2 / (f * sh), Wm / 2 / (f * sh * a)) * 1.25, c = R.cam;
   if (top) c.position.set(0, dist, 0.001); else { const v = new THREE.Vector3(-0.32, 0.8, 0.78).normalize().multiplyScalar(dist * 1.08); c.position.copy(v) }
   R.ctl.target.set(0, 0, 0); c.lookAt(0, 0, 0); R.ctl.update(); R.need = true }
-function open3d() {
+async function open3d() {
   if (!res) { toast('Generate a depth map first'); return }
+  if (!await paid()) return;
   $('#p3').hidden = false; if (!init3d()) { $('#p3').hidden = true; return } R.size();
   rs.W = Math.max(20, Math.round(rs.W)); syncInputs(); build(); frameView(false);
 }
@@ -703,9 +716,9 @@ function meshNote() { if (!res) return; const s = Math.min(1, mq / Math.max(res.
 $$('#mq button').forEach(b => b.onclick = () => { mq = +b.dataset.q; $$('#mq button').forEach(x => x.setAttribute('aria-pressed', x === b)); meshNote() });
 const fname = () => { const [Wm, Hm] = mmSize(); return `${res.name}_relief_${Math.round(Wm)}x${Math.round(Hm)}x${+(rs.B + rs.D).toFixed(1)}mm` };
 const heavy = (t, f) => { if (!res) return; toast(t); setTimeout(() => { try { f() } catch (e) { toast('Too large for this device. Choose a lighter detail.') } }, 40) };
-$('#xStl').onclick = () => heavy('Building STL…', () => { const [hv, w, h] = fullGrid(mq), [Wm, Hm] = mmSize(); CNC.save(fname() + '.stl', CNC.stl(hv, w, h, Wm, Hm, rs.D, rs.B, Math.max(w, h))) });
-$('#xObj').onclick = () => heavy('Building OBJ…', () => { const [hv, w, h] = fullGrid(Math.min(mq, 1000)), [Wm, Hm] = mmSize(); CNC.save(fname() + '.obj', new Blob([D.obj(hv, w, h, Wm, Hm, rs.D, rs.B, Math.max(w, h))], { type: 'text/plain' })) });
-$('#xPng').onclick = () => { if (!res) return; const hv = heights(res.w, res.h); savePng(hv, res.w, res.h, res.name + '_relief') };
+$('#xStl').onclick = async () => await paid() && heavy('Building STL…', () => { const [hv, w, h] = fullGrid(mq), [Wm, Hm] = mmSize(); CNC.save(fname() + '.stl', CNC.stl(hv, w, h, Wm, Hm, rs.D, rs.B, Math.max(w, h))) });
+$('#xObj').onclick = async () => await paid() && heavy('Building OBJ…', () => { const [hv, w, h] = fullGrid(Math.min(mq, 1000)), [Wm, Hm] = mmSize(); CNC.save(fname() + '.obj', new Blob([D.obj(hv, w, h, Wm, Hm, rs.D, rs.B, Math.max(w, h))], { type: 'text/plain' })) });
+$('#xPng').onclick = async () => { if (!res || !await paid()) return; const hv = heights(res.w, res.h); savePng(hv, res.w, res.h, res.name + '_relief') };
 
 // handoff from other tools (e.g. a depth map opened from the gallery later)
 if (location.hash === '#guide') guide();

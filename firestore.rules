@@ -1,0 +1,79 @@
+rules_version = '2';
+// CNC Edist credits. Paste this whole file in Firebase console > Firestore Database > Rules > Publish.
+// Prices live here AND in credits.js (CONFIG). Change both together.
+//   Free gift on first sign-in: 200
+//   generate (one relief / depth map): 5
+//   unlock (3D view + STL + OBJ + height map download of one relief): 15
+// A signed-in user can only ever LOWER their own balance, by exactly one of these prices,
+// and every spend leaves a record that cannot be edited or deleted.
+// Only you (in the Firebase console) can add credits to someone.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function me(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+    function userPath(uid) { return /databases/$(db)/documents/users/$(uid); }
+    function spendPath(uid, sid) { return /databases/$(db)/documents/users/$(uid)/spends/$(sid); }
+    function price(action) { return action == 'generate' ? 5 : (action == 'unlock' ? 15 : -1); }
+
+    match /users/{uid} {
+      allow read: if me(uid);
+
+      // first sign-in: exactly 200, once per Google account (the document can never be deleted)
+      allow create: if me(uid)
+        && request.resource.data.keys().hasOnly(['credits', 'granted', 'spent', 'email', 'createdAt'])
+        && request.resource.data.credits == 200
+        && request.resource.data.granted == 200
+        && request.resource.data.spent == 0
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+
+      // spending: balance goes down by exactly the price of a NEW spend record written in the same batch
+      allow update: if me(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['credits', 'spent', 'lastSpend'])
+        && request.resource.data.lastSpend is string
+        && !exists(spendPath(uid, request.resource.data.lastSpend))
+        && existsAfter(spendPath(uid, request.resource.data.lastSpend))
+        && resource.data.credits - request.resource.data.credits
+             == getAfter(spendPath(uid, request.resource.data.lastSpend)).data.cost
+        && request.resource.data.credits >= 0
+        && request.resource.data.spent
+             == resource.data.spent + getAfter(spendPath(uid, request.resource.data.lastSpend)).data.cost;
+
+      allow delete: if false;
+
+      match /spends/{sid} {
+        allow read: if me(uid);
+        allow create: if me(uid)
+          && request.resource.data.keys().hasOnly(['action', 'cost', 'ref', 'at'])
+          && request.resource.data.cost == price(request.resource.data.action)
+          && request.resource.data.ref is string
+          && request.resource.data.ref.size() > 0 && request.resource.data.ref.size() <= 64
+          && request.resource.data.at == request.time
+          && getAfter(userPath(uid)).data.lastSpend == sid
+          && getAfter(userPath(uid)).data.credits == get(userPath(uid)).data.credits - request.resource.data.cost;
+        allow update, delete: if false;
+      }
+
+      // one unlock per relief; paid for by an 'unlock' spend written in the same batch
+      match /unlocks/{ref} {
+        allow read: if me(uid);
+        allow create: if me(uid)
+          && request.resource.data.keys().hasOnly(['spend', 'at'])
+          && request.resource.data.at == request.time
+          && request.resource.data.spend is string
+          && !exists(spendPath(uid, request.resource.data.spend))
+          && getAfter(spendPath(uid, request.resource.data.spend)).data.action == 'unlock'
+          && getAfter(spendPath(uid, request.resource.data.spend)).data.ref == ref;
+        allow update, delete: if false;
+      }
+    }
+
+    match /{everything=**} {
+      allow read, write: if false;
+    }
+  }
+}

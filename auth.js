@@ -12,6 +12,7 @@ const app = initializeApp({
   appId: '1:1084603141613:web:b7be55f2cbc34e0fc9ebe4'
 });
 const auth = getAuth(app);
+export { app, auth };
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: 'select_account' });
 const ROOT = new URL('.', import.meta.url).href;
@@ -64,6 +65,8 @@ export async function signIn() {
 window.cncSignIn = signIn;
 window.cncSignOut = () => signOut(auth);
 getRedirectResult(auth).catch(() => {});
+// credits: 200 free on first sign-in, balance, spending (see credits.js and firestore.rules)
+import('./credits.js?v=202612292330').then(m => m.start(app, auth)).catch(e => console.warn('credits', e));
 
 if (gated && document.body) showGate(); else if (gated) addEventListener('DOMContentLoaded', showGate);
 
