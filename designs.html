@@ -296,6 +296,7 @@ function syncUrl() {
   history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : ''));
 }
 function render(scroll) {
+  if (!lib.length) { $('todayBox').hidden = !(todayItems.length && !st.q && st.g === 'All' && !st.fav && !st.p); return }
   const L = filtered(), pages = Math.max(1, Math.ceil(L.length / PER)); st.p = Math.min(st.p, pages - 1);
   const plain = !st.q && st.g === 'All' && !st.fav && st.p === 0;
   $('todayBox').hidden = !(plain && todayItems.length);
