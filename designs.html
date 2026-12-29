@@ -54,7 +54,8 @@ html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
 .sec-h h2{font-size:clamp(22px,2.4vw,28px);font-weight:900;margin:0}
 .sec-h small{color:var(--sub);font-size:14px;font-weight:600}
 #todayBox{margin-bottom:34px}
-.catintro{background:#fff;border-left:5px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#4a3a37;box-shadow:0 6px 18px rgba(150,70,50,.06)}
+.catintro{background:#fff;border-left:5px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#4a3a37;box-shadow:0 6px 18px rgba(150,70,50,.06);cursor:pointer}
+@media(max-width:760px){.catintro:not(.open){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 .empty{color:var(--sub);font-size:15px;grid-column:1/-1;background:#fff;border-radius:18px;padding:26px;text-align:center}
 .skel{border-radius:20px;background:linear-gradient(90deg,#fff 0,#fdeee4 50%,#fff 100%);background-size:200% 100%;animation:sk 1.2s infinite;aspect-ratio:.78}
 @keyframes sk{to{background-position:-200% 0}}
@@ -127,7 +128,7 @@ dialog::backdrop{background:rgba(34,24,24,.55);backdrop-filter:blur(3px)}
 .fav{top:12px;right:12px;width:32px;height:32px}.newtag{top:12px;left:12px}
 .bar .line1{flex-wrap:wrap}.bar .search{flex:1 1 100%}.sel{flex:1;height:42px}.favbtn{height:42px;flex:1;justify-content:center}
 .bar .search button{padding:0 14px}
-.phead .wrap{padding-top:26px;padding-bottom:22px}
+.phead .wrap{padding-top:26px;padding-bottom:22px}.phead .fmt{display:none}.phead p{margin-bottom:0}
 }
 </style>
 <script type="module" src="auth.js?v=202612291300"></script>
@@ -343,6 +344,7 @@ let rt; const add = l => { l.forEach(x => lib.push(prep(x))); $('total').textCon
 const main = fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()).then(add).catch(() => { if (!lib.length) $('lib').innerHTML = '<p class="empty">Could not load designs. Please refresh the page.</p>' });
 main.then(() => PARTS.forEach(p => loadPart(p).then(add)));
 // filters
+$('catIntro').onclick = () => $('catIntro').classList.toggle('open');
 $('cats').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; st.g = b.dataset.g; st.k = 'All'; st.fav = false; st.p = 0; render(true) };
 $('subs').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; st.k = b.dataset.k; st.p = 0; render(true) };
 let tm; $('q').oninput = e => { st.q = e.target.value.trim(); st.p = 0; clearTimeout(tm); tm = setTimeout(() => render(), 180) };
