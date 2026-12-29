@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-gate>
+<html lang="en">
 <head>
 <!-- Google tag (Analytics) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7JHMWN59X"></script>
@@ -217,9 +217,19 @@ main{padding:26px clamp(14px,3vw,40px) 60px;background-image:radial-gradient(cir
 .pill>span{display:none}
 .tb button{padding:8px 9px;font-size:13px}
 }
+#uc{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 45%,#fff6ee 0,#fde4d3 55%,#f9caa9 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#uc .box{background:#fff;color:#221818;border-radius:28px;padding:34px 28px 28px;width:min(460px,100%);text-align:center;box-shadow:0 30px 60px rgba(150,70,50,.28)}
+#uc .tag{display:inline-block;background:#e22428;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+#uc h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+#uc p{color:#70605e;font-size:15px;line-height:1.55;margin:0 0 20px}
+#uc .ln{display:grid;gap:10px}
+#uc .ln a{display:block;font-weight:700;font-size:15px;color:#221818;text-decoration:none;border:2px solid #221818;border-radius:999px;padding:11px}
+#uc .ln a.r{background:#e22428;border-color:#e22428;color:#fff}
+body.uc-on .app,body.uc-on .modal{display:none!important}
 </style>
 </head>
-<body>
+<body class="uc-on">
+<div id="uc" role="main"><div class="box"><span class="tag">Under construction</span><h1>AI Depth Map is getting an upgrade</h1><p>We are building a better AI for photo to relief. The tool is closed for now and will be back soon.</p><div class="ln"><a class="r" href="../designs.html">Browse free designs</a><a href="relief.html">Relief Sculpt Editor</a><a href="vector.html">Photo to DXF / SVG</a><a href="../">Home</a></div></div></div>
 <div class="app">
   <aside class="side">
     <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a>
