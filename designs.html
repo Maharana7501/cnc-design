@@ -247,7 +247,7 @@ function prep(x) { x._g = groupOf(x.kind || ''); x._k = subOf(x.kind || 'Other')
 function card(m, isNew) {
   const t = clean(m.title).split(' · ');
   return `<article class="item"><button class="open" data-open="${esc(m.id)}" aria-label="Open ${esc(clean(m.title))}"><div class="th"><img loading="lazy" decoding="async" src="${esc(m.files.png)}" alt="${esc(clean(m.title))}"></div></button>${isNew ? '<span class="newtag">NEW</span>' : ''}
-  <div class="body"><h3>${esc(t.slice(0, 2).join(' · '))}</h3><p>${esc(m.width_mm)}×${esc(m.height_mm)} mm · ${esc(m.holes)} cut-outs</p>${m.credit ? `<p class="cr"><a href="credits.html">${esc(m.credit)}</a></p>` : ''}
+  <div class="body"><h3>${esc(t.slice(0, 2).join(' · '))}</h3><p>${esc(m.width_mm)}×${esc(m.height_mm)} mm · ${esc(m.holes)} cut‑outs</p>${m.credit ? `<p class="cr"><a href="credits.html">${esc(m.credit)}</a></p>` : ''}
   <div class="dl">${m.files.zip ? `<a class="one" href="${esc(m.files.zip)}" download data-id="${esc(m.id)}">Download</a>` : links(m)}</div></div>
   <button class="fav" data-fav="${esc(m.id)}" aria-pressed="${favs.has(m.id)}" aria-label="Favourite">${heart}</button></article>`;
 }
