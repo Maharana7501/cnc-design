@@ -11,174 +11,164 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CNC Edist – free CNC jaali designs (DXF, SVG, AI) and free tools</title>
+<title>Free CNC designs – jaali, mandir arch, mandala in DXF, SVG, AI | CNC Edist</title>
 <meta name="description" content="CNC Edist: free CNC jaali, mandir arch, partition, mandala, border and corner designs in DXF, SVG and AI, new every day. Plus free tools: photo to depth map, photo to DXF, relief STL.">
+<meta name="theme-color" content="#e22428">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=202612291300">
 <style>
 html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
-
-:root{--bg:#f3f6fb;--card:#fff;--ink:#0f1733;--mute:#5b6477;--line:#e3e9f3;--o1:#3b82f6;--o2:#2563eb;--o3:#e8f0ff;--orange:#f97316;--gold:#f5b301;--green:#16a34a;--red:#ef4444}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;background-image:linear-gradient(rgba(37,99,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.055) 1px,transparent 1px);background-size:34px 34px}
-.ball{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#cfe0ff 0,#5b8cff 14%,#2563eb 42%,#0f2a7a 100%)}
-.ball.g{background:radial-gradient(circle at 32% 28%,#fff6cf 0,#ffd34d 18%,#e0a400 52%,#7a5200 100%)}
-.dash{position:absolute;height:10px;border-radius:9px;transform:rotate(-35deg);pointer-events:none}
-a{color:inherit}
-.app{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:20px;max-width:1500px;margin:0 auto;padding:20px max(2vw,16px)}
-/* sidebar */
-.side{background:#0f1733;color:#fff;box-shadow:0 18px 40px rgba(15,23,51,.18);border-radius:24px;padding:22px 14px;position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;padding:0 8px 18px;text-decoration:none;color:#fff}
-.logo svg{width:30px;height:30px}
-.logo b{color:#7aa2ff;font-weight:700}
-.menu{display:flex;flex-direction:column;gap:4px}
-.menu a{display:flex;align-items:center;gap:12px;color:#b9c3dc;text-decoration:none;font-weight:500;font-size:14.5px;padding:11px 12px;border-radius:12px}
-.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
-.menu a[aria-current=page]{background:var(--o2);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.4)}
-.menu svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.new{font-size:10.5px;font-weight:700;background:var(--orange);color:#fff;border-radius:999px;padding:1px 7px;margin-left:auto}
-.profile{margin-top:auto;background:linear-gradient(160deg,#3b82f6,#1d4ed8);border-radius:18px;padding:40px 14px 14px;text-align:center;position:relative}
-.avatar{width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid #fff;position:absolute;top:-29px;left:50%;transform:translateX(-50%);display:grid;place-items:center;color:var(--o2);font-weight:700;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.profile b{display:block;font-size:14.5px}
-.profile small{display:block;color:#dbe6ff;font-size:12px;margin-bottom:10px}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-weight:600;font-size:13.5px;color:#333;background:#fff;border:0;border-radius:10px;padding:9px;cursor:pointer}
-.gbtn svg{width:17px;height:17px}
-/* main */
-.search{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:0 8px 0 20px;height:54px;box-shadow:0 10px 26px rgba(15,23,51,.07)}
-.search svg{width:19px;height:19px;stroke:var(--mute);fill:none;stroke-width:2;flex:none}
-.search input{flex:1;border:0;outline:0;font:inherit;font-size:15.5px;background:transparent;color:var(--ink)}
-.search button{width:36px;height:36px;border:0;border-radius:50%;background:var(--o2);display:grid;place-items:center;cursor:pointer;flex:none}
-.search button svg{stroke:#fff}
-.hero{margin-top:18px;background:#fff;border-radius:26px;color:var(--ink);box-shadow:0 14px 34px rgba(15,23,51,.08);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;overflow:hidden;position:relative;min-height:210px}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px);background-size:26px 26px}
-.hero .ep{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 14px;margin-bottom:10px;box-shadow:0 8px 18px rgba(249,115,22,.3)}
-.hero h1 span{color:var(--o2)}.hero h1 #total{color:var(--ink)}
-.hero .txt{padding:26px 30px;position:relative;z-index:1}
-.hero h1{font-size:clamp(26px,2.9vw,40px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em;font-weight:800}
-.hero p{margin:0 0 18px;color:var(--mute);font-size:14.5px;max-width:42ch}
-.hero .cta{display:inline-block;background:var(--o2);color:#fff;font-weight:600;font-size:14px;text-decoration:none;border-radius:999px;padding:10px 20px;margin-right:6px;box-shadow:0 10px 22px rgba(37,99,235,.3)}
-.hero .cta.ghost{background:var(--o3);color:var(--o2);box-shadow:none}
-.hero .art{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;padding:14px}
-.hero .art img{width:min(210px,100%);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:22px;padding:12px;box-shadow:0 18px 36px rgba(15,23,51,.16);transform:rotate(-6deg)}
-h2{font-size:20px;font-weight:800;margin:28px 0 12px;display:flex;align-items:baseline;justify-content:space-between}
-h2 small{font-size:12.5px;color:var(--mute);font-weight:500}
-.cats{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.cat{flex:none;width:104px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
-.cat img{width:54px;height:54px;object-fit:contain;display:block;margin:0 auto 6px}
-.cat span{font-size:12.5px;font-weight:500;line-height:1.25;display:block}
-.cat[aria-pressed=true]{background:var(--o3);border-color:var(--o2)}
-.cat .all{width:54px;height:54px;margin:0 auto 6px;border-radius:12px;background:var(--o3);display:grid;place-items:center;font-weight:700;color:var(--o2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
-.item{background:var(--card);border-radius:18px;box-shadow:0 8px 22px rgba(15,23,51,.05);padding:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;position:relative}
-.item .th{width:92px;height:92px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.item .th img{width:100%;height:100%;object-fit:contain}
-.item h3{font-size:13.5px;margin:0 0 3px;line-height:1.3;font-weight:600;padding-right:22px}
-.item p{margin:0;color:var(--mute);font-size:12px}
-.item .cr{font-size:10.5px;margin-top:2px}
-.item .cr a{color:inherit}
-.item .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px}
-.item .row b{font-size:12px;color:var(--green)}
-.dl{display:flex;gap:5px;flex-wrap:wrap}
-.dl a{white-space:nowrap;font-size:11.5px;font-weight:600;text-decoration:none;color:#fff;background:var(--o2);border-radius:999px;padding:6px 12px}
-.dl a:hover{background:var(--o1)}
-.fav{position:absolute;top:10px;right:10px;width:26px;height:26px;border:0;background:none;cursor:pointer;padding:0}
-.fav svg{width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2}
-.fav[aria-pressed=true] svg{stroke:var(--red);fill:var(--red)}
-.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:20px 0 6px}
-.pager button{font:inherit;font-weight:600;font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.phead{background:radial-gradient(circle at 50% 30%,#fff6ee 0,#fde4d3 55%,#f9caa9 100%);position:relative;overflow:hidden}
+.phead::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.4) 0 6.43deg,rgba(255,255,255,0) 6.43deg 12.86deg);-webkit-mask:radial-gradient(circle,#000 0,#000 25%,transparent 55%);mask:radial-gradient(circle,#000 0,#000 25%,transparent 55%);pointer-events:none}
+.phead .wrap{position:relative;padding-top:38px;padding-bottom:30px;text-align:center}
+.phead h1{font-size:clamp(38px,5.6vw,72px);line-height:1;font-weight:900;margin:0 0 14px;letter-spacing:-.045em}
+.phead h1 .pill{border-radius:clamp(10px,1.2vw,18px);padding:.02em .2em .07em}
+.phead p{color:var(--sub);font-weight:600;margin:0 auto 18px;max-width:60ch;font-size:clamp(15px,1.5vw,18px)}
+.phead .fmt{justify-content:center}
+/* sticky search and filters */
+.bar{position:sticky;top:66px;z-index:15;background:rgba(255,246,238,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0 10px}
+.bar .wrap{display:flex;flex-direction:column;gap:10px}
+.bar .line1{display:flex;gap:10px;align-items:center}
+.bar .search{flex:1;box-shadow:0 6px 16px rgba(150,70,50,.1);padding:4px 4px 4px 18px}
+.bar .search input{min-height:38px}
+.bar .search button{min-height:40px}
+.sel{font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;height:48px;cursor:pointer}
+.favbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;height:48px;cursor:pointer;white-space:nowrap}
+.favbtn svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:2.2}
+.favbtn[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.favbtn[aria-pressed=true] svg{stroke:#fff;fill:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.chip small{color:var(--sub);font-weight:600;margin-left:4px}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip[aria-pressed=true] small{color:#ffd9cc}
+.chips.sub .chip{font-size:13px;padding:6px 12px;background:var(--peach3)}
+.chips.sub .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* layout */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;padding-top:24px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.sec-h h2{font-size:clamp(22px,2.4vw,28px);font-weight:900;margin:0}
+.sec-h small{color:var(--sub);font-size:14px;font-weight:600}
+#todayBox{margin-bottom:34px}
+.catintro{background:#fff;border-left:5px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#4a3a37;box-shadow:0 6px 18px rgba(150,70,50,.06)}
+.empty{color:var(--sub);font-size:15px;grid-column:1/-1;background:#fff;border-radius:18px;padding:26px;text-align:center}
+.skel{border-radius:20px;background:linear-gradient(90deg,#fff 0,#fdeee4 50%,#fff 100%);background-size:200% 100%;animation:sk 1.2s infinite;aspect-ratio:.78}
+@keyframes sk{to{background-position:-200% 0}}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:28px 0 6px}
+.pager button{font:inherit;font-weight:800;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;min-width:42px;height:42px;padding:0 14px;cursor:pointer}
+.pager button:hover:not([disabled]){border-color:var(--red);color:var(--red)}
+.pager button[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
 .pager button[disabled]{opacity:.4;cursor:default}
-.count{color:var(--mute);font-size:13px}
-/* right panel */
-.right{background:var(--card);border-radius:26px;box-shadow:0 14px 34px rgba(15,23,51,.07);padding:20px;position:sticky;top:20px;height:calc(100vh - 40px);overflow:auto}
-.right .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.right .head h2{margin:0;font-size:18px}
-.mini{width:38px;height:38px;border-radius:50%;background:var(--o3);color:var(--o2);display:grid;place-items:center;font-weight:700}
-.bal{background:#0f1733;color:#fff;border-radius:18px;padding:16px;position:relative;overflow:hidden}
-.bal::after{content:"";position:absolute;right:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#cfe0ff 0,#5b8cff 14%,#2563eb 42%,#0f2a7a 100%)}
-.bal small{color:#b9c3dc;font-size:12.5px}
-.bal .big{font-size:30px;font-weight:700;margin:2px 0 10px}
-.bal .btns{display:flex;gap:8px;position:relative;z-index:1}
-.bal .btns a{flex:1;text-align:center;background:#fff;color:var(--o2);font-weight:600;font-size:12.5px;text-decoration:none;border-radius:9px;padding:7px 4px}
+.pager span{color:var(--sub);padding:0 4px}
+/* side panel */
+.side{position:sticky;top:180px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 196px);overflow:auto;padding-bottom:6px;scrollbar-width:thin}
+.box{background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 18px rgba(150,70,50,.08)}
+.box h3{font-size:16px;font-weight:800;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.box h3 small{color:var(--sub);font-size:12.5px;font-weight:600}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,var(--red),var(--dred));color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;flex:none;overflow:hidden}
+.me b{display:block;font-size:15px}.me small{display:block;color:var(--sub);font-size:12.5px;line-height:1.35}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-weight:800;font-size:14px;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:11px;cursor:pointer}
+.gbtn svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}
+.dlc{display:flex;align-items:center;justify-content:space-between;background:var(--peach3);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:13.5px;color:var(--sub);font-weight:600}
+.dlc b{font-size:24px;color:var(--red);font-weight:900}
 .list{display:flex;flex-direction:column;gap:10px}
-.li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center}
-.li .th{width:48px;height:48px;border-radius:10px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
-.li .th img{width:100%;height:100%;object-fit:contain}
-.li b{font-size:12.5px;font-weight:600;display:block;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.li small{color:var(--mute);font-size:11.5px}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tools a{background:var(--o3);border-radius:12px;padding:10px;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--ink)}
-.tools a span{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
-.empty{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;margin:26px 0 6px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-weight:500;font-size:14px;z-index:9}
-[hidden]{display:none!important}
-@media(max-width:1180px){.app{grid-template-columns:220px minmax(0,1fr)}.right{grid-column:2;position:static;height:auto}}
-@media(max-width:760px){
-.app{grid-template-columns:minmax(0,1fr);padding:12px}
-.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;border-radius:18px;gap:6px}
-.logo{padding:0 6px}
-.menu{flex-direction:row;overflow-x:auto;width:100%;gap:2px}
-.menu a{padding:8px 10px;font-size:13px;white-space:nowrap;flex:none}
-.menu a .new{display:none}
-.profile{display:none}
-.right{grid-column:1}
-.hero{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}
+.li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.li .th{width:48px;height:48px;border-radius:10px}
+.li b{font-size:13px;font-weight:700;display:block;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li small{color:var(--sub);font-size:12px}
+.li:hover b{color:var(--red)}
+.box .empty{padding:0;background:none;text-align:left;font-size:13.5px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tl a{background:var(--peach3);border-radius:14px;padding:10px;text-decoration:none;font-size:13px;font-weight:800}
+.tl a span{display:block;font-weight:500;color:var(--sub);font-size:12px}
+.tl a:hover{color:var(--red)}
+/* about text */
+.catinfo{margin:50px 0 0;background:#fff;border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 6px 18px rgba(150,70,50,.08);line-height:1.65;font-size:15px}
+.catinfo h2{margin-top:0;font-size:clamp(22px,2.4vw,28px);font-weight:900}.catinfo h3{font-size:16.5px;margin:18px 0 6px;font-weight:800}.catinfo p,.catinfo li{color:#4a3a37}.catinfo ul{padding-left:20px}.catinfo a{color:var(--red);font-weight:600}
+.catinfo .ci{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 24px}.catinfo .lic{font-size:13.5px;margin-top:16px}
+.note{color:var(--sub);font-size:13px;margin:18px 0 0}
+.note a{color:var(--red)}
+/* design detail */
+dialog{border:0;border-radius:28px;padding:0;width:min(940px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:var(--cream);color:var(--ink);box-shadow:0 40px 90px rgba(60,20,10,.4)}
+dialog::backdrop{background:rgba(34,24,24,.55);backdrop-filter:blur(3px)}
+.dg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.dg .pv{background:#fff;padding:20px;display:grid;place-items:center}
+.dg .pv .th{width:100%;aspect-ratio:1;border-radius:18px}
+.dg .info{padding:28px 26px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.dg h2{font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:900;margin:0;padding-right:40px}
+.dg .kind{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:8px;padding:3px 9px}
+.dg dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:14.5px}
+.dg dt{color:var(--sub)}.dg dd{margin:0;font-weight:700}
+.dg .dl a{font-size:15px;padding:12px 10px;border-width:3px}
+.dg .acts{display:flex;gap:8px;flex-wrap:wrap}
+.dg .acts button{font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dg .acts button:hover{border-color:var(--red);color:var(--red)}
+.dg .acts button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.dg .tip{font-size:13px;color:var(--sub);margin:0}
+.dg .cr{font-size:13px;color:var(--sub);margin:0}.dg .cr a{color:var(--red)}
+.x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:24px;line-height:1;cursor:pointer;z-index:2;color:var(--ink)}
+.sim{padding:0 26px 26px;grid-column:1/-1}
+.sim h3{font-size:16px;font-weight:800;margin:0 0 10px}
+.sim .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sim button{border:0;padding:6px;background:#fff;border-radius:14px;cursor:pointer;box-shadow:0 4px 12px rgba(150,70,50,.08)}
+.sim .th{aspect-ratio:1;border-radius:10px}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px}}
+@media(max-width:900px){.bar{top:96px}}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr)}.dg .pv{padding:14px}.dg .pv .th{max-height:52vh}.dg .info{padding:18px}.sim{padding:0 18px 18px}.sim .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border-radius:16px}.item .open{padding:8px 8px 0}.item .th{border-radius:11px}.item .body{padding:8px 10px 10px}.item h3{font-size:13px}.item p{font-size:11.5px}
+.dl{gap:4px}.dl a{font-size:11px;padding:5px 2px;border-width:1.5px}
+.fav{top:12px;right:12px;width:32px;height:32px}.newtag{top:12px;left:12px}
+.bar .line1{flex-wrap:wrap}.bar .search{flex:1 1 100%}.sel{flex:1;height:42px}.favbtn{height:42px;flex:1;justify-content:center}
+.bar .search button{padding:0 14px}
+.phead .wrap{padding-top:26px;padding-bottom:22px}
 }
-.catinfo{margin:34px 0 10px;background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,51,.05);line-height:1.6;font-size:14.5px}
-.catinfo h2{margin-top:0}.catinfo h3{font-size:16px;margin:18px 0 6px}.catinfo p,.catinfo li{color:#3a4257}.catinfo ul{padding-left:20px}
-.catinfo .ci{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 22px}.catinfo .ci h3{margin-top:12px}.catinfo .lic{font-size:13px;margin-top:16px}
-.catintro{background:#eef3ff;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14px;line-height:1.55;color:#3a4257}
 </style>
-<script type="module" src="auth.js?v=202612141708"></script>
+<script type="module" src="auth.js?v=202612291300"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a>
-    <nav class="menu">
-      <a href="designs.html" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Designs</a>
-      <a href="tools/"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M17 4v8"/><path d="M4 20l9-9"/><path d="M4 14l6 6"/></svg>Free tools <span class="new">New</span></a>
-      <a href="tools/depth.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>Photo to relief</a>
-      <a href="tools/vector.html"><svg viewBox="0 0 24 24"><path d="M4 18c4-10 12-10 16 0"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></svg>Photo to DXF</a>
-      <a href="tools/relief.html"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20c2-9 12-9 14 0"/></svg>Relief / STL</a>
-      <a href="guides/"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Guides</a>
-      <a href="#fav" id="favLink"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Favourites</a>
-    </nav>
-    <div class="profile">
-      <div class="avatar">?</div>
-      <b>Guest</b><small>Sign in to save favourites on every device</small>
-      <button class="gbtn" id="gsign"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button>
-    </div>
-  </aside>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="CNC Edist home">CNC <b>EDIST</b></a>
+  <nav aria-label="Main"><a href="designs.html" aria-current="page">Designs</a><a href="tools/">Free tools</a><a href="tools/depth.html">Photo to Relief</a><a href="tools/vector.html">Photo to DXF</a><a href="guides/">Guides</a><a href="about.html">About</a></nav>
+  <div class="act"><button class="signin" id="gsign"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in</span></button></div>
+</div></header>
 
+<section class="phead"><div class="wrap">
+  <h1>FREE CNC <span class="pill">DESIGNS</span></h1>
+  <p><b id="total">Thousands of</b> designs: jaali, mandir arch, mandala, border, furniture and more. Cut-ready for a 6 mm bit, in millimetres. New ones every morning.</p>
+  <div class="fmt" aria-label="File formats"><span>DXF</span><span>SVG</span><span>AI</span></div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <div class="line1">
+    <form class="search" role="search" id="sform"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search: mandir arch, mandala, 600, honeycomb…" aria-label="Search designs" autocomplete="off"><button id="qbtn">Search</button></form>
+    <select class="sel" id="sort" aria-label="Sort designs"><option value="rec">Recommended</option><option value="new">Newest first</option><option value="az">A to Z</option></select>
+    <button class="favbtn" id="favLink" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Favourites</button>
+  </div>
+  <div class="chips" id="cats" aria-label="Categories"></div>
+  <div class="chips sub" id="subs" aria-label="Design types" hidden></div>
+</div></div>
+
+<div class="wrap app">
   <main>
-    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search designs: mandir arch, mandala, 600, honeycomb…" aria-label="Search designs"><button aria-label="Search" id="qbtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></label>
-
-    <section class="hero">
-      <div class="txt">
-        <span class="ep">New designs every morning</span>
-        <h1>Free <span>CNC Designs</span></h1>
-        <p>Jaali, mandir arch, partition, mandala and border files in DXF, SVG and AI. Cut-ready for a 6 mm bit, in millimetres. Download is free with Google sign-in.</p>
-        <a class="cta" href="#library">Browse designs</a><a class="cta ghost" href="tools/">Free tools →</a>
-      </div>
-      <i class="ball" style="width:90px;height:90px;right:-20px;bottom:-20px" aria-hidden="true"></i><i class="ball g" style="width:26px;height:26px;right:44%;top:22px" aria-hidden="true"></i><i class="dash" style="background:var(--green);width:70px;right:24px;top:26px" aria-hidden="true"></i><i class="dash" style="background:var(--gold);width:70px;right:20px;top:48px" aria-hidden="true"></i>
-      <div class="art"><img id="heroImg" alt="" src="designs/2026-12-13/04-round-mandala-jaali-8-fold-mandala.png"></div>
+    <section id="todayBox">
+      <div class="sec-h"><h2 id="todayH">New <span class="pill">today</span></h2><small id="todayDate"></small></div>
+      <div class="grid" id="today"></div>
     </section>
 
-    <h2>Category</h2>
-    <div class="cats" id="cats"></div>
-
-    <h2 id="todayH">New today <small id="todayDate"></small></h2>
-    <div class="grid" id="today"></div>
-
-    <h2 id="library">Recommended designs</h2>
+    <div class="sec-h" id="library"><h2 id="libH">All designs</h2><small id="count"></small></div>
     <p class="catintro" id="catIntro" hidden></p>
-    <div class="grid" id="lib"><p class="empty">Loading designs…</p></div>
-    <div class="pager"><button id="prev">Previous</button><span class="count" id="page"></span><button id="next">Next</button></div>
+    <div class="grid" id="lib"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
 
-    <section class="catinfo" id="catinfo">
+<section class="catinfo" id="catinfo">
       <h2>About these CNC designs</h2>
       <p>Every design on CNC Edist is a 2D vector file made for CNC wood routers, and most of them also work on laser cutters. Each download has the same design in three formats: <b>DXF</b> for ArtCAM, Aspire, VCarve, Fusion and most CAM software, <b>SVG</b> for LightBurn, Inkscape and laser software, and <b>AI</b> for Illustrator and CorelDRAW. All sizes are in millimetres. You can scale a design, but if you make it smaller, check that the holes are still wider than your bit.</p>
       <h3>Before you cut</h3>
@@ -203,51 +193,64 @@ footer{color:var(--mute);font-size:12.5px;margin:26px 0 6px}
       </div>
       <p class="lic">Our own designs are free to cut for personal and commercial work. Please do not resell the files. Designs based on other artists' work keep their licence; see <a href="credits.html">credits</a> and <a href="terms.html">terms</a>.</p>
     </section>
-    <footer>CNC Edist · Layers: OUTLINE = profile cut, JAALI_CUT = inside cut-outs · AI files are PDF-based and open in Illustrator and CorelDRAW · Free for personal and commercial use.<br><a href="guides/">Guides</a> · <a href="about.html">About</a> · <a href="credits.html">Credits</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+    <p class="note">CNC Edist · Layers: OUTLINE = profile cut, JAALI_CUT = inside cut-outs · AI files are PDF-based and open in Illustrator and CorelDRAW · Free for personal and commercial use. <a href="credits.html">Credits</a> · <a href="terms.html">Terms</a></p>
   </main>
 
-  <aside class="right">
-    <div class="head"><h2>Your space</h2><div class="mini" id="mini">?</div></div>
-    <div class="bal">
-      <small>Free downloads today</small>
-      <div class="big" id="dlToday">0</div>
-      <div class="btns"><a href="tools/depth.html">Photo → Relief</a><a href="tools/vector.html">Photo → DXF</a></div>
+  <aside class="side" aria-label="Your space">
+    <div class="box profile">
+      <div class="me"><div class="avatar" id="avatar">?</div><div><b id="meName">Guest</b><small id="meSub">Sign in to download and save favourites on every device</small></div></div>
+      <button class="gbtn" id="gsign2"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in with Google</span></button>
+      <div class="dlc">Downloads today <b id="dlToday">0</b></div>
     </div>
-    <h2>Recent downloads</h2>
-    <div class="list" id="recent"><p class="empty">Files you download show here.</p></div>
-    <h2>Favourites <small id="favCount"></small></h2>
-    <div class="list" id="favs"><p class="empty">Tap the heart on any design to keep it here.</p></div>
-    <h2>Free tools</h2>
-    <div class="tools">
-      <a href="tools/depth.html">Depth map<span>AI, photo to relief</span></a>
+    <div class="box"><h3>Recent downloads</h3><div class="list" id="recent"><p class="empty">Files you download show here.</p></div></div>
+    <div class="box"><h3>Favourites <small id="favCount"></small></h3><div class="list" id="favs"><p class="empty">Tap the heart on any design to keep it here.</p></div></div>
+    <div class="box"><h3>Free tools</h3><div class="tl">
+      <a href="tools/depth.html">Photo to relief<span>AI depth map</span></a>
       <a href="tools/relief.html">Relief sculpt<span>3D brushes, STL</span></a>
       <a href="tools/vector.html">Photo to DXF<span>closed vectors</span></a>
       <a href="tools/upscale.html">HD upscale<span>enlarge, sharpen</span></a>
       <a href="tools/correct.html">Correction<span>straighten photo</span></a>
       <a href="tools/">All tools<span>see everything</span></a>
-    </div>
+    </div></div>
   </aside>
 </div>
+
+<dialog id="dlg" aria-labelledby="dTitle"><button class="x" id="dClose" aria-label="Close">×</button><div class="dg" id="dBody"></div></dialog>
+
+<footer class="site"><div class="wrap"><div><span class="brand">CNC <b>EDIST</b></span><p>cncedist.in · Free CNC designs and tools, made in India for CNC carvers, designers and makers.</p></div><nav aria-label="Footer"><a href="tools/">Tools</a><a href="designs.html">Designs</a><a href="guides/">Guides</a><a href="about.html">About</a><a href="credits.html">Credits</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></footer>
 <script>
 {
-const $ = id => document.getElementById(id), PER = 24;
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nice = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' });
+const num = n => n.toLocaleString('en-IN');
 let tt; const toast = m => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.append(t) } t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600) };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('cnc_' + k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('cnc_' + k, JSON.stringify(v)) } catch (e) {} } };
-let lib = [], byId = {}, kind = 'All', q = '', page = 0, favOnly = false;
+const PER = 24;
+// design types are grouped into a few clear categories (first match wins)
+const GROUPS = [['Jaali panels', 'jaali', null], ['Arch & mandir', 'mandir', /arch|mandir|mashrabiya|peacock|tree of life/i], ['Mandala', 'mandala', /mandala|lotus/i], ['Furniture', 'flat-pack', /flat-pack|sofa|\bbed\b|headboard|footboard|bench|table|stool|chair|crate|planter|finger joint|trestle|shelf|stand/i], ['Borders & corners', 'border', /border|corner/i], ['Mirror frames', 'mirror', /mirror/i], ['Parametric', 'parametric', /parametric/i], ['Patterns', 'seamless', /seamless|pattern/i], ['Silhouettes & art', 'silhouette', /silhouette|animal|floral|ornament|plant/i]];
+const ORDER = ['Parametric', 'Furniture', 'Mirror frames', 'Mandala', 'Arch & mandir', 'Borders & corners', 'Patterns', 'Silhouettes & art'];
+const groupOf = k => { for (const n of ORDER) { const g = GROUPS.find(x => x[0] === n); if (g[2].test(k)) return n } return /jaali|partition|octagon|panel/i.test(k) ? 'Jaali panels' : 'Other' };
+const subOf = k => k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 };
+const DAY = new Date().toISOString().slice(0, 10);
+const clean = t => t.replace(/^#\d+\s*/, '');
+let lib = [], byId = {}, todayItems = [], seq = 0;
+const P = new URLSearchParams(location.search);
+let st = { q: P.get('q') || '', g: P.get('g') || 'All', k: P.get('k') || 'All', p: Math.max(0, (+P.get('p') || 1) - 1), s: P.get('s') || 'rec', fav: P.get('fav') === '1' };
 let favs = new Set(store.get('favs', [])), recent = store.get('recent', []);
-const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>';
-function card(m) {
-  const links = m.files.zip ? `<a href="${esc(m.files.zip)}" download data-id="${esc(m.id)}">Download</a>` : ['dxf', 'svg', 'ai'].map(k => `<a href="${esc(m.files[k])}" download data-id="${esc(m.id)}">${k.toUpperCase()}</a>`).join('');
-  const title = m.title.replace(/^#\d+\s*/, '').split(' · ');
-  return `<article class="item"><div class="th"><img loading="lazy" src="${esc(m.files.png)}" alt="${esc(m.title.replace(/^#\d+\s*/, ''))}"></div>
-  <div><h3>${esc(title.slice(0, 2).join(' · '))}</h3><p>${esc(m.width_mm)}×${esc(m.height_mm)} mm · ${esc(m.holes)} cut-outs</p>${m.credit ? `<p class="cr"><a href="credits.html">${esc(m.credit)}</a></p>` : ''}
-  <div class="row"><b>Free</b><div class="dl">${links}</div></div></div>
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>';
+const links = (m, cls = '') => m.files.zip ? `<a class="one ${cls}" href="${esc(m.files.zip)}" download data-id="${esc(m.id)}">Download DXF · SVG · AI</a>` : ['dxf', 'svg', 'ai'].map(k => `<a class="${cls}" href="${esc(m.files[k])}" download data-id="${esc(m.id)}">${k.toUpperCase()}</a>`).join('');
+function prep(x) { x._g = groupOf(x.kind || ''); x._k = subOf(x.kind || 'Other'); x._s = (x.title + ' ' + x.kind + ' ' + (x.style || '') + ' ' + x._g).toLowerCase(); x._r = hash(x.id + DAY); x._n = seq++; byId[x.id] = x; return x }
+function card(m, isNew) {
+  const t = clean(m.title).split(' · ');
+  return `<article class="item"><button class="open" data-open="${esc(m.id)}" aria-label="Open ${esc(clean(m.title))}"><div class="th"><img loading="lazy" decoding="async" src="${esc(m.files.png)}" alt="${esc(clean(m.title))}"></div></button>${isNew ? '<span class="newtag">NEW</span>' : ''}
+  <div class="body"><h3>${esc(t.slice(0, 2).join(' · '))}</h3><p>${esc(m.width_mm)}×${esc(m.height_mm)} mm · ${esc(m.holes)} cut-outs</p>${m.credit ? `<p class="cr"><a href="credits.html">${esc(m.credit)}</a></p>` : ''}
+  <div class="dl">${m.files.zip ? `<a class="one" href="${esc(m.files.zip)}" download data-id="${esc(m.id)}">Download</a>` : links(m)}</div></div>
   <button class="fav" data-fav="${esc(m.id)}" aria-pressed="${favs.has(m.id)}" aria-label="Favourite">${heart}</button></article>`;
 }
 function side(list, el, emptyText) {
-  el.innerHTML = list.length ? list.slice(0, 6).map(m => `<div class="li"><div class="th"><img loading="lazy" src="${esc(m.files.png)}" alt=""></div><div><b>${esc(m.title.replace(/^#\d+\s*/, ''))}</b><small>${esc(m.width_mm)}×${esc(m.height_mm)} mm</small></div></div>`).join('') : `<p class="empty">${emptyText}</p>`;
+  el.innerHTML = list.length ? list.slice(0, 6).map(m => `<button class="li" data-open="${esc(m.id)}"><div class="th"><img loading="lazy" src="${esc(m.files.png)}" alt=""></div><div><b>${esc(clean(m.title))}</b><small>${esc(m.width_mm)}×${esc(m.height_mm)} mm</small></div></button>`).join('') : `<p class="empty">${emptyText}</p>`;
 }
 function renderSide() {
   side(recent.map(r => byId[r]).filter(Boolean), $('recent'), 'Files you download show here.');
@@ -255,49 +258,110 @@ function renderSide() {
   $('favCount').textContent = favs.size ? favs.size + ' saved' : '';
   const today = new Date().toDateString(), c = store.get('dlc', { d: '', n: 0 }); $('dlToday').textContent = c.d === today ? c.n : 0;
 }
-function list() { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return lib.filter(x => (!favOnly || favs.has(x.id)) && (kind === 'All' || x.kind === kind) && w.every(t => x.title.toLowerCase().includes(t))) }
-function render() {
-  const L = list(), pages = Math.max(1, Math.ceil(L.length / PER)); page = Math.min(page, pages - 1);
-  $('page').textContent = `Page ${page + 1}`;
-  $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
-  $('lib').innerHTML = L.length ? L.slice(page * PER, page * PER + PER).map(card).join('') : `<p class="empty">${favOnly ? 'No favourites yet. Tap the heart on a design.' : 'No designs match.'}</p>`;
+function filtered() {
+  const w = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const L = lib.filter(x => (!st.fav || favs.has(x.id)) && (st.g === 'All' || x._g === st.g) && (st.k === 'All' || x._k === st.k) && w.every(t => x._s.includes(t)));
+  if (st.s === 'rec') L.sort((a, b) => a._r - b._r); else if (st.s === 'new') L.sort((a, b) => b._n - a._n); else L.sort((a, b) => clean(a.title).localeCompare(clean(b.title)));
+  return L;
 }
+function chips() {
+  const cnt = {}; lib.forEach(x => cnt[x._g] = (cnt[x._g] || 0) + 1);
+  const gs = GROUPS.map(g => g[0]).concat(cnt.Other ? ['Other'] : []).filter(g => cnt[g]);
+  $('cats').innerHTML = `<button class="chip" data-g="All" aria-pressed="${st.g === 'All'}">All<small>${num(lib.length)}</small></button>` + gs.map(g => `<button class="chip" data-g="${esc(g)}" aria-pressed="${st.g === g}">${esc(g)}<small>${num(cnt[g])}</small></button>`).join('');
+  if (st.g === 'All') { $('subs').hidden = true; return }
+  const kc = {}; lib.forEach(x => { if (x._g === st.g) kc[x._k] = (kc[x._k] || 0) + 1 });
+  const ks = Object.keys(kc).sort((a, b) => kc[b] - kc[a]);
+  $('subs').hidden = ks.length < 2;
+  $('subs').innerHTML = `<button class="chip" data-k="All" aria-pressed="${st.k === 'All'}">All ${esc(st.g.toLowerCase())}</button>` + ks.map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.k === k}">${esc(k)}<small>${num(kc[k])}</small></button>`).join('');
+}
+function pager(pages) {
+  const p = st.p, b = (i, t = i + 1) => `<button data-p="${i}"${i === p ? ' aria-current="page"' : ''}>${t}</button>`;
+  if (pages < 2) { $('pager').innerHTML = ''; return }
+  const set = [...new Set([0, p - 1, p, p + 1, pages - 1])].filter(i => i >= 0 && i < pages).sort((a, c) => a - c);
+  let h = `<button data-p="${p - 1}"${p === 0 ? ' disabled' : ''}>← Prev</button>`, last = -1;
+  set.forEach(i => { if (i - last > 1) h += '<span>…</span>'; h += b(i); last = i });
+  $('pager').innerHTML = h + `<button data-p="${p + 1}"${p >= pages - 1 ? ' disabled' : ''}>Next →</button>`;
+}
+function intro() {
+  const el = $('catIntro'); if (st.g === 'All' || st.fav) { el.hidden = true; return }
+  const g = GROUPS.find(x => x[0] === st.g), key = (st.k !== 'All' ? st.k : g ? g[1] : st.g).toLowerCase();
+  const a = [...document.querySelectorAll('#catinfo article')].find(a => a.dataset.keys.split('|').some(w => key.includes(w) || w.includes(key)));
+  if (!a) { el.hidden = true; return } el.textContent = a.querySelector('p').textContent; el.hidden = false;
+}
+function syncUrl() {
+  const u = new URLSearchParams(); if (st.q) u.set('q', st.q); if (st.g !== 'All') u.set('g', st.g); if (st.k !== 'All') u.set('k', st.k); if (st.p) u.set('p', st.p + 1); if (st.s !== 'rec') u.set('s', st.s); if (st.fav) u.set('fav', '1');
+  const d = new URLSearchParams(location.search).get('d'); if (d) u.set('d', d);
+  history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : ''));
+}
+function render(scroll) {
+  const L = filtered(), pages = Math.max(1, Math.ceil(L.length / PER)); st.p = Math.min(st.p, pages - 1);
+  const plain = !st.q && st.g === 'All' && !st.fav && st.p === 0;
+  $('todayBox').hidden = !(plain && todayItems.length);
+  $('libH').textContent = st.fav ? 'Your favourites' : st.q ? `Results for “${st.q}”` : st.k !== 'All' ? st.k : st.g !== 'All' ? st.g : 'All designs';
+  $('count').textContent = L.length ? `${num(st.p * PER + 1)}–${num(Math.min(L.length, st.p * PER + PER))} of ${num(L.length)} designs` : '';
+  $('lib').innerHTML = L.length ? L.slice(st.p * PER, st.p * PER + PER).map(m => card(m)).join('') : `<p class="empty">${st.fav ? 'No favourites yet. Tap the heart on a design to keep it here.' : lib.length ? 'No designs match. Try a shorter word, like “arch” or “600”.' : 'Loading designs…'}</p>`;
+  pager(pages); chips(); intro(); syncUrl();
+  $('favLink').setAttribute('aria-pressed', st.fav);
+  if (scroll) $('library').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// design detail
+function openD(id, push) {
+  const m = byId[id]; if (!m) return;
+  const t = clean(m.title), sim = lib.filter(x => x._k === m._k && x.id !== m.id).sort((a, b) => a._r - b._r).slice(0, 6);
+  $('dBody').innerHTML = `<div class="pv"><div class="th"><img src="${esc(m.files.png)}" alt="${esc(t)}"></div></div>
+  <div class="info"><span class="kind">${esc(m._k || m.kind)}</span><h2 id="dTitle">${esc(t)}</h2>
+  <dl><dt>Size</dt><dd>${esc(m.width_mm)} × ${esc(m.height_mm)} mm</dd><dt>Cut-outs</dt><dd>${esc(m.holes)}</dd>${m.tool_mm ? `<dt>Smallest bit</dt><dd>${esc(m.tool_mm)} mm</dd>` : ''}${m.web_mm ? `<dt>Min. wood strip</dt><dd>${esc(m.web_mm)} mm</dd>` : ''}${m.style ? `<dt>Style</dt><dd>${esc(m.style)}</dd>` : ''}${m.date ? `<dt>Added</dt><dd>${esc(nice(m.date))}</dd>` : ''}</dl>
+  ${m.credit ? `<p class="cr">Credit: <a href="credits.html">${esc(m.credit)}</a>. Keep the LICENSE.txt if you share the file.</p>` : ''}
+  <div class="dl">${links(m)}</div>
+  <p class="tip">${m.files.zip ? 'One zip with the DXF, SVG and AI files.' : 'DXF for ArtCAM, Aspire and Fusion · SVG for LightBurn · AI for Illustrator and CorelDRAW.'} Free download with Google sign-in.</p>
+  <div class="acts"><button data-fav="${esc(m.id)}" aria-pressed="${favs.has(m.id)}">${heart.replace('<svg', '<svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2.2"')} Favourite</button><button id="dShare">Copy link</button></div></div>
+  ${sim.length ? `<div class="sim"><h3>More like this</h3><div class="row">${sim.map(x => `<button data-open="${esc(x.id)}" aria-label="${esc(clean(x.title))}"><div class="th"><img loading="lazy" src="${esc(x.files.png)}" alt=""></div></button>`).join('')}</div></div>` : ''}`;
+  const u = new URLSearchParams(location.search); u.set('d', id);
+  if (push !== false) history[$('dlg').open ? 'replaceState' : 'pushState']({ d: id }, '', location.pathname + '?' + u);
+  if (!$('dlg').open) $('dlg').showModal();
+  $('dlg').scrollTop = 0; $('dBody').querySelector('.info').scrollTop = 0;
+  $('dShare').onclick = () => { const l = location.origin + location.pathname + '?d=' + encodeURIComponent(id); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast('Link copied'), () => prompt('Copy this link', l)) };
+}
+function closeD() { if (!$('dlg').open) return; $('dlg').close(); if (history.state && history.state.d) history.back(); else { const u = new URLSearchParams(location.search); u.delete('d'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')) } }
+$('dClose').onclick = closeD;
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeD() });
+$('dlg').addEventListener('cancel', e => { e.preventDefault(); closeD() });
+addEventListener('popstate', () => { const d = new URLSearchParams(location.search).get('d'); if (d && byId[d]) openD(d, false); else if ($('dlg').open) $('dlg').close() });
+const wantD = P.get('d');
+const tryOpen = () => { if (wantD && byId[wantD] && !$('dlg').open && !tryOpen.done) { tryOpen.done = true; openD(wantD, false) } };
+// load: today's small manifest first, then the main library, then the extra parts as they arrive
+$('q').value = st.q; $('sort').value = st.s;
 fetch('designs/manifest.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
-  const d = m[0] && m[0].date; if (!d) return; const items = m.filter(x => x.date === d); items.forEach(x => byId[x.id] = x);
-  $('todayDate').textContent = nice(d); $('today').innerHTML = items.map(card).join(''); renderSide();
-}).catch(() => { $('todayH').hidden = true });
+  const d = m[0] && m[0].date; m.forEach(prep);
+  if (d) { todayItems = m.filter(x => x.date === d); $('todayDate').textContent = nice(d); $('today').innerHTML = todayItems.map(x => card(x, true)).join('') }
+  renderSide(); tryOpen(); render();
+}).catch(() => {});
 const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/', 'https://maharana7501.github.io/cnc-design-4/'];
 const loadPart = P => fetch(P + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, P + v])) }))).catch(() => []);
-const loadLib = () => Promise.all([
-  fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()),
-  ...PARTS.map(loadPart)
-]).then(ls => [].concat(...ls));
-loadLib().then(m => {
-  lib = m; m.forEach(x => byId[x.id] = x);
-  const kinds = [...new Set(m.map(x => x.kind))], first = k => m.find(x => x.kind === k);
-  $('cats').innerHTML = `<button class="cat" data-k="All" aria-pressed="true"><div class="all">All</div><span>All designs</span></button>` + kinds.map(k => `<button class="cat" data-k="${esc(k)}" aria-pressed="false"><img loading="lazy" src="${esc(first(k).files.png)}" alt=""><span>${esc(k)}</span></button>`).join('');
-  const pick = m.filter(x => x.kind === 'Mandir Arch Jaali'); if (pick.length) $('heroImg').src = pick[Math.floor(Math.random() * Math.min(40, pick.length))].files.png;
-  render(); renderSide();
-}).catch(() => { $('lib').innerHTML = '<p class="empty">Could not load designs.</p>' });
-const intro = k => { const el = $('catIntro'); if (k === 'All') { el.hidden = true; return } const lk = k.toLowerCase();
-  const a = [...document.querySelectorAll('#catinfo article')].find(a => a.dataset.keys.split('|').some(w => lk.includes(w)));
-  if (!a) { el.hidden = true; return } el.textContent = a.querySelector('p').textContent; el.hidden = false };
-$('cats').onclick = e => { const b = e.target.closest('.cat'); if (!b) return; kind = b.dataset.k; intro(kind); favOnly = false; page = 0; [...$('cats').children].forEach(c => c.setAttribute('aria-pressed', c === b)); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
-let tm; $('q').oninput = e => { q = e.target.value; page = 0; clearTimeout(tm); tm = setTimeout(render, 150) };
-$('qbtn').onclick = e => { e.preventDefault(); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
-$('prev').onclick = () => { page--; render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
-$('next').onclick = () => { page++; render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
-$('favLink').onclick = e => { e.preventDefault(); favOnly = true; kind = 'All'; page = 0; [...$('cats').children].forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'All')); render(); $('library').scrollIntoView({ behavior: 'smooth' }) };
+let rt; const add = l => { l.forEach(x => lib.push(prep(x))); $('total').textContent = num(lib.length) + '+'; renderSide(); tryOpen(); clearTimeout(rt); rt = setTimeout(render, 60) };
+const main = fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()).then(add).catch(() => { if (!lib.length) $('lib').innerHTML = '<p class="empty">Could not load designs. Please refresh the page.</p>' });
+main.then(() => PARTS.forEach(p => loadPart(p).then(add)));
+// filters
+$('cats').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; st.g = b.dataset.g; st.k = 'All'; st.fav = false; st.p = 0; render(true) };
+$('subs').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; st.k = b.dataset.k; st.p = 0; render(true) };
+let tm; $('q').oninput = e => { st.q = e.target.value.trim(); st.p = 0; clearTimeout(tm); tm = setTimeout(() => render(), 180) };
+$('sform').onsubmit = e => { e.preventDefault(); st.q = $('q').value.trim(); st.p = 0; $('q').blur(); render(true) };
+$('sort').onchange = e => { st.s = e.target.value; st.p = 0; render(true) };
+$('pager').onclick = e => { const b = e.target.closest('[data-p]'); if (!b || b.disabled) return; st.p = +b.dataset.p; render(true) };
+$('favLink').onclick = () => { st.fav = !st.fav; st.g = 'All'; st.k = 'All'; st.p = 0; render(true) };
 document.addEventListener('click', e => {
-  const f = e.target.closest('[data-fav]'); if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store.set('favs', [...favs]); document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => b.setAttribute('aria-pressed', favs.has(id))); renderSide(); return }
+  const o = e.target.closest('[data-open]'); if (o) { openD(o.dataset.open); return }
+  const f = e.target.closest('[data-fav]'); if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store.set('favs', [...favs]); document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => b.setAttribute('aria-pressed', favs.has(id))); toast(favs.has(id) ? 'Saved to favourites' : 'Removed from favourites'); renderSide(); if (st.fav) render(); return }
   const a = e.target.closest('a[data-id]'); if (a && !window.cncUser) { e.preventDefault(); window.cncAskSignIn ? window.cncAskSignIn() : window.cncSignIn && window.cncSignIn(); return }
   if (a) { const id = a.dataset.id; recent = [id, ...recent.filter(r => r !== id)].slice(0, 12); store.set('recent', recent);
     const today = new Date().toDateString(), c = store.get('dlc', { d: '', n: 0 }); store.set('dlc', c.d === today ? { d: today, n: c.n + 1 } : { d: today, n: 1 }); renderSide() }
 });
-$('gsign').onclick = () => window.cncUser ? window.cncSignOut() : window.cncSignIn && window.cncSignIn();
-document.addEventListener('cnc-auth', e => { const u = e.detail, av = document.querySelector('.profile .avatar'), nm = document.querySelector('.profile b'), sm = document.querySelector('.profile small');
-  if (!u) return; av.replaceChildren(); if (u.photoURL) { const im = document.createElement('img'); im.src = u.photoURL; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.cssText = 'width:100%;height:100%;border-radius:50%'; av.append(im) } else av.textContent = (u.displayName || u.email || '?')[0].toUpperCase();
-  nm.textContent = u.displayName || 'Member'; sm.textContent = u.email || ''; $('gsign').lastChild.textContent = 'Sign out'; $('mini').textContent = (u.displayName || u.email || '?')[0].toUpperCase() });
+const signTap = () => window.cncUser ? window.cncSignOut() : window.cncSignIn && window.cncSignIn();
+$('gsign').onclick = signTap; $('gsign2').onclick = signTap;
+document.addEventListener('cnc-auth', e => { const u = e.detail, av = $('avatar');
+  if (!u) { av.textContent = '?'; $('meName').textContent = 'Guest'; $('meSub').textContent = 'Sign in to download and save favourites on every device'; $('gsign2').querySelector('span').textContent = 'Sign in with Google'; $('gsign').querySelector('span').textContent = 'Sign in'; return }
+  av.replaceChildren(); if (u.photoURL) { const im = document.createElement('img'); im.src = u.photoURL; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.cssText = 'width:100%;height:100%'; av.append(im) } else av.textContent = (u.displayName || u.email || '?')[0].toUpperCase();
+  $('meName').textContent = u.displayName || 'Member'; $('meSub').textContent = u.email || ''; $('gsign2').querySelector('span').textContent = 'Sign out'; $('gsign').querySelector('span').textContent = 'Sign out' });
 }
 </script>
 </body>

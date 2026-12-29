@@ -11,152 +11,147 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CNC Edist – free AI relief, photo to DXF and CNC jaali designs</title>
-<meta name="description" content="CNC Edist turns any photo into a carvable 3D relief or a clean DXF, free. Plus CNC jaali, mandir arch, partition and mandala designs in DXF, SVG and AI for wood router and laser.">
-<meta property="og:title" content="CNC Edist – free CNC relief and design platform">
-<meta property="og:description" content="Photo to relief, photo to DXF, relief sculpt and free CNC jaali designs.">
+<title>CNC Edist – free CNC jaali designs (DXF, SVG, AI), photo to relief and photo to DXF</title>
+<meta name="description" content="CNC Edist: 30,000+ free CNC jaali, mandir arch, partition, mandala, border and furniture designs in DXF, SVG and AI, new every day. Plus free tools: photo to 3D relief, photo to DXF and relief STL.">
+<meta name="theme-color" content="#e22428">
+<meta property="og:title" content="CNC Edist – free CNC designs and tools">
+<meta property="og:description" content="Free jaali, mandir arch and mandala designs in DXF, SVG and AI. Photo to relief and photo to DXF tools.">
 <meta property="og:image" content="assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=202612291300">
 <style>
-:root{--ink:#0f1733;--mute:#5b6477;--bg:#f3f6fb;--line:#e3e9f3;--blue:#2563eb;--blue2:#1d4ed8;--sky:#e8f0ff;--orange:#f97316;--gold:#f5b301;--green:#16a34a;--red:#ef4444}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(rgba(37,99,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.055) 1px,transparent 1px);background-size:34px 34px}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-/* decorations: glossy spheres and stripes, as in the CNC Edist videos */
-.ball{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#cfe0ff 0,#5b8cff 14%,#2563eb 42%,#0f2a7a 100%);box-shadow:0 30px 60px rgba(15,42,122,.25)}
-.ball.g{background:radial-gradient(circle at 32% 28%,#fff6cf 0,#ffd34d 18%,#e0a400 52%,#7a5200 100%);box-shadow:0 10px 24px rgba(122,82,0,.25)}
-.dash{position:absolute;height:14px;border-radius:9px;transform:rotate(-35deg);pointer-events:none}
-.d-r{background:var(--red)}.d-b{background:var(--blue)}.d-g{background:var(--green)}.d-y{background:var(--gold)}
-@keyframes float{50%{transform:translateY(-14px)}}
-.ball{animation:float 6s ease-in-out infinite}.ball.g{animation-duration:4.5s}
-@media(prefers-reduced-motion:reduce){.ball{animation:none}}
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.hero>.wrap{position:relative;z-index:1}
-.nav{display:flex;align-items:center;gap:22px;margin-top:20px;background:#fff;border-radius:999px;padding:10px 12px 10px 22px;box-shadow:0 14px 34px rgba(15,23,51,.09);max-width:1180px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.logo svg{width:30px;height:30px}
-.logo b{color:var(--blue)}
-.links{display:flex;gap:24px;font-size:15px;font-weight:500}
-.links a{text-decoration:none;color:var(--mute)}
-.links a:hover{color:var(--blue)}
-.right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.pill{display:flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;background:var(--sky)}
-.signin{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-.signin svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:40px;padding-bottom:90px}
-.ep{display:inline-block;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.04em;font-size:clamp(13px,1.3vw,16px);border-radius:999px;padding:8px 22px;box-shadow:0 10px 22px rgba(249,115,22,.35);margin-bottom:22px;text-transform:uppercase}
-h1{font-size:clamp(38px,6.4vw,88px);line-height:1.04;font-weight:800;margin:0 0 18px;letter-spacing:-.025em;max-width:20ch}
-h1 span{color:var(--blue)}
-.sub{font-size:clamp(17px,1.7vw,23px);color:var(--mute);font-weight:500;margin:0 0 34px;max-width:44ch}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.try{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:clamp(17px,1.5vw,20px);border-radius:999px;padding:16px 38px;box-shadow:0 14px 30px rgba(37,99,235,.35)}
-.try:hover{background:var(--blue2)}
-.ghost{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:clamp(16px,1.4vw,19px);border-radius:999px;padding:16px 30px;background:#fff;box-shadow:0 8px 22px rgba(15,23,51,.08)}
-.ghost:hover{color:var(--blue)}
-.tag{margin-top:40px;color:var(--mute);font-size:15px}
-/* stats */
-.stats{background:#fff;border-radius:24px;margin-top:-50px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));box-shadow:0 18px 40px rgba(15,23,51,.08)}
-.stat{padding:22px 18px;text-align:center;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-size:clamp(24px,3vw,36px);color:var(--ink);line-height:1.15;font-weight:800}
-.stat:nth-child(odd) b{color:var(--blue)}
-.stat span{color:var(--mute);font-size:14px}
-section{padding-top:84px}
-.chip{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 14px;margin-bottom:12px}
-h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;font-weight:800}
-h2 span{color:var(--blue)}
-.lead{color:var(--mute);margin:0 0 30px;max-width:60ch;font-size:17px}
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.tool{background:#fff;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 28px rgba(15,23,51,.06)}
-.tool:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(37,99,235,.16)}
-.tool .img{aspect-ratio:4/3;background:#0f1733;overflow:hidden}
+/* hero: peach with soft sunburst, like the stories */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff6ee 0,#fde4d3 48%,#f9caa9 100%)}
+.hero::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.42) 0 6.43deg,rgba(255,255,255,0) 6.43deg 12.86deg);pointer-events:none;-webkit-mask:radial-gradient(circle at 50% 50%,#000 0,#000 30%,transparent 62%);mask:radial-gradient(circle at 50% 50%,#000 0,#000 30%,transparent 62%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:30px;padding-top:56px;padding-bottom:70px}
+.hero h1{font-size:clamp(46px,7.2vw,96px);line-height:.98;font-weight:900;margin:16px 0 18px;letter-spacing:-.045em}
+.hero h1 .pill{border-radius:clamp(12px,1.6vw,22px);padding:.02em .22em .08em;margin-top:.08em;display:inline-block}
+.hero .kinds{color:var(--sub);font-weight:600;font-size:clamp(16px,1.6vw,20px);margin:0 0 24px}
+.hero .search{max-width:560px;margin-bottom:18px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.fan{position:relative;height:clamp(340px,40vw,520px)}
+.fan figure{position:absolute;margin:0;background:#fff;border-radius:24px;padding:12px;box-shadow:0 26px 50px rgba(140,70,45,.28)}
+.fan img{display:block;border-radius:14px;width:100%;height:auto}
+.fan .c1{width:46%;left:0;top:18%;transform:rotate(-8deg)}
+.fan .c3{width:38%;right:0;top:14%;transform:rotate(8deg)}
+.fan .c2{width:44%;left:28%;top:0;z-index:2}
+.fan .sticker{position:absolute;right:4%;bottom:8%;z-index:3;font-size:clamp(14px,1.6vw,20px);padding:8px 16px;transform:rotate(-9deg)}
+/* count strip */
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:24px;box-shadow:var(--sh);margin-top:-36px;position:relative;z-index:2}
+.counts div{padding:22px 16px;text-align:center;border-right:1px solid var(--line)}
+.counts div:last-child{border:0}
+.counts b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1.15}
+.counts div:nth-child(odd) b{color:var(--red)}
+.counts span{color:var(--sub);font-size:14px}
+section.s{padding-top:80px}
+.row{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.row .lead{margin:0}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,46%),1fr));gap:16px}
+.cat{background:#fff;border-radius:22px;padding:12px;text-decoration:none;box-shadow:0 6px 18px rgba(150,70,50,.08);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.cat:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.cat .th{aspect-ratio:4/3;border-radius:14px}
+.cat b{font-size:16.5px;font-weight:800;margin:10px 4px 0}
+.cat small{color:var(--sub);font-size:13px;margin:0 4px 4px}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tool{background:#fff;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(150,70,50,.08);transition:transform .18s,box-shadow .18s}
+.tool:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.tool .img{aspect-ratio:16/10;background:var(--ink);overflow:hidden}
 .tool .img img{width:100%;height:100%;object-fit:cover;display:block}
-.tool .body{padding:18px 22px 22px}
-.tool h3{margin:0 0 6px;font-size:20px;font-weight:700}
-.tool p{margin:0 0 14px;color:var(--mute);font-size:14.5px}
-.tool .go{color:var(--blue);font-weight:600;font-size:14.5px}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
-.more a{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:18px 20px;text-decoration:none;box-shadow:0 10px 28px rgba(15,23,51,.06)}
-.more .ic{width:50px;height:50px;border-radius:16px;background:var(--sky);display:grid;place-items:center;flex:none}
-.more .ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.more b{display:block;font-size:16.5px}
-.more span{color:var(--mute);font-size:14px}
-.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.strip a{background:#fff;border-radius:18px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 22px rgba(15,23,51,.06);transition:transform .2s}
-.strip a:hover{transform:translateY(-3px)}
-.strip img{width:84%;height:84%;object-fit:contain}
-.row{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:12px 24px;margin-bottom:30px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.step{background:#fff;border-radius:22px;padding:26px;box-shadow:0 10px 28px rgba(15,23,51,.06)}
-.step i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font-weight:800;margin-bottom:14px;background:radial-gradient(circle at 32% 28%,#9ab9ff,#2563eb 55%,#0f2a7a)}
-.step:nth-child(2) i{background:radial-gradient(circle at 32% 28%,#fff1b8,#f5b301 55%,#7a5200)}
-.step:nth-child(3) i{background:radial-gradient(circle at 32% 28%,#a7f0c0,#16a34a 55%,#0b4f25)}
-.step h3{margin:0 0 6px;font-size:18px}
-.step p{margin:0;color:var(--mute);font-size:14.5px}
-.band{margin-top:90px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:50px;padding-bottom:50px;position:relative;z-index:1}
-.band h2{margin:0}
-.band h2 span{color:#7aa2ff}
-.band p{margin:6px 0 0;color:#b9c3dc}
-.band a{background:var(--orange);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 28px}
-footer{background:#0a1028;color:#8f9abb;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:36px}
-footer a{color:#fff;text-decoration:none;margin-right:16px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:9}
-[hidden]{display:none!important}
-@media(max-width:980px){.links{display:none}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.hide-m{display:none}}
-@media(max-width:640px){.pill{display:none}.signin span{display:none}.nav{padding-left:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--line)}.tools,.more,.steps{grid-template-columns:minmax(0,1fr)}.try,.ghost{width:100%;justify-content:center}}
+.tool .body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tool h3{margin:0 0 6px;font-size:20px;font-weight:800}
+.tool p{margin:0 0 14px;color:var(--sub);font-size:14.5px}
+.tool .go{margin-top:auto;color:var(--red);font-weight:800;font-size:14.5px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.more a{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px 20px;text-decoration:none;box-shadow:0 6px 18px rgba(150,70,50,.08)}
+.more a:hover b{color:var(--red)}
+.ic{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,var(--red),var(--dred));display:grid;place-items:center;flex:none;box-shadow:0 8px 16px rgba(226,36,40,.25)}
+.ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.more b{display:block;font-size:16.5px;font-weight:800}
+.more span{color:var(--sub);font-size:14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:#fff;border-radius:22px;padding:26px;box-shadow:0 6px 18px rgba(150,70,50,.08)}
+.step i{font-style:normal;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#fff;font-weight:900;font-size:20px;margin-bottom:14px;background:linear-gradient(180deg,var(--red),var(--dred));box-shadow:0 0 0 4px #fff,0 0 0 6px var(--peach)}
+.step h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.step p{margin:0;color:var(--sub);font-size:14.5px}
+/* guides band */
+.band{margin-top:80px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:linear-gradient(180deg,var(--red),var(--dred));opacity:.9}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:54px;padding-bottom:54px;position:relative;z-index:1}
+.band h2{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:900;line-height:1.1}
+.band p{margin:8px 0 0;color:#d9c7c2}
+.band + footer.site{margin-top:0}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:34px}.hero .search{margin-left:auto;margin-right:auto}.hero .ctas,.hero .fmt{justify-content:center}.fan{max-width:560px;width:100%;margin:10px auto 0;height:min(84vw,460px)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.counts div:nth-child(2){border-right:0}.counts div:nth-child(-n+2){border-bottom:1px solid var(--line)}.tools,.more,.steps{grid-template-columns:minmax(0,1fr)}.hero .ctas .btn{flex:1}.search button{padding:0 16px}section.s{padding-top:60px}}
 </style>
-<script type="module" src="auth.js?v=202612141708"></script>
+<script type="module" src="auth.js?v=202612291300"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3019218104467025" crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="hero">
-  <i class="ball" style="width:min(300px,30vw);height:min(300px,30vw);right:-4vw;bottom:6vh" aria-hidden="true"></i>
-  <i class="ball" style="width:44px;height:44px;right:7vw;top:20vh" aria-hidden="true"></i>
-  <i class="ball g" style="width:36px;height:36px;right:15vw;top:44vh" aria-hidden="true"></i>
-  <i class="ball g hide-m" style="width:64px;height:64px;left:4vw;bottom:10vh" aria-hidden="true"></i>
-  <i class="dash d-r" style="width:150px;left:-30px;top:58vh" aria-hidden="true"></i>
-  <i class="dash d-b" style="width:170px;left:-30px;top:calc(58vh + 34px)" aria-hidden="true"></i>
-  <i class="dash d-g hide-m" style="width:130px;right:9vw;top:30vh" aria-hidden="true"></i>
-  <i class="dash d-y hide-m" style="width:130px;right:8vw;top:calc(30vh + 34px)" aria-hidden="true"></i>
-  <div class="wrap nav">
-    <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L14 5" stroke="#ef4444" stroke-width="4.2" stroke-linecap="round"/><path d="M12 27L21 5" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round"/><path d="M19 27L28 5" stroke="#f5b301" stroke-width="4.2" stroke-linecap="round"/></svg><span>CNC <b>Edist</b></span></a>
-    <nav class="links"><a href="tools/">AI Tools</a><a href="designs.html">Designs</a><a href="tools/depth.html">Photo to Relief</a><a href="tools/vector.html">Photo to DXF</a><a href="guides/">Guides</a><a href="about.html">About</a></nav>
-    <div class="right">
-      <a class="pill" href="designs.html">Free designs</a>
-      <button class="signin" id="gsign"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in</span></button>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="CNC Edist home">CNC <b>EDIST</b></a>
+  <nav aria-label="Main"><a href="designs.html">Designs</a><a href="tools/">Free tools</a><a href="tools/depth.html">Photo to Relief</a><a href="tools/vector.html">Photo to DXF</a><a href="guides/">Guides</a><a href="about.html">About</a></nav>
+  <div class="act"><button class="signin" id="gsign"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in</span></button></div>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="sticker">New designs every day</span>
+      <h1>FREE CNC<br><span class="pill">DESIGNS</span></h1>
+      <p class="kinds">Jaali · Mandir arch · Mandala · Border · Furniture</p>
+      <form class="search" action="designs.html" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input name="q" type="search" placeholder="Search: mandir arch, mandala, 600 mm…" aria-label="Search designs"><button>Search</button></form>
+      <div class="fmt" aria-label="File formats"><span>DXF</span><span>SVG</span><span>AI</span></div>
+      <div class="ctas"><a class="btn red" href="designs.html">Browse designs <span aria-hidden="true">→</span></a><a class="btn dark" href="tools/depth.html">Photo to 3D relief</a></div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <figure class="c1"><img src="assets/hero_card1.webp" alt="" width="460" height="460"></figure>
+      <figure class="c3"><img src="assets/hero_card3.webp" alt="" width="364" height="520"></figure>
+      <figure class="c2"><img src="assets/hero_card2.webp" alt="" width="372" height="620" fetchpriority="high"></figure>
+      <span class="sticker">Roz naye</span>
     </div>
   </div>
-  <div class="wrap center">
-    <span class="ep">Free CNC platform</span>
-    <h1>Photo to <span>3D Relief</span> &amp; DXF</h1>
-    <p class="sub">AI depth maps, relief sculpting with STL export, photo to DXF, and ready jaali designs. Free, in your browser.</p>
-    <div class="ctas"><a class="try" href="tools/depth.html">Try free <span aria-hidden="true">→</span></a><a class="ghost" href="designs.html">Browse designs</a></div>
-    <p class="tag">Made in India for CNC carvers, designers and makers</p>
-      </div>
-</header>
+</section>
 
 <div class="wrap">
-  <div class="stats">
-    <div class="stat"><b>Designs</b><span>jaali, arch, mandala, border</span></div>
-    <div class="stat"><b>AI tools</b><span>run in your browser</span></div>
-    <div class="stat"><b>DXF · SVG · AI</b><span>STL and 16-bit PNG</span></div>
-    <div class="stat"><b>Free</b><span>with Google sign-in</span></div>
+  <div class="counts">
+    <div><b>30,000+</b><span>free designs</span></div>
+    <div><b>DXF · SVG · AI</b><span>in millimetres</span></div>
+    <div><b>Daily</b><span>new designs every morning</span></div>
+    <div><b>Free tools</b><span>relief, DXF, STL</span></div>
   </div>
 
-  <section id="tools">
-    <span class="chip">Free tools</span>
-    <h2>AI tools for <span>CNC carving</span></h2>
+  <section class="s" id="new">
+    <div class="row"><div><span class="eyebrow">Fresh today</span><h2 class="h2">New <span class="pill">today</span></h2><p class="lead" id="newDate">Made this morning, ready for a 6 mm bit.</p></div><a class="btn light" href="designs.html">See all designs →</a></div>
+    <div class="grid" id="today"></div>
+  </section>
+
+  <section class="s" id="categories">
+    <span class="eyebrow">Library</span>
+    <h2 class="h2">Pick a <span class="pill">category</span></h2>
+    <p class="lead">Partitions, mandir arches, mandalas, borders, furniture parts and more. Every file is drawn to size in millimetres.</p>
+    <div class="cats">
+      <a class="cat" href="designs.html?g=Jaali+panels"><div class="th"><img loading="lazy" src="designs/library/21/5046-partition-jaali-sunburst.png" alt=""></div><b>Jaali panels</b><small>Partitions, octagon, square</small></a>
+      <a class="cat" href="designs.html?g=Arch+%26+mandir"><div class="th"><img loading="lazy" src="designs/library/39/9699-arch-door-jaali-eight-point-star-diamond-trellis.png" alt=""></div><b>Arch &amp; mandir</b><small>Puja room, arch doors</small></a>
+      <a class="cat" href="designs.html?g=Mandala"><div class="th"><img loading="lazy" src="designs/library/02/0397-round-mandala-jaali-16-fold-mandala.png" alt=""></div><b>Mandala</b><small>Round and lotus jaali</small></a>
+      <a class="cat" href="designs.html?g=Furniture"><div class="th"><img loading="lazy" src="designs/library/89/22099-flat-pack-chair-slat-back-15-mm-sheet.png" alt=""></div><b>Furniture</b><small>Flat-pack, sofa, bed</small></a>
+      <a class="cat" href="designs.html?g=Borders+%26+corners"><div class="th"><img loading="lazy" src="designs/library/03/0749-border-strip-diamond-chain.png" alt=""></div><b>Borders &amp; corners</b><small>Strips and brackets</small></a>
+      <a class="cat" href="designs.html?g=Mirror+frames"><div class="th"><img loading="lazy" src="designs/library/90/22407-mirror-frame-oval-star-of-hexagons-band.png" alt=""></div><b>Mirror frames</b><small>Oval, round, arch</small></a>
+      <a class="cat" href="designs.html?g=Parametric"><div class="th"><img loading="lazy" src="designs/library/90/22265-parametric-wall-panel-ripple-slots.png" alt=""></div><b>Parametric</b><small>Waffle, wave, voronoi</small></a>
+      <a class="cat" href="designs.html?g=Silhouettes+%26+art"><div class="th"><img loading="lazy" src="designs/library/73/18100-silhouette-art-wooden-fence.png" alt=""></div><b>Silhouettes &amp; art</b><small>Animals, flowers, signs</small></a>
+    </div>
+  </section>
+
+  <section class="s" id="tools">
+    <span class="eyebrow">Free tools</span>
+    <h2 class="h2">AI tools for <span class="pill">CNC carving</span></h2>
     <p class="lead">Everything runs inside your browser. Your photos never leave your computer.</p>
     <div class="tools">
-      <a class="tool" href="tools/depth.html"><div class="img"><img src="assets/card_depth.jpg" alt="Grayscale depth map of a carved flower panel" loading="lazy"></div><div class="body"><h3>AI Depth Map Studio</h3><p>Photo in, grayscale relief map out, with fine carving detail. Save 16-bit PNG for ArtCAM or STL.</p><span class="go">Open tool →</span></div></a>
+      <a class="tool" href="tools/depth.html"><div class="img"><img src="assets/card_depth.jpg" alt="Grayscale depth map of a carved flower panel" loading="lazy"></div><div class="body"><h3>Photo to 3D relief</h3><p>Photo in, grayscale relief map out, with fine carving detail. Save 16-bit PNG for ArtCAM or STL.</p><span class="go">Open tool →</span></div></a>
       <a class="tool" href="tools/relief.html"><div class="img"><img src="assets/card_relief.jpg" alt="3D wood relief of a flower panel" loading="lazy"></div><div class="body"><h3>Relief sculpt</h3><p>Shape a 3D relief with raise, carve, crease, smooth and mirror brushes. Export STL and 16-bit PNG.</p><span class="go">Open tool →</span></div></a>
       <a class="tool" href="tools/vector.html"><div class="img"><img src="assets/card_dxf.jpg" alt="Round mandala jaali vector design" loading="lazy"></div><div class="body"><h3>Photo to DXF and SVG</h3><p>Clean a drawing or logo and trace it into closed cut lines in millimetres, ready for your CAM.</p><span class="go">Open tool →</span></div></a>
     </div>
@@ -166,44 +161,34 @@ footer a{color:#fff;text-decoration:none;margin-right:16px}
     </div>
   </section>
 
-  <section>
-    <div class="row"><div><span class="chip">Library</span><h2>Free <span>jaali designs</span></h2><p class="lead" style="margin-bottom:0">Partitions, mandir arches, mandalas, borders and corners. New designs every morning.</p></div><a class="btn" href="designs.html">See all designs →</a></div>
-    <div class="strip" id="strip"></div>
-  </section>
-
-  <section id="how">
-    <span class="chip">3 steps</span>
-    <h2>How it <span>works</span></h2>
-    <p class="lead">From a photo on your phone to a file your machine can cut, in three steps.</p>
+  <section class="s" id="how">
+    <span class="eyebrow">3 steps</span>
+    <h2 class="h2">How it <span class="pill">works</span></h2>
+    <p class="lead">From a photo on your phone, or a design from the library, to a file your machine can cut.</p>
     <div class="steps">
-      <div class="step"><i>1</i><h3>Upload a photo</h3><p>A carving, a statue, a drawing or a logo. Straighten or sharpen it first if you need to.</p></div>
+      <div class="step"><i>1</i><h3>Pick or upload</h3><p>Choose a ready design, or upload a carving, statue, drawing or logo. Straighten or sharpen it first if you need to.</p></div>
       <div class="step"><i>2</i><h3>Make it carvable</h3><p>Get a depth map for 3D relief, or clean vectors for 2D cutting. Fine-tune detail and size in mm.</p></div>
-      <div class="step"><i>3</i><h3>Download and cut</h3><p>Save STL, 16-bit PNG, DXF or SVG and open it in ArtCAM, Aspire, Fusion or LightBurn.</p></div>
+      <div class="step"><i>3</i><h3>Download and cut</h3><p>Save DXF, SVG, AI, STL or 16-bit PNG and open it in ArtCAM, Aspire, Fusion, CorelDRAW or LightBurn.</p></div>
     </div>
   </section>
 </div>
 
-<div class="band"><i class="ball" style="width:220px;height:220px;right:-60px;top:-80px;opacity:.9" aria-hidden="true"></i><i class="dash d-g" style="width:120px;left:-20px;bottom:30px" aria-hidden="true"></i><div class="wrap"><div><h2>Learn <span>ArtCAM</span> and CNC</h2><p>Free guides on bits, feed rate, ArtCAM, jaali cutting and 3D relief.</p></div><a href="guides/">Read the guides →</a></div></div>
+<div class="band"><div class="wrap"><div><h2>Learn ArtCAM and CNC</h2><p>Free guides on bits, feed rate, ArtCAM, jaali cutting and 3D relief.</p></div><a class="btn red" href="guides/">Read the guides →</a></div></div>
 
-<footer><div class="wrap"><div><b style="color:#fff">CNC Edist</b> · cncedist.in · Free CNC designs and tools</div><div><a href="tools/">Tools</a><a href="designs.html">Designs</a><a href="guides/">Guides</a><a href="#how">How it works</a><a href="about.html">About</a><a href="credits.html">Credits</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></footer>
+<footer class="site"><div class="wrap"><div><span class="brand">CNC <b>EDIST</b></span><p>cncedist.in · Free CNC designs and tools, made in India for CNC carvers, designers and makers.</p></div><nav aria-label="Footer"><a href="tools/">Tools</a><a href="designs.html">Designs</a><a href="guides/">Guides</a><a href="#how">How it works</a><a href="about.html">About</a><a href="credits.html">Credits</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></footer>
 <script>
 {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let tt; const toast = m => { let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.append(t) } t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600) };
 const gs = document.getElementById('gsign');
 gs.onclick = async () => { if (window.cncUser) { location.href = 'designs.html'; return } if (window.cncSignIn && await window.cncSignIn()) location.href = 'designs.html' };
-document.addEventListener('cnc-auth', e => { gs.querySelector('span').textContent = e.detail ? 'My account' : 'Sign in' });
-const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/', 'https://maharana7501.github.io/cnc-design-4/'];
-const loadPart = P => fetch(P + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, P + v])) }))).catch(() => []);
-const loadLib = () => Promise.all([
-  fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()),
-  ...PARTS.map(loadPart)
-]).then(ls => [].concat(...ls));
-loadLib().then(m => {
-  const want = ['Mandir Arch Jaali', 'Round mandala jaali', 'Partition Jaali', 'Arch Door Jaali', 'Octagon Jaali', 'Jaali panel'], pick = [];
-  want.forEach((k, i) => { const l = m.filter(x => x.kind === k); if (l.length) pick.push(l[(i * 37 + new Date().getDate() * 11) % l.length]) });
-  document.getElementById('strip').innerHTML = pick.map(x => `<a href="designs.html" title="${esc(x.title.replace(/^#\d+\s*/, ''))}"><img loading="lazy" src="${esc(x.files.png)}" alt="${esc(x.title.replace(/^#\d+\s*/, ''))}"></a>`).join('');
-}).catch(() => {});
+document.addEventListener('cnc-auth', e => { const u = e.detail; gs.querySelector('span').textContent = u ? 'My designs' : 'Sign in' });
+// today's designs come from the small daily manifest, so the home page stays light
+fetch('designs/manifest.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  const d = m[0] && m[0].date; if (!d) throw 0;
+  const items = m.filter(x => x.date === d).slice(0, 4);
+  document.getElementById('newDate').textContent = 'Made on ' + new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) + ', ready for a 6 mm bit.';
+  document.getElementById('today').innerHTML = items.map(x => `<article class="item"><a class="open" href="designs.html?d=${encodeURIComponent(x.id)}" aria-label="Open ${esc(x.title)}"><div class="th"><img loading="lazy" src="${esc(x.files.png)}" alt="${esc(x.title)}"></div></a><span class="newtag">NEW</span><div class="body"><h3>${esc(x.title.split(' · ').slice(0, 2).join(' · '))}</h3><p>${esc(x.width_mm)}×${esc(x.height_mm)} mm · ${esc(x.holes)} cut-outs</p><div class="dl"><a href="designs.html?d=${encodeURIComponent(x.id)}">DXF</a><a href="designs.html?d=${encodeURIComponent(x.id)}">SVG</a><a href="designs.html?d=${encodeURIComponent(x.id)}">AI</a></div></div></article>`).join('');
+}).catch(() => { document.getElementById('new').hidden = true });
 }
 </script>
 </body>
