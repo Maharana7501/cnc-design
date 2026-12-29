@@ -55,7 +55,7 @@ html[data-gate]:not([data-authed]) body>*:not(#cnc-gate){visibility:hidden}
 .sec-h small{color:var(--sub);font-size:14px;font-weight:600}
 #todayBox{margin-bottom:34px}
 .catintro{background:#fff;border-left:5px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#4a3a37;box-shadow:0 6px 18px rgba(150,70,50,.06);cursor:pointer}
-@media(max-width:760px){.catintro:not(.open){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+@media(max-width:760px){.catintro:not(.open){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0;border-bottom:12px solid #fff}}
 .empty{color:var(--sub);font-size:15px;grid-column:1/-1;background:#fff;border-radius:18px;padding:26px;text-align:center}
 .skel{border-radius:20px;background:linear-gradient(90deg,#fff 0,#fdeee4 50%,#fff 100%);background-size:200% 100%;animation:sk 1.2s infinite;aspect-ratio:.78}
 @keyframes sk{to{background-position:-200% 0}}
@@ -270,6 +270,7 @@ function chips() {
   const cnt = {}; lib.forEach(x => cnt[x._g] = (cnt[x._g] || 0) + 1);
   const gs = GROUPS.map(g => g[0]).concat(cnt.Other ? ['Other'] : []).filter(g => cnt[g]);
   $('cats').innerHTML = `<button class="chip" data-g="All" aria-pressed="${st.g === 'All'}">All<small>${num(lib.length)}</small></button>` + gs.map(g => `<button class="chip" data-g="${esc(g)}" aria-pressed="${st.g === g}">${esc(g)}<small>${num(cnt[g])}</small></button>`).join('');
+  const on = $('cats').querySelector('[aria-pressed=true]'); if (on) $('cats').scrollLeft = Math.max(0, on.offsetLeft - $('cats').offsetLeft - 24);
   if (st.g === 'All') { $('subs').hidden = true; return }
   const kc = {}; lib.forEach(x => { if (x._g === st.g) kc[x._k] = (kc[x._k] || 0) + 1 });
   const ks = Object.keys(kc).sort((a, b) => kc[b] - kc[a]);
