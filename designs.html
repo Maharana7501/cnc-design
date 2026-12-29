@@ -144,7 +144,7 @@ dialog::backdrop{background:rgba(34,24,24,.55);backdrop-filter:blur(3px)}
 
 <section class="phead"><div class="wrap">
   <h1>FREE CNC <span class="pill">DESIGNS</span></h1>
-  <p><b id="total">Thousands of</b> designs: jaali, mandir arch, mandala, border, furniture and more. Cut-ready for a 6 mm bit, in millimetres. New ones every morning.</p>
+  <p>Free designs: jaali, mandir arch, mandala, border, furniture and more. Cut-ready for a 6 mm bit, in millimetres. New ones every morning.</p>
   <div class="fmt" aria-label="File formats"><span>DXF</span><span>SVG</span><span>AI</span></div>
 </div></section>
 
@@ -165,7 +165,7 @@ dialog::backdrop{background:rgba(34,24,24,.55);backdrop-filter:blur(3px)}
       <div class="grid" id="today"></div>
     </section>
 
-    <div class="sec-h" id="library"><h2 id="libH">All designs</h2><small id="count"></small></div>
+    <div class="sec-h" id="library"><h2 id="libH">All designs</h2></div>
     <p class="catintro" id="catIntro" hidden></p>
     <div class="grid" id="lib"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <nav class="pager" id="pager" aria-label="Pages"></nav>
@@ -269,20 +269,21 @@ function filtered() {
 function chips() {
   const cnt = {}; lib.forEach(x => cnt[x._g] = (cnt[x._g] || 0) + 1);
   const gs = GROUPS.map(g => g[0]).concat(cnt.Other ? ['Other'] : []).filter(g => cnt[g]);
-  $('cats').innerHTML = `<button class="chip" data-g="All" aria-pressed="${st.g === 'All'}">All<small>${num(lib.length)}</small></button>` + gs.map(g => `<button class="chip" data-g="${esc(g)}" aria-pressed="${st.g === g}">${esc(g)}<small>${num(cnt[g])}</small></button>`).join('');
+  $('cats').innerHTML = `<button class="chip" data-g="All" aria-pressed="${st.g === 'All'}">All</button>` + gs.map(g => `<button class="chip" data-g="${esc(g)}" aria-pressed="${st.g === g}">${esc(g)}</button>`).join('');
   const on = $('cats').querySelector('[aria-pressed=true]'); if (on) $('cats').scrollLeft = Math.max(0, on.offsetLeft - $('cats').offsetLeft - 24);
   if (st.g === 'All') { $('subs').hidden = true; return }
   const kc = {}; lib.forEach(x => { if (x._g === st.g) kc[x._k] = (kc[x._k] || 0) + 1 });
   const ks = Object.keys(kc).sort((a, b) => kc[b] - kc[a]);
   $('subs').hidden = ks.length < 2;
-  $('subs').innerHTML = `<button class="chip" data-k="All" aria-pressed="${st.k === 'All'}">All ${esc(st.g.toLowerCase())}</button>` + ks.map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.k === k}">${esc(k)}<small>${num(kc[k])}</small></button>`).join('');
+  $('subs').innerHTML = `<button class="chip" data-k="All" aria-pressed="${st.k === 'All'}">All ${esc(st.g.toLowerCase())}</button>` + ks.map(k => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.k === k}">${esc(k)}</button>`).join('');
 }
 function pager(pages) {
   const p = st.p, b = (i, t = i + 1) => `<button data-p="${i}"${i === p ? ' aria-current="page"' : ''}>${t}</button>`;
   if (pages < 2) { $('pager').innerHTML = ''; return }
-  const set = [...new Set([0, p - 1, p, p + 1, pages - 1])].filter(i => i >= 0 && i < pages).sort((a, c) => a - c);
+  const set = [...new Set([0, p - 1, p, p + 1])].filter(i => i >= 0 && i < pages).sort((a, c) => a - c);
   let h = `<button data-p="${p - 1}"${p === 0 ? ' disabled' : ''}>← Prev</button>`, last = -1;
   set.forEach(i => { if (i - last > 1) h += '<span>…</span>'; h += b(i); last = i });
+  if (last < pages - 1) h += '<span>…</span>';
   $('pager').innerHTML = h + `<button data-p="${p + 1}"${p >= pages - 1 ? ' disabled' : ''}>Next →</button>`;
 }
 function intro() {
@@ -302,7 +303,7 @@ function render(scroll) {
   const plain = !st.q && st.g === 'All' && !st.fav && st.p === 0;
   $('todayBox').hidden = !(plain && todayItems.length);
   $('libH').textContent = st.fav ? 'Your favourites' : st.q ? `Results for “${st.q}”` : st.k !== 'All' ? st.k : st.g !== 'All' ? st.g : 'All designs';
-  $('count').textContent = L.length ? `${num(st.p * PER + 1)}–${num(Math.min(L.length, st.p * PER + PER))} of ${num(L.length)} designs` : '';
+  
   $('lib').innerHTML = L.length ? L.slice(st.p * PER, st.p * PER + PER).map(m => card(m)).join('') : `<p class="empty">${st.fav ? 'No favourites yet. Tap the heart on a design to keep it here.' : lib.length ? 'No designs match. Try a shorter word, like “arch” or “600”.' : 'Loading designs…'}</p>`;
   pager(pages); chips(); intro(); syncUrl();
   $('favLink').setAttribute('aria-pressed', st.fav);
@@ -342,7 +343,7 @@ fetch('designs/manifest.json', { cache: 'no-store' }).then(r => r.json()).then(m
 }).catch(() => {});
 const PARTS = ['https://maharana7501.github.io/cnc-design-2/', 'https://maharana7501.github.io/cnc-design-3/', 'https://maharana7501.github.io/cnc-design-4/'];
 const loadPart = P => fetch(P + 'designs/library.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(l => l.map(x => ({ ...x, files: Object.fromEntries(Object.entries(x.files).map(([k, v]) => [k, P + v])) }))).catch(() => []);
-let rt; const add = l => { l.forEach(x => lib.push(prep(x))); $('total').textContent = num(lib.length) + '+'; renderSide(); tryOpen(); clearTimeout(rt); rt = setTimeout(render, 60) };
+let rt; const add = l => { l.forEach(x => lib.push(prep(x))); renderSide(); tryOpen(); clearTimeout(rt); rt = setTimeout(render, 60) };
 const main = fetch('designs/library.json', { cache: 'no-store' }).then(r => r.json()).then(add).catch(() => { if (!lib.length) $('lib').innerHTML = '<p class="empty">Could not load designs. Please refresh the page.</p>' });
 main.then(() => PARTS.forEach(p => loadPart(p).then(add)));
 // filters
