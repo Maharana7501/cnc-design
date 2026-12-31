@@ -1,5 +1,77 @@
 [
  {
+  "id": "2026-12-31-01-border-strip-lotus-repeat",
+  "date": "2026-12-31",
+  "title": "Border Jaali · Lotus repeat · 1000×150 mm",
+  "kind": "Border strip",
+  "style": "Lotus repeat",
+  "width_mm": 1000,
+  "height_mm": 150,
+  "holes": 51,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-31/01-border-strip-lotus-repeat.dxf",
+   "svg": "designs/2026-12-31/01-border-strip-lotus-repeat.svg",
+   "ai": "designs/2026-12-31/01-border-strip-lotus-repeat.ai",
+   "png": "designs/2026-12-31/01-border-strip-lotus-repeat.png"
+  }
+ },
+ {
+  "id": "2026-12-31-02-partition-jaali-modern-voronoi",
+  "date": "2026-12-31",
+  "title": "Partition Jaali · Modern Voronoi · 600×600 mm",
+  "kind": "Partition Jaali",
+  "style": "Modern Voronoi",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 22,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-31/02-partition-jaali-modern-voronoi.dxf",
+   "svg": "designs/2026-12-31/02-partition-jaali-modern-voronoi.svg",
+   "ai": "designs/2026-12-31/02-partition-jaali-modern-voronoi.ai",
+   "png": "designs/2026-12-31/02-partition-jaali-modern-voronoi.png"
+  }
+ },
+ {
+  "id": "2026-12-31-03-jaali-panel-moroccan-lantern-overlapping-circles",
+  "date": "2026-12-31",
+  "title": "Jaali Panel · Moroccan Lantern + Overlapping Circles · 450×450 mm",
+  "kind": "Jaali panel",
+  "style": "Moroccan Lantern + Overlapping Circles",
+  "width_mm": 450,
+  "height_mm": 450,
+  "holes": 126,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-31/03-jaali-panel-moroccan-lantern-overlapping-circles.dxf",
+   "svg": "designs/2026-12-31/03-jaali-panel-moroccan-lantern-overlapping-circles.svg",
+   "ai": "designs/2026-12-31/03-jaali-panel-moroccan-lantern-overlapping-circles.ai",
+   "png": "designs/2026-12-31/03-jaali-panel-moroccan-lantern-overlapping-circles.png"
+  }
+ },
+ {
+  "id": "2026-12-31-04-corner-bracket-6-spoke-fan",
+  "date": "2026-12-31",
+  "title": "Corner Bracket Jaali · Fan · 400×400 mm",
+  "kind": "Corner bracket",
+  "style": "6-spoke fan",
+  "width_mm": 400,
+  "height_mm": 400,
+  "holes": 62,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2026-12-31/04-corner-bracket-6-spoke-fan.dxf",
+   "svg": "designs/2026-12-31/04-corner-bracket-6-spoke-fan.svg",
+   "ai": "designs/2026-12-31/04-corner-bracket-6-spoke-fan.ai",
+   "png": "designs/2026-12-31/04-corner-bracket-6-spoke-fan.png"
+  }
+ },
+ {
   "id": "2026-12-30-01-corner-bracket-6-spoke-fan",
   "date": "2026-12-30",
   "title": "Corner Bracket Jaali · Fan · 400×400 mm",
