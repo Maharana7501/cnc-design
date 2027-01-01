@@ -1,5 +1,77 @@
 [
  {
+  "id": "2027-01-01-01-corner-bracket-5-spoke-fan",
+  "date": "2027-01-01",
+  "title": "Corner Bracket Jaali · Fan · 350×350 mm",
+  "kind": "Corner bracket",
+  "style": "5-spoke fan",
+  "width_mm": 350,
+  "height_mm": 350,
+  "holes": 34,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-01/01-corner-bracket-5-spoke-fan.dxf",
+   "svg": "designs/2027-01-01/01-corner-bracket-5-spoke-fan.svg",
+   "ai": "designs/2027-01-01/01-corner-bracket-5-spoke-fan.ai",
+   "png": "designs/2027-01-01/01-corner-bracket-5-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2027-01-01-02-round-mandala-jaali-8-fold-mandala",
+  "date": "2027-01-01",
+  "title": "Mandala Jaali · 8-fold · Ø300 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 88,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-01/02-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2027-01-01/02-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2027-01-01/02-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2027-01-01/02-round-mandala-jaali-8-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2027-01-01-03-arch-door-jaali-square-lattice",
+  "date": "2027-01-01",
+  "title": "Arch Door Jaali · Square Lattice · 300×300 mm",
+  "kind": "Arch Door Jaali",
+  "style": "Square Lattice",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 34,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-01/03-arch-door-jaali-square-lattice.dxf",
+   "svg": "designs/2027-01-01/03-arch-door-jaali-square-lattice.svg",
+   "ai": "designs/2027-01-01/03-arch-door-jaali-square-lattice.ai",
+   "png": "designs/2027-01-01/03-arch-door-jaali-square-lattice.png"
+  }
+ },
+ {
+  "id": "2027-01-01-04-border-strip-lotus-repeat",
+  "date": "2027-01-01",
+  "title": "Border Jaali · Lotus repeat · 1200×120 mm",
+  "kind": "Border strip",
+  "style": "Lotus repeat",
+  "width_mm": 1200,
+  "height_mm": 120,
+  "holes": 82,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-01/04-border-strip-lotus-repeat.dxf",
+   "svg": "designs/2027-01-01/04-border-strip-lotus-repeat.svg",
+   "ai": "designs/2027-01-01/04-border-strip-lotus-repeat.ai",
+   "png": "designs/2027-01-01/04-border-strip-lotus-repeat.png"
+  }
+ },
+ {
   "id": "2026-12-31-01-border-strip-lotus-repeat",
   "date": "2026-12-31",
   "title": "Border Jaali · Lotus repeat · 1000×150 mm",
