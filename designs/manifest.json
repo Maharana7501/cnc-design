@@ -1,5 +1,77 @@
 [
  {
+  "id": "2027-01-02-01-corner-bracket-4-spoke-fan",
+  "date": "2027-01-02",
+  "title": "Corner Bracket Jaali · Fan · 300×300 mm",
+  "kind": "Corner bracket",
+  "style": "4-spoke fan",
+  "width_mm": 300,
+  "height_mm": 300,
+  "holes": 24,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-02/01-corner-bracket-4-spoke-fan.dxf",
+   "svg": "designs/2027-01-02/01-corner-bracket-4-spoke-fan.svg",
+   "ai": "designs/2027-01-02/01-corner-bracket-4-spoke-fan.ai",
+   "png": "designs/2027-01-02/01-corner-bracket-4-spoke-fan.png"
+  }
+ },
+ {
+  "id": "2027-01-02-02-mandir-arch-jaali-star-hexagon",
+  "date": "2027-01-02",
+  "title": "Mandir Arch Jaali · Star Hexagon · 400×1200 mm",
+  "kind": "Mandir Arch Jaali",
+  "style": "Star Hexagon",
+  "width_mm": 400,
+  "height_mm": 1200,
+  "holes": 769,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-02/02-mandir-arch-jaali-star-hexagon.dxf",
+   "svg": "designs/2027-01-02/02-mandir-arch-jaali-star-hexagon.svg",
+   "ai": "designs/2027-01-02/02-mandir-arch-jaali-star-hexagon.ai",
+   "png": "designs/2027-01-02/02-mandir-arch-jaali-star-hexagon.png"
+  }
+ },
+ {
+  "id": "2027-01-02-03-round-mandala-jaali-8-fold-mandala",
+  "date": "2027-01-02",
+  "title": "Mandala Jaali · 8-fold · Ø600 mm",
+  "kind": "Round mandala jaali",
+  "style": "8-fold mandala",
+  "width_mm": 600,
+  "height_mm": 600,
+  "holes": 192,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-02/03-round-mandala-jaali-8-fold-mandala.dxf",
+   "svg": "designs/2027-01-02/03-round-mandala-jaali-8-fold-mandala.svg",
+   "ai": "designs/2027-01-02/03-round-mandala-jaali-8-fold-mandala.ai",
+   "png": "designs/2027-01-02/03-round-mandala-jaali-8-fold-mandala.png"
+  }
+ },
+ {
+  "id": "2027-01-02-04-jaali-panel-eight-point-star-interlaced-rings",
+  "date": "2027-01-02",
+  "title": "Jaali Panel · Eight Point Star + Interlaced Rings · 500×1000 mm",
+  "kind": "Jaali panel",
+  "style": "Eight Point Star + Interlaced Rings",
+  "width_mm": 500,
+  "height_mm": 1000,
+  "holes": 481,
+  "tool_mm": 6.0,
+  "web_mm": 6.0,
+  "files": {
+   "dxf": "designs/2027-01-02/04-jaali-panel-eight-point-star-interlaced-rings.dxf",
+   "svg": "designs/2027-01-02/04-jaali-panel-eight-point-star-interlaced-rings.svg",
+   "ai": "designs/2027-01-02/04-jaali-panel-eight-point-star-interlaced-rings.ai",
+   "png": "designs/2027-01-02/04-jaali-panel-eight-point-star-interlaced-rings.png"
+  }
+ },
+ {
   "id": "2027-01-01-01-corner-bracket-5-spoke-fan",
   "date": "2027-01-01",
   "title": "Corner Bracket Jaali · Fan · 350×350 mm",
